@@ -54,3 +54,8 @@ backend/scripts/__pycache__/
 
 # SQLite database (runtime artifact)
 backend/clinic.db
+
+# Private credentials — NEVER commit
+PRIVATE_CREDENTIALS_AND_WORKFLOWS.txt
+*.credentials.txt
+*PRIVATE*
