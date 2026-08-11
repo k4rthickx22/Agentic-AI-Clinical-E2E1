@@ -24,6 +24,7 @@ backend/.env
 # ML model artifacts
 *.pkl
 *.joblib
+!backend/models/disease_model.pkl
 
 # Database
 *.db

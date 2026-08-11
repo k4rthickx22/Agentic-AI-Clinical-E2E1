@@ -55,8 +55,38 @@ class PatientAgent:
 
     def __init__(self):
         BASE_DIR = os.path.dirname(os.path.dirname(__file__))
+        model_path = os.path.join(BASE_DIR, "models", "disease_model.pkl")
         if PatientAgent._model_cache is None:
-            PatientAgent._model_cache = joblib.load(os.path.join(BASE_DIR, "models", "disease_model.pkl"))
+            if os.path.exists(model_path):
+                PatientAgent._model_cache = joblib.load(model_path)
+            else:
+                # Dynamic fallback training if model file is missing
+                import csv
+                from sklearn.pipeline import Pipeline
+                from sklearn.feature_extraction.text import TfidfVectorizer
+                from sklearn.linear_model import LogisticRegression
+                
+                csv_path = os.path.join(BASE_DIR, "data", "patient_training_deep.csv")
+                symptoms_list, disease_list = [], []
+                if os.path.exists(csv_path):
+                    with open(csv_path, newline='', encoding='utf-8') as f:
+                        reader = csv.DictReader(f)
+                        for row in reader:
+                            symptoms_list.append(row['symptoms'].strip())
+                            disease_list.append(row['disease'].strip())
+                
+                if symptoms_list:
+                    pipeline = Pipeline([
+                        ('tfidf', TfidfVectorizer(ngram_range=(1, 3), min_df=1, max_df=0.95, sublinear_tf=True, analyzer='word')),
+                        ('clf', LogisticRegression(max_iter=2000, C=5.0, solver='lbfgs', class_weight='balanced'))
+                    ])
+                    pipeline.fit(symptoms_list, disease_list)
+                    os.makedirs(os.path.dirname(model_path), exist_ok=True)
+                    joblib.dump(pipeline, model_path)
+                    PatientAgent._model_cache = pipeline
+                else:
+                    raise FileNotFoundError(f"Neither model ({model_path}) nor training dataset ({csv_path}) was found.")
+
         self.model = PatientAgent._model_cache
         self.extractor = SymptomExtractor()
 
