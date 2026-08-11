@@ -277,7 +277,7 @@ function AppInner() {
     const checkMobile = () => setIsMobile(window.innerWidth < 768);
     checkMobile();
     window.addEventListener("resize", checkMobile);
-    fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000"}/api/health`)
+    fetch(`${process.env.NEXT_PUBLIC_API_URL || "https://mydoctor-iti2.onrender.com"}/api/health`)
       .then(r => r.ok ? r.json() : Promise.reject())
       .then(d => setBackendOnline(d.status === "ok"))
       .catch(() => setBackendOnline(false));
@@ -405,7 +405,7 @@ function AppInner() {
       if (mlConfidence < CONFIDENCE_THRESHOLD && missingTreatmentData) {
         console.log(`[GrokFallback] Triggering — confidence: ${(mlConfidence*100).toFixed(1)}%, missingData: ${missingTreatmentData}`);
         try {
-          const fbRes = await fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000"}/api/diagnose/groq-fallback`, {
+          const fbRes = await fetch(`${process.env.NEXT_PUBLIC_API_URL || "https://mydoctor-iti2.onrender.com"}/api/diagnose/groq-fallback`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
@@ -759,7 +759,7 @@ function AppInner() {
     // ── Tamil & Hindi: use backend proxy, fall back to Web Speech if unavailable ──────
     if (lang === "ta" || lang === "hi") {
       setSpeakingField(fieldId);
-      fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000"}/api/tts`, {
+      fetch(`${process.env.NEXT_PUBLIC_API_URL || "https://mydoctor-iti2.onrender.com"}/api/tts`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ text: clean, lang: lang })
