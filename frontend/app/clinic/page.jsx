@@ -277,11 +277,19 @@ function AppInner() {
     const checkMobile = () => setIsMobile(window.innerWidth < 768);
     checkMobile();
     window.addEventListener("resize", checkMobile);
-    fetch(`${process.env.NEXT_PUBLIC_API_URL || "https://mydoctor-iti2.onrender.com"}/api/health`)
-      .then(r => r.ok ? r.json() : Promise.reject())
-      .then(d => setBackendOnline(d.status === "ok"))
-      .catch(() => setBackendOnline(false));
-    return () => window.removeEventListener("resize", checkMobile);
+    const checkHealth = () => {
+      const baseUrl = process.env.NEXT_PUBLIC_API_URL || "https://mydoctor-iti2.onrender.com";
+      fetch(`${baseUrl}/api/health`)
+        .then(r => r.ok ? r.json() : Promise.reject())
+        .then(d => setBackendOnline(d.status === "ok"))
+        .catch(() => setBackendOnline(false));
+    };
+    checkHealth();
+    const healthInterval = setInterval(checkHealth, 5000);
+    return () => {
+      window.removeEventListener("resize", checkMobile);
+      clearInterval(healthInterval);
+    };
   }, [searchParams]);
   // ────────────────────────────────────────────────────────────────
   const [name, setName] = useState("");
