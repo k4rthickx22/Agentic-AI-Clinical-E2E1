@@ -1,0 +1,122 @@
+Total non-ASCII sequences: 198
+
+pos=122  seq='–'
+  ctx='x 4g/day)",\n    "duration": "3–5 days",\n    "explanation": "P'
+
+pos=307  seq='–'
+  ctx='le": [\n      "Drink at least 8–10 glasses of water or ORS per'
+
+pos=380  seq='–'
+  ctx=' "Take complete bed rest for 2–3 days",\n      "Eat light, eas'
+
+pos=672  seq='°'
+  ctx='k_care": "If fever exceeds 103°F, lasts more than 5 days, or '
+
+pos=736  seq='—'
+  ctx=' develop difficulty breathing — seek medical attention immedi'
+
+pos=1215  seq='–'
+  ctx='y 6 hours",\n    "duration": "5–7 days (complete full antibiot'
+
+pos=1551  seq='–'
+  ctx='se even if fever subsides in 2–3 days",\n      "Drink 8–10 gla'
+
+pos=1575  seq='–'
+  ctx='s in 2–3 days",\n      "Drink 8–10 glasses of water daily to p'
+
+pos=1726  seq='—'
+  ctx='tor temperature every 4 hours — if above 104°F go to hospital'
+
+pos=1740  seq='°'
+  ctx='e every 4 hours — if above 104°F go to hospital",\n      "Rest'
+
+pos=1939  seq='°'
+  ctx='emergency if fever exceeds 104°F, you develop confusion, rapi'
+
+pos=2003  seq='—'
+  ctx='reathing, or cold/clammy skin — these indicate sepsis.",\n    '
+
+pos=2436  seq='–'
+  ctx='x 4g/day)",\n    "duration": "3–5 days",\n    "explanation": "A'
+
+pos=2623  seq='—'
+  ctx='      "Drink plenty of fluids — water, coconut water, ORS",\n '
+
+pos=2866  seq='—'
+  ctx='ted",\n      "Avoid cold baths — use lukewarm sponging if need'
+
+pos=2958  seq='°'
+  ctx='re": "Seek care if fever > 103°F, lasts more than 3 days, or '
+
+pos=3435  seq='–'
+  ctx='t bedtime",\n    "duration": "3–5 days",\n    "explanation": "P'
+
+pos=3727  seq='—'
+  ctx='e)",\n      "Drink warm fluids — herbal tea, warm water with h'
+
+pos=3793  seq='—'
+  ctx='and ginger",\n      "Rest well — 8+ hours of sleep",\n      "Av'
+
+pos=4561  seq='–'
+  ctx='y 6 hours",\n    "duration": "5–7 days",\n    "explanation": "O'
+
+pos=4900  seq='—'
+  ctx='"Drink warm fluids generously — soups, herbal teas, ORS",\n   '
+
+pos=4967  seq='–'
+  ctx='mplete bed rest for at least 3–5 days",\n      "Monitor temper'
+
+pos=5049  seq='—'
+  ctx='\n      "Use mask if going out — flu spreads via droplets",\n  '
+
+pos=5272  seq='—'
+  ctx='r you cannot keep fluids down — especially in elderly, young '
+
+pos=5825  seq='–'
+  ctx='puffs PRN",\n    "duration": "7–10 days",\n    "explanation": "'
+
+pos=6136  seq='–'
+  ctx='3 times daily",\n      "Drink 2–3 litres of warm fluids daily '
+
+pos=6395  seq='—'
+  ctx=' to dust, pollution, cold air — wear a mask"\n    ],\n    "when'
+
+pos=6561  seq='°'
+  ctx='r you develop high fever > 103°F.",\n    "icd10_code": "J40",\n'
+
+pos=6934  seq='—'
+  ctx='dosage": "500mg every 6 hours — NEVER use Ibuprofen or Aspiri'
+
+pos=6987  seq='–'
+  ctx='r Aspirin",\n    "duration": "5–7 days with strict medical mon'
+
+pos=7326  seq='–'
+  ctx='dration solution (ORS) every 2–3 hours",\n      "Complete bed '
+
+pos=7362  seq='—'
+  ctx='rs",\n      "Complete bed rest — no physical exertion",\n      '
+
+pos=7409  seq='—'
+  ctx='rtion",\n      "Eat soft foods — soups, khichdi, fruit juice",'
+
+pos=8273  seq='–'
+  ctx='oxacin 500mg twice daily for 7–14 days OR Azithromycin 500mg '
+
+pos=8346  seq='–'
+  ctx='or 7 days",\n    "duration": "7–14 days (full course mandatory'
+
+pos=8596  seq='—'
+  ctx='al. Drug resistance is rising — culture before treating if po'
+
+pos=8732  seq='—'
+  ctx='     "Eat freshly cooked food — avoid raw vegetables and stre'
+
+pos=8947  seq='°'
+  ctx=' if very high fever (above 104°F)",\n      "Recheck stools/blo'
+
+pos=9499  seq='—'
+  ctx='mefantrine 80/480mg (Coartem) — first line",\n    "dosage": "4'
+
+pos=9584  seq='—'
+  ctx=', 48, 60 hours (weight-based) — take with fatty food for abso'
+

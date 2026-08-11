@@ -1,5 +1,7 @@
 import joblib
-model = joblib.load('models/disease_model.pkl')
+import os
+BASE_DIR = os.path.dirname(os.path.dirname(__file__))
+model = joblib.load(os.path.join(BASE_DIR, 'models', 'disease_model.pkl'))
 print("Model type:", type(model))
 print("Has predict_proba:", hasattr(model, 'predict_proba'))
 print("Has classes_:", hasattr(model, 'classes_'))

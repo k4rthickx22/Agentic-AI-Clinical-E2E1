@@ -26,7 +26,7 @@ print("Diseases:", sorted(set(disease_list)))
 
 # Split
 X_train, X_test, y_train, y_test = train_test_split(
-    symptoms_list, disease_list, test_size=0.2, random_state=42, stratify=None
+    symptoms_list, disease_list, test_size=0.2, random_state=42, stratify=disease_list
 )
 
 # Pipeline: TF-IDF + Logistic Regression (better for medical text than NB)
@@ -51,13 +51,13 @@ pipeline.fit(X_train, y_train)
 # Evaluate
 y_pred = pipeline.predict(X_test)
 acc = accuracy_score(y_test, y_pred)
-print(f"\n✅ Model Accuracy: {acc*100:.1f}%")
+print(f"\n[OK] Model Accuracy: {acc*100:.1f}%")
 if len(set(y_test)) > 1:
     print(classification_report(y_test, y_pred, zero_division=0))
 
 # Save
 joblib.dump(pipeline, MODEL_PATH)
-print(f"\n✅ Model saved to: {MODEL_PATH}")
+print(f"\n[OK] Model saved to: {MODEL_PATH}")
 
 # Test some extended keywords
 tests = ["knee pain", "lower back pain", "ankle sprain", "heartburn acid reflux", "red eye", "ear pain child fever", "constipation", "sciatica leg pain", "vertigo spinning"]
@@ -65,4 +65,4 @@ for t in tests:
     proba = pipeline.predict_proba([t])[0]
     classes = pipeline.classes_
     top = sorted(zip(classes, proba), key=lambda x: -x[1])[:3]
-    print(f"'{t}' → {[(d, round(p*100,1)) for d,p in top]}")
+    print(f"'{t}' -> {[(d, round(p*100,1)) for d,p in top]}")

@@ -5,15 +5,20 @@ from database.models import Base
 from api.diagnosis_api import router as diagnosis_router
 from api.auth_api import router as auth_router
 
+import os
+
 # Auto-create tables on startup
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="AI Clinic DSS API", version="2.0.0")
 
-# CORS — allow all origins for local development
+# CORS — allow localhost/127.0.0.1 on any port + environment specified production origins
+cors_origins = [orig.strip() for orig in os.getenv("CORS_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000").split(",") if orig.strip()]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=cors_origins,
+    allow_origin_regex=r"http://(localhost|127\.0\.0\.1)(:[0-9]+)?",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

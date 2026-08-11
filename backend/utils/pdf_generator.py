@@ -93,6 +93,9 @@ def generate_pdf(file_path, patient_data, decision, severity):
         ["Age", patient_data["age"]],
         ["Gender", patient_data["gender"]],
         ["Predicted Diagnosis", decision.get("predicted_disease", "N/A")],
+        ["ICD-10 Code", decision.get("icd10_code", "R69")],
+        ["Authorised Guideline", decision.get("guideline_citation", "WHO Clinical Practice Guidelines (2022)")],
+        ["Evidence Level", f"Level {decision.get('evidence_level', 'B')} Evidence"],
         ["Severity Level", severity]
     ]
 

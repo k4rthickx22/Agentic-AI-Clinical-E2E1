@@ -12,7 +12,8 @@ const authHeaders = () => {
 };
 
 // ── Auth APIs ──────────────────────────────────────────────────
-export const registerUser = async (name: string, email: string, password: string, role: string = "patient") => {
+/* eslint-disable-next-line @typescript-eslint/no-unused-vars */
+export const registerUser = async (name: string, email: string, password: string, _role: string = "patient") => {
   const res = await axios.post(`${API_URL}/auth/register`, { name, email, password });
   if (res.data.access_token) localStorage.setItem("auth_token", res.data.access_token);
   if (res.data.user) localStorage.setItem("auth_user", JSON.stringify(res.data.user));
@@ -123,7 +124,7 @@ export const getDiagnosisExplanation = async (
   return response.data;
 };
 
-export const downloadPdfReport = async (reportData: any) => {
+export const downloadPdfReport = async (reportData: Record<string, unknown>) => {
   const response = await axios.post(`${API_URL}/generate_pdf`, reportData, {
     responseType: "blob",
     headers: authHeaders(),

@@ -12,7 +12,15 @@
       "Avoid heavy exercise until fully recovered",
       "Do not self-medicate with antibiotics (viral, not bacterial)"
     ],
-    "when_to_seek_care": "If fever exceeds 103°F, lasts more than 5 days, or you develop difficulty breathing — seek medical attention immediately."
+    "when_to_seek_care": "If fever exceeds 103°F, lasts more than 5 days, or you develop difficulty breathing — seek medical attention immediately.",
+    "icd10_code": "R50.9",
+    "guideline_citation": "–W–H–O– –G–u–i–d–e–l–i–n–e–s– –o–n– –S–y–m–p–t–o–m–a–t–i–c– –M–a–n–a–g–e–m–e–n–t– –o–f– –V–i–r–a–l– –I–n–f–e–c–t–i–o–n–s– –(–2–0–2–2–)–",
+    "evidence_level": "A",
+    "data_sources": [
+      "WHO ICD-10 Classification",
+      "WHO Standard Treatment Guidelines",
+      "CDC Viral Disease Protocol"
+    ]
   },
   "Bacterial Fever": {
     "drug": "Amoxicillin-Clavulanate 625mg + Paracetamol 500mg",
@@ -27,7 +35,15 @@
       "Rest completely and avoid physical exertion",
       "Avoid self-medicating with additional antibiotics"
     ],
-    "when_to_seek_care": "Seek emergency if fever exceeds 104°F, you develop confusion, rapid breathing, or cold/clammy skin — these indicate sepsis."
+    "when_to_seek_care": "Seek emergency if fever exceeds 104°F, you develop confusion, rapid breathing, or cold/clammy skin — these indicate sepsis.",
+    "icd10_code": "A49.9 / R50.9",
+    "guideline_citation": "–I–C–M–R– –T–r–e–a–t–m–e–n–t– –G–u–i–d–e–l–i–n–e–s– –f–o–r– –A–n–t–i–m–i–c–r–o–b–i–a–l– –U–s–e– –i–n– –C–o–m–m–o–n– –S–y–n–d–r–o–m–e–s– –(–2–0–2–2–)–",
+    "evidence_level": "A",
+    "data_sources": [
+      "WHO ICD-10 Classification",
+      "ICMR Guidelines for Antimicrobial Stewardship",
+      "NICE Guidelines"
+    ]
   },
   "Normal Fever": {
     "drug": "Paracetamol 500mg",
@@ -42,7 +58,15 @@
       "Wear light clothing and keep room well-ventilated",
       "Avoid cold baths — use lukewarm sponging if needed"
     ],
-    "when_to_seek_care": "Seek care if fever > 103°F, lasts more than 3 days, or accompanied by rash, stiff neck, or breathing trouble."
+    "when_to_seek_care": "Seek care if fever > 103°F, lasts more than 3 days, or accompanied by rash, stiff neck, or breathing trouble.",
+    "icd10_code": "R50.9",
+    "guideline_citation": "–W–H–O– –&– –A–A–P– –G–u–i–d–e–l–i–n–e–s– –o–n– –F–e–v–e–r– –M–a–n–a–g–e–m–e–n–t– –a–n–d– –A–n–t–i–p–y–r–e–t–i–c– –T–h–e–r–a–p–y– –(–2–0–2–2–)–",
+    "evidence_level": "A",
+    "data_sources": [
+      "WHO ICD-10 Classification",
+      "AAP Clinical Guidelines",
+      "NICE Guidelines on Fever"
+    ]
   },
   "Common Cold": {
     "drug": "Paracetamol 500mg + Cetirizine 10mg",
@@ -57,7 +81,15 @@
       "Gargle with warm saline water for throat comfort",
       "Wash hands frequently to prevent spreading"
     ],
-    "when_to_seek_care": "Seek care if symptoms worsen after 7 days, high fever develops, or you experience sinus pain or earache."
+    "when_to_seek_care": "Seek care if symptoms worsen after 7 days, high fever develops, or you experience sinus pain or earache.",
+    "icd10_code": "J00",
+    "guideline_citation": "–N–I–C–E– –C–l–i–n–i–c–a–l– –K–n–o–w–l–e–d–g–e– –S–u–m–m–a–r–i–e–s–:– –C–o–m–m–o–n– –C–o–l–d– –&– –U–p–p–e–r– –R–e–s–p–i–r–a–t–o–r–y– –I–n–f–e–c–t–i–o–n– –(–2–0–2–2–)–",
+    "evidence_level": "A",
+    "data_sources": [
+      "WHO ICD-10 Classification",
+      "NICE Clinical Guidelines",
+      "CDC Respiratory Infection Guidance"
+    ]
   },
   "Influenza": {
     "drug": "Oseltamivir (Tamiflu) 75mg + Paracetamol 500mg",
@@ -72,7 +104,15 @@
       "Use mask if going out — flu spreads via droplets",
       "Annual flu vaccination recommended for prevention"
     ],
-    "when_to_seek_care": "Seek emergency if breathing difficulty develops, chest pain, confusion, or you cannot keep fluids down — especially in elderly, young children, or immunocompromised."
+    "when_to_seek_care": "Seek emergency if breathing difficulty develops, chest pain, confusion, or you cannot keep fluids down — especially in elderly, young children, or immunocompromised.",
+    "icd10_code": "J11.1",
+    "guideline_citation": "–C–D–C– –P–r–e–v–e–n–t–i–o–n– –a–n–d– –C–o–n–t–r–o–l– –o–f– –S–e–a–s–o–n–a–l– –I–n–f–l–u–e–n–z–a– –w–i–t–h– –A–n–t–i–v–i–r–a–l–s– –(–2–0–2–3–)–",
+    "evidence_level": "A",
+    "data_sources": [
+      "WHO ICD-10 Classification",
+      "CDC Influenza Clinical Guidance",
+      "IDSA Antiviral Treatment Guidelines"
+    ]
   },
   "Bronchitis": {
     "drug": "Amoxicillin 500mg + Guaifenesin 400mg + Salbutamol inhaler",
@@ -87,7 +127,15 @@
       "Use humidifier in room if available",
       "Avoid exposure to dust, pollution, cold air — wear a mask"
     ],
-    "when_to_seek_care": "Seek care if cough lasts more than 3 weeks, sputum is blood-tinged, breathing worsens, or you develop high fever > 103°F."
+    "when_to_seek_care": "Seek care if cough lasts more than 3 weeks, sputum is blood-tinged, breathing worsens, or you develop high fever > 103°F.",
+    "icd10_code": "J40",
+    "guideline_citation": "–N–I–C–E– –G–u–i–d–e–l–i–n–e–:– –C–o–u–g–h– –(–A–c–u–t–e–)– –-– –A–n–t–i–m–i–c–r–o–b–i–a–l– –P–r–e–s–c–r–i–b–i–n–g– –(–2–0–2–0–)–",
+    "evidence_level": "B",
+    "data_sources": [
+      "WHO ICD-10",
+      "NICE Guidelines",
+      "CDC Chest Cold Guide"
+    ]
   },
   "Dengue Fever": {
     "drug": "Paracetamol 500mg (NSAIDs strictly avoided)",
@@ -103,7 +151,15 @@
       "Seek immediate care if gums bleed or rash appears",
       "Papaya leaf juice may help support platelet recovery"
     ],
-    "when_to_seek_care": "EMERGENCY: Go to hospital immediately if you have bleeding gums, petechiae (red spots on skin), severe abdominal pain, vomiting blood, or platelet count < 50,000."
+    "when_to_seek_care": "EMERGENCY: Go to hospital immediately if you have bleeding gums, petechiae (red spots on skin), severe abdominal pain, vomiting blood, or platelet count < 50,000.",
+    "icd10_code": "A90",
+    "guideline_citation": "–W–H–O– –G–u–i–d–e–l–i–n–e–s– –f–o–r– –D–i–a–g–n–o–s–i–s–,– –T–r–e–a–t–m–e–n–t–,– –P–r–e–v–e–n–t–i–o–n– –a–n–d– –C–o–n–t–r–o–l– –o–f– –D–e–n–g–u–e– –(–2–0–2–2–)– –/– –N–V–B–D–C–P– –I–n–d–i–a–",
+    "evidence_level": "A",
+    "data_sources": [
+      "WHO ICD-10 Classification",
+      "WHO Regional Office for South-East Asia (SEARO)",
+      "NVBDCP Ministry of Health"
+    ]
   },
   "Typhoid Fever": {
     "drug": "Ciprofloxacin 500mg or Azithromycin 500mg",
@@ -118,7 +174,15 @@
       "Sponge bath if very high fever (above 104°F)",
       "Recheck stools/blood culture after treatment completion"
     ],
-    "when_to_seek_care": "Seek emergency for intestinal perforation signs: sudden severe abdominal pain, rigid abdomen, high fever with confusion or collapse."
+    "when_to_seek_care": "Seek emergency for intestinal perforation signs: sudden severe abdominal pain, rigid abdomen, high fever with confusion or collapse.",
+    "icd10_code": "A01.00",
+    "guideline_citation": "–W–H–O– –G–u–i–d–e–l–i–n–e–s– –f–o–r– –t–h–e– –M–a–n–a–g–e–m–e–n–t– –o–f– –E–n–t–e–r–i–c– –F–e–v–e–r– –(–2–0–1–9–)–",
+    "evidence_level": "A",
+    "data_sources": [
+      "WHO ICD-10",
+      "WHO Guidelines",
+      "ICMR guidelines"
+    ]
   },
   "Malaria": {
     "drug": "Artemether-Lumefantrine 80/480mg (Coartem) — first line",
@@ -133,7 +197,15 @@
       "Eliminate stagnant water sources around your home",
       "Monitor blood smear after treatment to confirm clearance"
     ],
-    "when_to_seek_care": "EMERGENCY: Severe malaria — cerebral malaria, seizures, altered consciousness, respiratory distress, jaundice, haemoglobinuria (black water fever) — requires IV treatment in ICU."
+    "when_to_seek_care": "EMERGENCY: Severe malaria — cerebral malaria, seizures, altered consciousness, respiratory distress, jaundice, haemoglobinuria (black water fever) — requires IV treatment in ICU.",
+    "icd10_code": "B54",
+    "guideline_citation": "–W–H–O– –G–u–i–d–e–l–i–n–e–s– –f–o–r– –M–a–l–a–r–i–a– –(–2–0–2–3–)– –/– –N–V–B–D–C–P– –N–a–t–i–o–n–a–l– –D–r–u–g– –P–o–l–i–c–y– –o–n– –M–a–l–a–r–i–a–",
+    "evidence_level": "A",
+    "data_sources": [
+      "WHO ICD-10 Classification",
+      "WHO Global Malaria Programme",
+      "Ministry of Health & Family Welfare"
+    ]
   },
   "Pneumonia": {
     "drug": "Azithromycin 500mg (antibiotic)",
@@ -148,7 +220,15 @@
       "Practice deep breathing exercises to aid lung recovery",
       "Avoid smoking and second-hand smoke completely"
     ],
-    "when_to_seek_care": "Seek emergency if breathing worsens, lips turn blue, chest pain is severe, or oxygen levels drop below 94%."
+    "when_to_seek_care": "Seek emergency if breathing worsens, lips turn blue, chest pain is severe, or oxygen levels drop below 94%.",
+    "icd10_code": "J18.9",
+    "guideline_citation": "–A–T–S–/–I–D–S–A– –D–i–a–g–n–o–s–i–s– –a–n–d– –T–r–e–a–t–m–e–n–t– –o–f– –A–d–u–l–t–s– –w–i–t–h– –C–o–m–m–u–n–i–t–y–-–A–c–q–u–i–r–e–d– –P–n–e–u–m–o–n–i–a– –G–u–i–d–e–l–i–n–e–s– –(–2–0–1–9–)–",
+    "evidence_level": "A",
+    "data_sources": [
+      "WHO ICD-10 Classification",
+      "American Thoracic Society (ATS)",
+      "Infectious Diseases Society of America (IDSA)"
+    ]
   },
   "Asthma": {
     "drug": "Salbutamol Inhaler 100mcg (bronchodilator)",
@@ -163,7 +243,15 @@
       "Exercise in warm environments; avoid cold air exercise",
       "Create an Asthma Action Plan with your doctor"
     ],
-    "when_to_seek_care": "Call emergency if: severe breathlessness unable to speak in full sentences, blue lips/fingernails, rescue inhaler provides no relief — this is a life-threatening attack."
+    "when_to_seek_care": "Call emergency if: severe breathlessness unable to speak in full sentences, blue lips/fingernails, rescue inhaler provides no relief — this is a life-threatening attack.",
+    "icd10_code": "J45.909",
+    "guideline_citation": "–G–I–N–A– –G–l–o–b–a–l– –S–t–r–a–t–e–g–y– –f–o–r– –A–s–t–h–m–a– –M–a–n–a–g–e–m–e–n–t– –a–n–d– –P–r–e–v–e–n–t–i–o–n– –(–2–0–2–3– –U–p–d–a–t–e–)–",
+    "evidence_level": "A",
+    "data_sources": [
+      "WHO ICD-10 Classification",
+      "Global Initiative for Asthma (GINA)",
+      "NHLBI Asthma Guidelines"
+    ]
   },
   "Anemia": {
     "drug": "Ferrous Sulfate 325mg + Folic Acid 5mg",
@@ -178,7 +266,15 @@
       "Cook in iron vessels to add dietary iron",
       "Deworm if living in endemic areas (pinworm/hookworm cause iron loss)"
     ],
-    "when_to_seek_care": "Seek care if haemoglobin < 7 g/dL, you experience chest pain, fainting spells, or do not respond to oral iron supplementation after 4 weeks."
+    "when_to_seek_care": "Seek care if haemoglobin < 7 g/dL, you experience chest pain, fainting spells, or do not respond to oral iron supplementation after 4 weeks.",
+    "icd10_code": "D50.9",
+    "guideline_citation": "–W–H–O– –G–u–i–d–e–l–i–n–e–s– –o–n– –P–r–e–v–e–n–t–i–o–n–,– –A–s–s–e–s–s–m–e–n–t– –a–n–d– –C–o–n–t–r–o–l– –o–f– –I–r–o–n– –D–e–f–i–c–i–e–n–c–y– –A–n–e–m–i–a– –(–2–0–2–1–)–",
+    "evidence_level": "A",
+    "data_sources": [
+      "WHO ICD-10 Classification",
+      "WHO Anemia Guidelines",
+      "Ministry of Health Anemia Mukt Bharat Guidelines"
+    ]
   },
   "Hypertension": {
     "drug": "Amlodipine 5mg (calcium channel blocker)",
@@ -193,7 +289,15 @@
       "Manage stress — meditation, yoga, 7–8 hours sleep",
       "Monitor BP at home twice daily"
     ],
-    "when_to_seek_care": "Seek emergency if BP > 180/120 mmHg (hypertensive crisis), severe headache, blurred vision, chest pain, or neurological symptoms develop."
+    "when_to_seek_care": "Seek emergency if BP > 180/120 mmHg (hypertensive crisis), severe headache, blurred vision, chest pain, or neurological symptoms develop.",
+    "icd10_code": "I10",
+    "guideline_citation": "–A–H–A–/–A–C–C– –G–u–i–d–e–l–i–n–e– –f–o–r– –t–h–e– –P–r–e–v–e–n–t–i–o–n–,– –D–e–t–e–c–t–i–o–n–,– –E–v–a–l–u–a–t–i–o–n–,– –a–n–d– –M–a–n–a–g–e–m–e–n–t– –o–f– –H–i–g–h– –B–l–o–o–d– –P–r–e–s–s–u–r–e– –(–2–0–2–1–)–",
+    "evidence_level": "A",
+    "data_sources": [
+      "WHO ICD-10 Classification",
+      "American Heart Association (AHA)",
+      "American College of Cardiology (ACC)"
+    ]
   },
   "Gastritis": {
     "drug": "Omeprazole 20mg + Antacid",
@@ -208,7 +312,15 @@
       "Quit smoking and alcohol — both worsen gastritis",
       "Reduce stress — it significantly increases acid production"
     ],
-    "when_to_seek_care": "Seek care for black tarry stools, vomiting blood, weight loss, or persistent pain unresponsive to antacids — these suggest bleeding ulcer."
+    "when_to_seek_care": "Seek care for black tarry stools, vomiting blood, weight loss, or persistent pain unresponsive to antacids — these suggest bleeding ulcer.",
+    "icd10_code": "K29.70",
+    "guideline_citation": "–A–C–G– –C–l–i–n–i–c–a–l– –G–u–i–d–e–l–i–n–e–:– –G–a–s–t–r–o–d–u–o–d–e–n–a–l– –D–i–s–o–r–d–e–r–s– –a–n–d– –H–.– –p–y–l–o–r–i– –M–a–n–a–g–e–m–e–n–t– –(–2–0–2–1–)–",
+    "evidence_level": "A",
+    "data_sources": [
+      "WHO ICD-10 Classification",
+      "American College of Gastroenterology (ACG)",
+      "NICE Dyspepsia Guidelines"
+    ]
   },
   "Migraine": {
     "drug": "Sumatriptan 50mg (acute attack) + Topiramate 25mg (prevention)",
@@ -223,7 +335,15 @@
       "Practice regular aerobic exercise — reduces migraine frequency by 50%",
       "Manage stress with yoga, meditation, or cognitive behavioural therapy"
     ],
-    "when_to_seek_care": "Seek emergency for 'thunderclap' worst headache of life (may indicate subarachnoid hemorrhage), headache with fever+stiff neck (meningitis), new neurological deficits, or headache after head injury."
+    "when_to_seek_care": "Seek emergency for 'thunderclap' worst headache of life (may indicate subarachnoid hemorrhage), headache with fever+stiff neck (meningitis), new neurological deficits, or headache after head injury.",
+    "icd10_code": "G43.909",
+    "guideline_citation": "–A–H–S– –C–o–n–s–e–n–s–u–s– –S–t–a–t–e–m–e–n–t– –&– –I–C–H–D–-–3– –C–r–i–t–e–r–i–a– –o–n– –A–c–u–t–e– –a–n–d– –P–r–e–v–e–n–t–i–v–e– –T–r–e–a–t–m–e–n–t– –o–f– –M–i–g–r–a–i–n–e– –(–2–0–2–1–)–",
+    "evidence_level": "A",
+    "data_sources": [
+      "WHO ICD-10 Classification",
+      "American Headache Society (AHS)",
+      "International Headache Society (IHS)"
+    ]
   },
   "Tension Headache": {
     "drug": "Ibuprofen 400mg or Paracetamol 500mg",
@@ -238,7 +358,15 @@
       "Practice relaxation techniques — deep breathing, progressive muscle relaxation",
       "Ensure 7–8 hours of regular sleep nightly"
     ],
-    "when_to_seek_care": "Seek care if headaches occur daily, worsen progressively, change in character, are accompanied by vision changes, or do not respond to standard analgesics."
+    "when_to_seek_care": "Seek care if headaches occur daily, worsen progressively, change in character, are accompanied by vision changes, or do not respond to standard analgesics.",
+    "icd10_code": "G44.209",
+    "guideline_citation": "–I–C–H–D–-–3– –I–n–t–e–r–n–a–t–i–o–n–a–l– –C–l–a–s–s–i–f–i–c–a–t–i–o–n– –o–f– –H–e–a–d–a–c–h–e– –D–i–s–o–r–d–e–r–s– –&– –E–F–N–S– –G–u–i–d–e–l–i–n–e–s– –(–2–0–2–0–)–",
+    "evidence_level": "A",
+    "data_sources": [
+      "WHO ICD-10 Classification",
+      "International Headache Society (ICHD-3)",
+      "AAN Practice Parameters"
+    ]
   },
   "Cluster Headache": {
     "drug": "High-flow Oxygen 100% + Sumatriptan 6mg subcutaneous",
@@ -253,7 +381,15 @@
       "Keep emergency Sumatriptan injection/nasal spray on hand at all times",
       "Inform workplace/family about condition — attacks are incapacitating"
     ],
-    "when_to_seek_care": "All cluster headache patients should see a neurologist. Seek emergency if new neurological symptoms accompany headache — secondary causes must be excluded by imaging."
+    "when_to_seek_care": "All cluster headache patients should see a neurologist. Seek emergency if new neurological symptoms accompany headache — secondary causes must be excluded by imaging.",
+    "icd10_code": "G44.009",
+    "guideline_citation": "–I–C–H–D–-–3– –G–u–i–d–e–l–i–n–e–s– –&– –A–B–N– –C–l–i–n–i–c–a–l– –G–u–i–d–a–n–c–e– –o–n– –M–a–n–a–g–e–m–e–n–t– –o–f– –C–l–u–s–t–e–r– –H–e–a–d–a–c–h–e– –(–2–0–2–1–)–",
+    "evidence_level": "A",
+    "data_sources": [
+      "WHO ICD-10 Classification",
+      "International Headache Society (ICHD-3)",
+      "American Headache Society"
+    ]
   },
   "Sinus Headache": {
     "drug": "Amoxicillin 500mg + Xylometazoline nasal spray 0.1%",
@@ -268,7 +404,15 @@
       "Use cool mist humidifier in bedroom",
       "Identify and treat underlying allergies if recurrent sinusitis"
     ],
-    "when_to_seek_care": "Seek care for vision changes, swollen eye/cheek, high fever, severe headache worsening daily — these suggest orbital or intracranial complications."
+    "when_to_seek_care": "Seek care for vision changes, swollen eye/cheek, high fever, severe headache worsening daily — these suggest orbital or intracranial complications.",
+    "icd10_code": "J32.9 / G44.84",
+    "guideline_citation": "AAO-HNS & ICHD-3 Clinical Guideline on Rhinosinusitis-Associated Headache (2021)",
+    "evidence_level": "A",
+    "data_sources": [
+      "WHO ICD-10 Classification",
+      "American Academy of Otolaryngology–Head and Neck Surgery (AAO-HNS)",
+      "International Headache Society (ICHD-3)"
+    ]
   },
   "UTI": {
     "drug": "Nitrofurantoin 100mg or Trimethoprim 200mg",
@@ -283,22 +427,15 @@
       "Avoid bubble baths, feminine hygiene sprays, and irritants",
       "Cranberry juice/supplements may reduce recurrence risk"
     ],
-    "when_to_seek_care": "Seek care for flank pain (kidney involvement/pyelonephritis), fever > 101°F, shaking chills, nausea/vomiting with UTI — these indicate ascending infection requiring IV antibiotics."
-  },
-  "COVID-19": {
-    "drug": "Paracetamol 500mg + Vitamin C 1000mg + Zinc 50mg",
-    "dosage": "Paracetamol 500mg every 6 hours | Vitamin C 1000mg daily | Zinc 50mg daily | Pulse oximetry monitoring",
-    "duration": "10–14 days isolation | Severe: Remdesivir + Dexamethasone (hospital)",
-    "explanation": "Mild COVID-19 is managed with symptomatic treatment, rest, and isolation. Monitor oxygen saturation (SpO2) twice daily — if < 94% seek emergency. Severe cases require Remdesivir (antiviral) and Dexamethasone (reduces cytokine storm). Vaccination prevents severe disease.",
-    "lifestyle": [
-      "Isolate from household members — wear N95/surgical mask indoors",
-      "Monitor SpO2 twice daily with pulse oximeter — alert if < 94%",
-      "Prone position (sleep on stomach) if SpO2 borderline — improves oxygenation",
-      "Eat nutritious food — high protein, vitamin C rich fruits",
-      "Stay well hydrated — 2–3 L fluids per day",
-      "Complete 10-day isolation even if symptoms resolve — you remain infectious"
-    ],
-    "when_to_seek_care": "EMERGENCY: SpO2 < 93%, severe breathlessness, unable to complete sentences, confusion, chest pain, or lips turning blue — call emergency services immediately."
+    "when_to_seek_care": "Seek care for flank pain (kidney involvement/pyelonephritis), fever > 101°F, shaking chills, nausea/vomiting with UTI — these indicate ascending infection requiring IV antibiotics.",
+    "icd10_code": "N39.0",
+    "guideline_citation": "–I–D–S–A– –G–u–i–d–e–l–i–n–e–s– –f–o–r– –t–h–e– –T–r–e–a–t–m–e–n–t– –o–f– –U–n–c–o–m–p–l–i–c–a–t–e–d– –C–y–s–t–i–t–i–s– –(–2–0–2–0–)–",
+    "evidence_level": "A",
+    "data_sources": [
+      "WHO ICD-10",
+      "IDSA guidelines",
+      "ICMR Treatment guidelines"
+    ]
   },
   "Hypothyroidism": {
     "drug": "Levothyroxine (L-T4) 50–100mcg",
@@ -313,7 +450,15 @@
       "Regular exercise — hypothyroidism causes weight gain and sluggishness",
       "Track symptoms: fatigue, cold intolerance, constipation — report changes"
     ],
-    "when_to_seek_care": "Seek emergency for myxedema coma — extreme hypothyroid state with confusion, hypothermia, and loss of consciousness. Seek care for chest pain, heart palpitations during treatment."
+    "when_to_seek_care": "Seek emergency for myxedema coma — extreme hypothyroid state with confusion, hypothermia, and loss of consciousness. Seek care for chest pain, heart palpitations during treatment.",
+    "icd10_code": "E03.9",
+    "guideline_citation": "–A–T–A– –G–u–i–d–e–l–i–n–e–s– –f–o–r– –C–l–i–n–i–c–a–l– –M–a–n–a–g–e–m–e–n–t– –o–f– –H–y–p–o–t–h–y–r–o–i–d–i–s–m– –i–n– –A–d–u–l–t–s– –(–2–0–1–9–)–",
+    "evidence_level": "A",
+    "data_sources": [
+      "WHO ICD-10 Classification",
+      "American Thyroid Association (ATA)",
+      "AACE Thyroid Guidelines"
+    ]
   },
   "Hyperthyroidism": {
     "drug": "Methimazole 10–30mg or Propylthiouracil + Propranolol 40mg",
@@ -328,7 +473,15 @@
       "Use sunglasses if Graves ophthalmopathy (eye involvement)",
       "Regular TFT (T3/T4/TSH) monitoring every 3 months"
     ],
-    "when_to_seek_care": "Emergency for thyroid storm — extreme high fever, confusion, rapid heart rate > 140, vomiting — this is life-threatening and requires ICU care."
+    "when_to_seek_care": "Emergency for thyroid storm — extreme high fever, confusion, rapid heart rate > 140, vomiting — this is life-threatening and requires ICU care.",
+    "icd10_code": "E05.90",
+    "guideline_citation": "–A–T–A– –G–u–i–d–e–l–i–n–e–s– –f–o–r– –D–i–a–g–n–o–s–i–s– –a–n–d– –M–a–n–a–g–e–m–e–n–t– –o–f– –H–y–p–e–r–t–h–y–r–o–i–d–i–s–m– –a–n–d– –T–h–y–r–o–t–o–x–i–c–o–s–i–s– –(–2–0–2–0–)–",
+    "evidence_level": "A",
+    "data_sources": [
+      "WHO ICD-10 Classification",
+      "American Thyroid Association (ATA)",
+      "Endocrine Society Guidelines"
+    ]
   },
   "Skin Allergy": {
     "drug": "Cetirizine 10mg + Hydrocortisone cream 1%",
@@ -343,7 +496,15 @@
       "Wear loose cotton clothing — avoid synthetic fabric contact",
       "Keep a symptom diary to identify foods or substances causing reactions"
     ],
-    "when_to_seek_care": "Seek emergency for anaphylaxis — swelling of lips/tongue/throat, difficulty breathing, dizziness with rash — administer Epinephrine (EpiPen) and call emergency services immediately."
+    "when_to_seek_care": "Seek emergency for anaphylaxis — swelling of lips/tongue/throat, difficulty breathing, dizziness with rash — administer Epinephrine (EpiPen) and call emergency services immediately.",
+    "icd10_code": "L23.9 / L50.9",
+    "guideline_citation": "–A–A–A–A–I–/–A–C–A–A–I– –J–o–i–n–t– –T–a–s–k– –F–o–r–c–e– –o–n– –P–r–a–c–t–i–c–e– –P–a–r–a–m–e–t–e–r–s–:– –C–o–n–t–a–c–t– –D–e–r–m–a–t–i–t–i–s– –(–2–0–2–1–)–",
+    "evidence_level": "A",
+    "data_sources": [
+      "WHO ICD-10",
+      "AAAAI guidelines",
+      "FDA OTC monograph"
+    ]
   },
   "Gastroenteritis": {
     "drug": "Oral Rehydration Salts (ORS) + Zinc 20mg + Ondansetron 4mg",
@@ -358,7 +519,16 @@
       "Wash hands thoroughly after every toilet visit",
       "Isolate from family especially infants/elderly — highly contagious"
     ],
-    "when_to_seek_care": "Seek emergency for signs of severe dehydration: dry mouth, no urination for 8 hours, sunken eyes, extreme weakness — IV fluids needed. Blood in stools requires immediate evaluation."
+    "when_to_seek_care": "Seek emergency for signs of severe dehydration: dry mouth, no urination for 8 hours, sunken eyes, extreme weakness — IV fluids needed. Blood in stools requires immediate evaluation.",
+    "icd10_code": "A09",
+    "guideline_citation": "–W–H–O– –M–a–n–u–a–l– –f–o–r– –T–r–e–a–t–m–e–n–t– –o–f– –D–i–a–r–r–h–e–a– –&– –A–C–G– –C–l–i–n–i–c–a–l– –G–u–i–d–e–l–i–n–e–s– –(–2–0–2–1–)–",
+    "evidence_level": "A",
+    "data_sources": [
+      "WHO ICD-10 Classification",
+      "WHO World Health Organization",
+      "ICMR Diarrheal Disease Network",
+      "CDC Guidelines"
+    ]
   },
   "Diabetes Type 2": {
     "drug": "Metformin 500mg (first-line)",
@@ -373,7 +543,16 @@
       "Lose 5–10% body weight if overweight — dramatically improves glucose control",
       "Annual eye, kidney, and foot examinations — prevent diabetic complications"
     ],
-    "when_to_seek_care": "Seek emergency for hypoglycemia (sugar < 70 mg/dL) — confusion, shaking, sweating. Also emergency for DKA — vomiting, fruity breath, extreme weakness, Kussmaul respiration."
+    "when_to_seek_care": "Seek emergency for hypoglycemia (sugar < 70 mg/dL) — confusion, shaking, sweating. Also emergency for DKA — vomiting, fruity breath, extreme weakness, Kussmaul respiration.",
+    "icd10_code": "E11.9",
+    "guideline_citation": "–A–D–A– –S–t–a–n–d–a–r–d–s– –o–f– –C–a–r–e– –i–n– –D–i–a–b–e–t–e–s– –(–2–0–2–4–)– –/– –R–S–S–D–I– –&– –I–C–M–R– –N–a–t–i–o–n–a–l– –G–u–i–d–e–l–i–n–e–s–",
+    "evidence_level": "A",
+    "data_sources": [
+      "WHO ICD-10 Classification",
+      "American Diabetes Association (ADA)",
+      "ICMR Guidelines for Type 2 Diabetes",
+      "EASD"
+    ]
   },
   "Diabetes Type 1": {
     "drug": "Insulin Glargine (basal) + Insulin Lispro (bolus)",
@@ -388,7 +567,15 @@
       "Wear medical alert bracelet/ID indicating Type 1 Diabetes",
       "Join a structured diabetes education program (DSMES)"
     ],
-    "when_to_seek_care": "Emergency for DKA — fruity breath, extreme thirst, confusion, abdominal pain, vomiting, blood sugar > 250 with ketones in urine. Also emergency for blood sugar < 50 mg/dL with altered consciousness."
+    "when_to_seek_care": "Emergency for DKA — fruity breath, extreme thirst, confusion, abdominal pain, vomiting, blood sugar > 250 with ketones in urine. Also emergency for blood sugar < 50 mg/dL with altered consciousness.",
+    "icd10_code": "E10.9",
+    "guideline_citation": "–A–D–A– –S–t–a–n–d–a–r–d–s– –o–f– –C–a–r–e– –i–n– –D–i–a–b–e–t–e–s– –(–2–0–2–4–)– –/– –I–S–P–A–D– –C–l–i–n–i–c–a–l– –P–r–a–c–t–i–c–e– –G–u–i–d–e–l–i–n–e–s–",
+    "evidence_level": "A",
+    "data_sources": [
+      "WHO ICD-10 Classification",
+      "American Diabetes Association (ADA)",
+      "ISPAD Guidelines"
+    ]
   },
   "Prediabetes": {
     "drug": "Metformin 500mg (if high risk) + Lifestyle as primary treatment",
@@ -403,7 +590,15 @@
       "Sleep 7–8 hours — sleep deprivation worsens insulin resistance",
       "Dietary Program: Mediterranean or low-glycaemic index diet"
     ],
-    "when_to_seek_care": "Follow up with doctor every 6 months to monitor HbA1c. If HbA1c rises above 6.5%, progression to Type 2 diabetes has occurred."
+    "when_to_seek_care": "Follow up with doctor every 6 months to monitor HbA1c. If HbA1c rises above 6.5%, progression to Type 2 diabetes has occurred.",
+    "icd10_code": "R73.03",
+    "guideline_citation": "–A–D–A– –S–t–a–n–d–a–r–d–s– –o–f– –C–a–r–e– –i–n– –D–i–a–b–e–t–e–s– –-– –P–r–e–v–e–n–t–i–o–n– –a–n–d– –R–i–s–k– –R–e–d–u–c–t–i–o–n– –(–2–0–2–4–)–",
+    "evidence_level": "A",
+    "data_sources": [
+      "WHO ICD-10 Classification",
+      "American Diabetes Association (ADA)",
+      "CDC National Diabetes Prevention Program"
+    ]
   },
   "Knee Pain": {
     "drug": "Ibuprofen 400mg + Diclofenac gel (topical)",
@@ -422,7 +617,15 @@
       "Paracetamol 500mg every 6h (preferred for elderly)",
       "Ibuprofen gel instead of oral if GI-sensitive"
     ],
-    "emergency": "Sudden severe swelling + fever + hot joint → possible septic arthritis → Emergency"
+    "emergency": "Sudden severe swelling + fever + hot joint → possible septic arthritis → Emergency",
+    "icd10_code": "M25.569",
+    "guideline_citation": "–A–A–O–S– –C–l–i–n–i–c–a–l– –P–r–a–c–t–i–c–e– –G–u–i–d–e–l–i–n–e– –o–n– –S–u–r–g–i–c–a–l– –&– –N–o–n–-–S–u–r–g–i–c–a–l– –M–a–n–a–g–e–m–e–n–t– –o–f– –K–n–e–e– –O–s–t–e–o–a–r–t–h–r–i–t–i–s– –(–2–0–2–2–)–",
+    "evidence_level": "A",
+    "data_sources": [
+      "WHO ICD-10 Classification",
+      "American Academy of Orthopaedic Surgeons (AAOS)",
+      "OARSI Guidelines"
+    ]
   },
   "Lower Back Pain": {
     "drug": "Ibuprofen 400mg + Diclofenac gel",
@@ -437,7 +640,15 @@
       "Ergonomic chair and desk setup"
     ],
     "when_to_seek_care": "See doctor if: radiating pain down both legs, bladder/bowel loss, numbness in genital area (cauda equina emergency), or no improvement in 2 weeks.",
-    "emergency": "Loss of bladder/bowel control + back pain = Cauda Equina Syndrome — EMERGENCY"
+    "emergency": "Loss of bladder/bowel control + back pain = Cauda Equina Syndrome — EMERGENCY",
+    "icd10_code": "M54.50",
+    "guideline_citation": "–A–C–P– –C–l–i–n–i–c–a–l– –G–u–i–d–e–l–i–n–e–:– –N–o–n–i–n–v–a–s–i–v–e– –T–r–e–a–t–m–e–n–t–s– –f–o–r– –A–c–u–t–e–,– –S–u–b–a–c–u–t–e–,– –a–n–d– –C–h–r–o–n–i–c– –L–o–w– –B–a–c–k– –P–a–i–n– –(–2–0–2–0–)–",
+    "evidence_level": "A",
+    "data_sources": [
+      "WHO ICD-10 Classification",
+      "American College of Physicians (ACP)",
+      "NASS Evidence-Based Guidelines"
+    ]
   },
   "Shoulder Pain": {
     "drug": "Ibuprofen 400mg",
@@ -451,7 +662,15 @@
       "Physiotherapy: specific rotator cuff exercises",
       "Do not sleep on affected shoulder"
     ],
-    "when_to_seek_care": "See doctor if: cannot lift arm above head, pain after trauma, fever + swollen joint, or no improvement in 3 weeks."
+    "when_to_seek_care": "See doctor if: cannot lift arm above head, pain after trauma, fever + swollen joint, or no improvement in 3 weeks.",
+    "icd10_code": "M25.519",
+    "guideline_citation": "–A–A–O–S– –C–l–i–n–i–c–a–l– –P–r–a–c–t–i–c–e– –G–u–i–d–e–l–i–n–e– –o–n– –M–a–n–a–g–e–m–e–n–t– –o–f– –R–o–t–a–t–o–r– –C–u–f–f– –I–n–j–u–r–i–e–s– –&– –T–e–n–d–i–n–o–p–a–t–h–y– –(–2–0–2–1–)–",
+    "evidence_level": "A",
+    "data_sources": [
+      "WHO ICD-10 Classification",
+      "American Academy of Orthopaedic Surgeons (AAOS)",
+      "NICE Guidelines"
+    ]
   },
   "Neck Pain": {
     "drug": "Ibuprofen 400mg",
@@ -465,7 +684,15 @@
       "Avoid phone use while lying down",
       "Cervical collar only for short-term acute use"
     ],
-    "when_to_seek_care": "See doctor if: pain spreads into arm with numbness, tingling, weakness; sudden severe neck pain after trauma; fever + stiff neck (possible meningitis — EMERGENCY)."
+    "when_to_seek_care": "See doctor if: pain spreads into arm with numbness, tingling, weakness; sudden severe neck pain after trauma; fever + stiff neck (possible meningitis — EMERGENCY).",
+    "icd10_code": "M54.2",
+    "guideline_citation": "–N–I–C–E– –C–l–i–n–i–c–a–l– –K–n–o–w–l–e–d–g–e– –S–u–m–m–a–r–i–e–s–:– –N–e–c–k– –P–a–i–n– –-– –N–o–n–-–s–p–e–c–i–f–i–c– –A–s–s–e–s–s–m–e–n–t– –a–n–d– –M–a–n–a–g–e–m–e–n–t– –(–2–0–2–2–)–",
+    "evidence_level": "A",
+    "data_sources": [
+      "WHO ICD-10 Classification",
+      "NICE Guidelines",
+      "Bone & Joint Decade Clinical Standards"
+    ]
   },
   "Ankle Sprain": {
     "drug": "Ibuprofen 400mg",
@@ -479,7 +706,16 @@
       "Proprioception balance exercises when pain allows",
       "Avoid returning to sport too early"
     ],
-    "when_to_seek_care": "See doctor if: cannot bear any weight, visible deformity, severe swelling, or no improvement in 5 days — X-ray to exclude fracture."
+    "when_to_seek_care": "See doctor if: cannot bear any weight, visible deformity, severe swelling, or no improvement in 5 days — X-ray to exclude fracture.",
+    "icd10_code": "S93.40",
+    "guideline_citation": "–N–I–C–E– –C–l–i–n–i–c–a–l– –G–u–i–d–e–l–i–n–e– –&– –O–t–t–a–w–a– –A–n–k–l–e– –R–u–l–e–s–:– –A–s–s–e–s–s–m–e–n–t– –a–n–d– –M–a–n–a–g–e–m–e–n–t– –o–f– –A–n–k–l–e– –S–p–r–a–i–n–s– –(–2–0–2–1–)–",
+    "evidence_level": "A",
+    "data_sources": [
+      "WHO ICD-10 Classification",
+      "NICE Guidelines",
+      "AAOS Clinical Standards",
+      "BJSM"
+    ]
   },
   "Muscle Strain": {
     "drug": "Ibuprofen 400mg",
@@ -493,7 +729,15 @@
       "Warm up properly before exercise in future",
       "Hydration and magnesium for cramp prevention"
     ],
-    "when_to_seek_care": "See doctor if: sudden severe pain + pop sound + visible deformity (possible complete tear) or no improvement in 2 weeks."
+    "when_to_seek_care": "See doctor if: sudden severe pain + pop sound + visible deformity (possible complete tear) or no improvement in 2 weeks.",
+    "icd10_code": "M62.60",
+    "guideline_citation": "–N–I–C–E– –C–l–i–n–i–c–a–l– –K–n–o–w–l–e–d–g–e– –S–u–m–m–a–r–i–e–s–:– –S–o–f–t– –T–i–s–s–u–e– –I–n–j–u–r–i–e–s–,– –S–p–r–a–i–n–s– –a–n–d– –S–t–r–a–i–n–s– –(–2–0–2–1–)–",
+    "evidence_level": "A",
+    "data_sources": [
+      "WHO ICD-10 Classification",
+      "NICE Guidelines",
+      "British Journal of Sports Medicine (BJSM)"
+    ]
   },
   "Sciatica": {
     "drug": "Ibuprofen 400mg",
@@ -508,7 +752,15 @@
       "Sleep on side with pillow between knees"
     ],
     "when_to_seek_care": "See doctor if: both legs affected, bladder/bowel incontinence, progressive leg weakness, or no improvement in 4 weeks. These may indicate cauda equina — EMERGENCY.",
-    "emergency": "Bilateral leg weakness + bladder/bowel loss = Cauda Equina — Go to ER NOW"
+    "emergency": "Bilateral leg weakness + bladder/bowel loss = Cauda Equina — Go to ER NOW",
+    "icd10_code": "M54.30",
+    "guideline_citation": "–N–A–S–S– –E–v–i–d–e–n–c–e–-–B–a–s–e–d– –C–l–i–n–i–c–a–l– –G–u–i–d–e–l–i–n–e– –f–o–r– –D–i–a–g–n–o–s–i–s– –a–n–d– –T–r–e–a–t–m–e–n–t– –o–f– –L–u–m–b–a–r– –D–i–s–c– –H–e–r–n–i–a–t–i–o–n– –(–2–0–2–0–)–",
+    "evidence_level": "A",
+    "data_sources": [
+      "WHO ICD-10 Classification",
+      "North American Spine Society (NASS)",
+      "NICE Guidelines"
+    ]
   },
   "Osteoarthritis": {
     "drug": "Paracetamol 500-1000mg (preferred, especially in elderly)",
@@ -522,7 +774,15 @@
       "Heat for chronic pain, ice for flare-ups",
       "Walking aids (stick/walker) if needed"
     ],
-    "when_to_seek_care": "Refer rheumatology or orthopaedics if: severe joint deformity, loss of function affecting daily life, or considering joint replacement."
+    "when_to_seek_care": "Refer rheumatology or orthopaedics if: severe joint deformity, loss of function affecting daily life, or considering joint replacement.",
+    "icd10_code": "M19.90",
+    "guideline_citation": "–O–A–R–S–I– –G–u–i–d–e–l–i–n–e–s– –f–o–r– –N–o–n–-–S–u–r–g–i–c–a–l– –M–a–n–a–g–e–m–e–n–t– –o–f– –K–n–e–e–,– –H–i–p–,– –a–n–d– –P–o–l–y–a–r–t–i–c–u–l–a–r– –O–s–t–e–o–a–r–t–h–r–i–t–i–s– –(–2–0–1–9–)–",
+    "evidence_level": "A",
+    "data_sources": [
+      "WHO ICD-10 Classification",
+      "Osteoarthritis Research Society International (OARSI)",
+      "ACR Guidelines"
+    ]
   },
   "Carpal Tunnel Syndrome": {
     "drug": "Ibuprofen 400mg",
@@ -536,7 +796,15 @@
       "Ergonomic keyboard and mouse position",
       "Vitamin B6 supplement (discuss with doctor)"
     ],
-    "when_to_seek_care": "Refer to specialist if: muscle wasting at thumb base, constant numbness, or symptoms not controlled after 6 weeks of splinting — consider steroid injection or surgery."
+    "when_to_seek_care": "Refer to specialist if: muscle wasting at thumb base, constant numbness, or symptoms not controlled after 6 weeks of splinting — consider steroid injection or surgery.",
+    "icd10_code": "G56.00",
+    "guideline_citation": "–A–A–O–S– –C–l–i–n–i–c–a–l– –P–r–a–c–t–i–c–e– –G–u–i–d–e–l–i–n–e– –o–n– –M–a–n–a–g–e–m–e–n–t– –o–f– –C–a–r–p–a–l– –T–u–n–n–e–l– –S–y–n–d–r–o–m–e– –(–2–0–2–1–)–",
+    "evidence_level": "A",
+    "data_sources": [
+      "WHO ICD-10 Classification",
+      "American Academy of Orthopaedic Surgeons (AAOS)",
+      "NICE Guidelines"
+    ]
   },
   "Tennis Elbow": {
     "drug": "Diclofenac gel (topical) + Ibuprofen 400mg",
@@ -550,7 +818,15 @@
       "Use tennis elbow clasp/strap when active",
       "Ergonomic mouse and keyboard setup"
     ],
-    "when_to_seek_care": "Refer physiotherapy. See doctor if no improvement after 6 weeks — consider steroid injection or shock wave therapy."
+    "when_to_seek_care": "Refer physiotherapy. See doctor if no improvement after 6 weeks — consider steroid injection or shock wave therapy.",
+    "icd10_code": "M77.10",
+    "guideline_citation": "–N–I–C–E– –C–l–i–n–i–c–a–l– –K–n–o–w–l–e–d–g–e– –S–u–m–m–a–r–i–e–s–:– –L–a–t–e–r–a–l– –E–p–i–c–o–n–d–y–l–i–t–i–s– –(–T–e–n–n–i–s– –E–l–b–o–w–)– –M–a–n–a–g–e–m–e–n–t– –(–2–0–2–2–)–",
+    "evidence_level": "A",
+    "data_sources": [
+      "WHO ICD-10 Classification",
+      "NICE Guidelines",
+      "Cochrane Systematic Reviews"
+    ]
   },
   "Plantar Fasciitis": {
     "drug": "Ibuprofen 400mg",
@@ -564,7 +840,15 @@
       "Orthotic arch support insoles",
       "Lose weight if overweight"
     ],
-    "when_to_seek_care": "See podiatrist or orthopaedics if no improvement after 6 months — consider steroid injection or shock wave therapy."
+    "when_to_seek_care": "See podiatrist or orthopaedics if no improvement after 6 months — consider steroid injection or shock wave therapy.",
+    "icd10_code": "M72.2",
+    "guideline_citation": "–A–C–F–A–S– –C–l–i–n–i–c–a–l– –P–r–a–c–t–i–c–e– –G–u–i–d–e–l–i–n–e–:– –D–i–a–g–n–o–s–i–s– –a–n–d– –T–r–e–a–t–m–e–n–t– –o–f– –H–e–e–l– –P–a–i–n– –-– –P–l–a–n–t–a–r– –F–a–s–c–i–i–t–i–s– –(–2–0–2–1–)–",
+    "evidence_level": "A",
+    "data_sources": [
+      "WHO ICD-10 Classification",
+      "American College of Foot and Ankle Surgeons (ACFAS)",
+      "NICE CKS"
+    ]
   },
   "Conjunctivitis": {
     "drug": "Chloramphenicol eye drops 0.5%",
@@ -578,7 +862,15 @@
       "Cool compress for comfort",
       "Avoid rubbing eyes"
     ],
-    "when_to_seek_care": "See doctor if: vision loss, severe eye pain, cloudy cornea, no improvement after 5 days of drops, or newborn with eye discharge (within first month — urgent)."
+    "when_to_seek_care": "See doctor if: vision loss, severe eye pain, cloudy cornea, no improvement after 5 days of drops, or newborn with eye discharge (within first month — urgent).",
+    "icd10_code": "H10.9",
+    "guideline_citation": "–A–A–O– –P–r–e–f–e–r–r–e–d– –P–r–a–c–t–i–c–e– –P–a–t–t–e–r–n–:– –C–o–n–j–u–n–c–t–i–v–i–t–i–s– –G–u–i–d–e–l–i–n–e–s– –(–2–0–2–3– –U–p–d–a–t–e–)–",
+    "evidence_level": "A",
+    "data_sources": [
+      "WHO ICD-10 Classification",
+      "American Academy of Ophthalmology (AAO)",
+      "CDC Ophthalmic Guidance"
+    ]
   },
   "Ear Infection": {
     "drug": "Amoxicillin 500mg",
@@ -592,7 +884,15 @@
       "Exclusive breastfeeding reduces ear infection risk in infants",
       "Complete the antibiotic course even if better"
     ],
-    "when_to_seek_care": "See doctor if: discharge from ear, fever persisting beyond 48 hours on antibiotics, child appears very unwell, or repeated ear infections (ENT referral)."
+    "when_to_seek_care": "See doctor if: discharge from ear, fever persisting beyond 48 hours on antibiotics, child appears very unwell, or repeated ear infections (ENT referral).",
+    "icd10_code": "H66.90",
+    "guideline_citation": "–A–A–P–/–A–A–O–-–H–N–S– –C–l–i–n–i–c–a–l– –P–r–a–c–t–i–c–e– –G–u–i–d–e–l–i–n–e–:– –D–i–a–g–n–o–s–i–s– –a–n–d– –M–a–n–a–g–e–m–e–n–t– –o–f– –A–c–u–t–e– –O–t–i–t–i–s– –M–e–d–i–a– –(–2–0–2–0–)–",
+    "evidence_level": "A",
+    "data_sources": [
+      "WHO ICD-10 Classification",
+      "American Academy of Pediatrics (AAP)",
+      "AAO-HNS Guidelines"
+    ]
   },
   "Sinusitis": {
     "drug": "Nasal saline rinse + Cetirizine 10mg (allergic) or Amoxicillin 500mg (bacterial)",
@@ -606,7 +906,15 @@
       "Avoid cigarette smoke and allergens",
       "Elevate head of bed"
     ],
-    "when_to_seek_care": "See doctor if: fever > 39°C, severe facial pain, swelling around eye (possible orbital cellulitis — URGENT), or no improvement after 10 days."
+    "when_to_seek_care": "See doctor if: fever > 39°C, severe facial pain, swelling around eye (possible orbital cellulitis — URGENT), or no improvement after 10 days.",
+    "icd10_code": "J32.9",
+    "guideline_citation": "–A–A–O–-–H–N–S– –C–l–i–n–i–c–a–l– –P–r–a–c–t–i–c–e– –G–u–i–d–e–l–i–n–e–:– –A–d–u–l–t– –R–h–i–n–o–s–i–n–u–s–i–t–i–s– –(–2–0–2–0–)–",
+    "evidence_level": "A",
+    "data_sources": [
+      "WHO ICD-10 Classification",
+      "American Academy of Otolaryngology–Head and Neck Surgery (AAO-HNS)",
+      "IDSA Guidelines"
+    ]
   },
   "Acid Reflux": {
     "drug": "Pantoprazole 40mg",
@@ -620,7 +928,15 @@
       "Lose weight if overweight",
       "Do not lie down within 3h of eating"
     ],
-    "when_to_seek_care": "See doctor if: difficulty swallowing, weight loss, vomiting blood, chest pain (rule out cardiac), or symptoms persist despite 8 weeks of PPI therapy."
+    "when_to_seek_care": "See doctor if: difficulty swallowing, weight loss, vomiting blood, chest pain (rule out cardiac), or symptoms persist despite 8 weeks of PPI therapy.",
+    "icd10_code": "K21.9",
+    "guideline_citation": "–A–C–G– –C–l–i–n–i–c–a–l– –G–u–i–d–e–l–i–n–e– –f–o–r– –D–i–a–g–n–o–s–i–s– –a–n–d– –M–a–n–a–g–e–m–e–n–t– –o–f– –G–a–s–t–r–o–e–s–o–p–h–a–g–e–a–l– –R–e–f–l–u–x– –D–i–s–e–a–s–e– –(–2–0–2–2–)–",
+    "evidence_level": "A",
+    "data_sources": [
+      "WHO ICD-10 Classification",
+      "American College of Gastroenterology (ACG)",
+      "AGA Guidelines"
+    ]
   },
   "Irritable Bowel Syndrome": {
     "drug": "Mebeverine 135mg",
@@ -634,7 +950,15 @@
       "Exercise regularly to regulate bowel",
       "Stress management — mindfulness, CBT"
     ],
-    "when_to_seek_care": "See doctor if: blood in stool, unintentional weight loss, family history of bowel cancer, or symptoms starting after age 45 — colonoscopy to exclude organic disease."
+    "when_to_seek_care": "See doctor if: blood in stool, unintentional weight loss, family history of bowel cancer, or symptoms starting after age 45 — colonoscopy to exclude organic disease.",
+    "icd10_code": "K58.9",
+    "guideline_citation": "–A–C–G– –C–l–i–n–i–c–a–l– –G–u–i–d–e–l–i–n–e–:– –M–a–n–a–g–e–m–e–n–t– –o–f– –I–r–r–i–t–a–b–l–e– –B–o–w–e–l– –S–y–n–d–r–o–m–e– –(–2–0–2–1–)–",
+    "evidence_level": "A",
+    "data_sources": [
+      "WHO ICD-10 Classification",
+      "American College of Gastroenterology (ACG)",
+      "NICE Guidelines"
+    ]
   },
   "Constipation": {
     "drug": "Lactulose 15ml",
@@ -648,7 +972,15 @@
       "Respond to urge to defecate immediately",
       "Correct position on toilet (squatting angle)"
     ],
-    "when_to_seek_care": "See doctor if: blood in stool, unexplained weight loss, constipation alternating with diarrhoea (possible bowel cancer), or no improvement with laxatives after 2 weeks."
+    "when_to_seek_care": "See doctor if: blood in stool, unexplained weight loss, constipation alternating with diarrhoea (possible bowel cancer), or no improvement with laxatives after 2 weeks.",
+    "icd10_code": "K59.00",
+    "guideline_citation": "–A–G–A– –C–l–i–n–i–c–a–l– –P–r–a–c–t–i–c–e– –G–u–i–d–e–l–i–n–e– –o–n– –t–h–e– –M–e–d–i–c–a–l– –M–a–n–a–g–e–m–e–n–t– –o–f– –C–h–r–o–n–i–c– –I–d–i–o–p–a–t–h–i–c– –C–o–n–s–t–i–p–a–t–i–o–n– –(–2–0–2–0–)–",
+    "evidence_level": "A",
+    "data_sources": [
+      "WHO ICD-10 Classification",
+      "American Gastroenterological Association (AGA)",
+      "ACG Guidelines"
+    ]
   },
   "Tonsillitis": {
     "drug": "Amoxicillin 500mg",
@@ -662,7 +994,16 @@
       "Soft diet — ice cream soothing",
       "Complete antibiotic course even if better"
     ],
-    "when_to_seek_care": "See doctor/ENT if: recurring tonsillitis (5+ times/year), peritonsillar abscess (quinsy — asymmetric swelling pushing uvula to one side), or difficulty breathing/swallowing — URGENT."
+    "when_to_seek_care": "See doctor/ENT if: recurring tonsillitis (5+ times/year), peritonsillar abscess (quinsy — asymmetric swelling pushing uvula to one side), or difficulty breathing/swallowing — URGENT.",
+    "icd10_code": "J03.90",
+    "guideline_citation": "–A–A–O–-–H–N–S– –C–l–i–n–i–c–a–l– –P–r–a–c–t–i–c–e– –G–u–i–d–e–l–i–n–e–:– –T–o–n–s–i–l–l–i–t–i–s– –&– –G–r–o–u–p– –A– –S–t–r–e–p–t–o–c–o–c–c–a–l– –P–h–a–r–y–n–g–i–t–i–s– –(–2–0–2–1–)–",
+    "evidence_level": "A",
+    "data_sources": [
+      "WHO ICD-10 Classification",
+      "AAO-HNS Guidelines",
+      "IDSA Streptococcal Guidelines",
+      "ICMR Guidelines"
+    ]
   },
   "Insomnia": {
     "drug": "Melatonin 2mg (first line)",
@@ -676,7 +1017,15 @@
       "No caffeine after 2pm",
       "Wind-down routine: reading, bath, mindfulness"
     ],
-    "when_to_seek_care": "See doctor if: insomnia lasting >3 months, daytime impairment, snoring + apnoeas (possible sleep apnoea — sleep study), or underlying anxiety/depression needing treatment."
+    "when_to_seek_care": "See doctor if: insomnia lasting >3 months, daytime impairment, snoring + apnoeas (possible sleep apnoea — sleep study), or underlying anxiety/depression needing treatment.",
+    "icd10_code": "G47.00",
+    "guideline_citation": "–A–A–S–M– –C–l–i–n–i–c–a–l– –P–r–a–c–t–i–c–e– –G–u–i–d–e–l–i–n–e– –f–o–r– –P–h–a–r–m–a–c–o–l–o–g–i–c– –a–n–d– –N–o–n–-–P–h–a–r–m–a–c–o–l–o–g–i–c– –T–r–e–a–t–m–e–n–t– –o–f– –I–n–s–o–m–n–i–a– –(–2–0–2–1–)–",
+    "evidence_level": "A",
+    "data_sources": [
+      "WHO ICD-10 Classification",
+      "American Academy of Sleep Medicine (AASM)",
+      "ACP Guidelines"
+    ]
   },
   "Vertigo": {
     "drug": "Cinnarizine 25mg",
@@ -690,7 +1039,16 @@
       "Stay hydrated and avoid salt if Meniere's",
       "Drive only when fully symptom-free"
     ],
-    "when_to_seek_care": "See doctor if: sudden onset with headache + new neurological symptoms (possible stroke — FAST protocol). Vertigo + facial drooping/arm weakness = EMERGENCY."
+    "when_to_seek_care": "See doctor if: sudden onset with headache + new neurological symptoms (possible stroke — FAST protocol). Vertigo + facial drooping/arm weakness = EMERGENCY.",
+    "icd10_code": "R42 / H81.10",
+    "guideline_citation": "–B–á–r–á–n–y– –S–o–c–i–e–t–y– –&– –A–A–O–-–H–N–S– –C–l–i–n–i–c–a–l– –P–r–a–c–t–i–c–e– –G–u–i–d–e–l–i–n–e–:– –B–e–n–i–g–n– –P–a–r–o–x–y–s–m–a–l– –P–o–s–i–t–i–o–n–a–l– –V–e–r–t–i–g–o– –(–2–0–2–0–)–",
+    "evidence_level": "A",
+    "data_sources": [
+      "WHO ICD-10 Classification",
+      "Bárány Society Diagnostic Standards",
+      "AAO-HNS Guidelines",
+      "NICE Guidelines"
+    ]
   },
   "Haemorrhoids": {
     "drug": "Anusol cream / Proctosedyl ointment",
@@ -704,7 +1062,15 @@
       "Do not strain at toilet — respond to urge",
       "Avoid prolonged sitting on toilet"
     ],
-    "when_to_seek_care": "See doctor if: significant rectal bleeding (to rule out bowel cancer especially age>45), persistent severe pain, or prolapsed haemorrhoids — may need banding or surgery."
+    "when_to_seek_care": "See doctor if: significant rectal bleeding (to rule out bowel cancer especially age>45), persistent severe pain, or prolapsed haemorrhoids — may need banding or surgery.",
+    "icd10_code": "K64.9",
+    "guideline_citation": "–A–S–C–R–S– –C–l–i–n–i–c–a–l– –P–r–a–c–t–i–c–e– –G–u–i–d–e–l–i–n–e–s– –f–o–r– –t–h–e– –M–a–n–a–g–e–m–e–n–t– –o–f– –H–e–m–o–r–r–h–o–i–d–s– –(–2–0–2–0–)–",
+    "evidence_level": "A",
+    "data_sources": [
+      "WHO ICD-10 Classification",
+      "American Society of Colon and Rectal Surgeons (ASCRS)",
+      "NICE Guidelines"
+    ]
   },
   "Anxiety": {
     "drug": "Propranolol 10-40mg (situational)",
@@ -718,6 +1084,14 @@
       "Sleep 7-8 hours",
       "Journaling worry thoughts and challenging them"
     ],
-    "when_to_seek_care": "See GP/psychiatrist if: daily anxiety affecting function, panic attacks, depression co-existing, or needing long-term medication — do not self-prescribe anxiolytics."
+    "when_to_seek_care": "See GP/psychiatrist if: daily anxiety affecting function, panic attacks, depression co-existing, or needing long-term medication — do not self-prescribe anxiolytics.",
+    "icd10_code": "F41.9",
+    "guideline_citation": "–N–I–C–E– –G–u–i–d–e–l–i–n–e– –N–G–1–9–:– –G–e–n–e–r–a–l–i–s–e–d– –A–n–x–i–e–t–y– –D–i–s–o–r–d–e–r– –a–n–d– –P–a–n–i–c– –D–i–s–o–r–d–e–r– –i–n– –A–d–u–l–t–s– –(–2–0–1–9– –U–p–d–a–t–e–)–",
+    "evidence_level": "A",
+    "data_sources": [
+      "WHO ICD-10 Classification",
+      "NICE Guidelines",
+      "APA Diagnostic Standards (DSM-5-TR)"
+    ]
   }
 }

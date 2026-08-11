@@ -3,11 +3,25 @@ import { useState } from "react";
 import { diagnosePatient } from "@/services/api";
 import { motion } from "framer-motion";
 
+interface DiagnosisResult {
+  treatment?: {
+    predicted_disease?: string;
+    recommended_drug?: string;
+    dosage?: string;
+  };
+  patient_profile?: {
+    disease_probabilities?: Array<{ probability: number }>;
+  };
+  triage?: {
+    level?: string;
+  };
+}
+
 export default function Dashboard() {
 
   const [age, setAge] = useState("");
   const [symptoms, setSymptoms] = useState("");
-  const [result, setResult] = useState<any>(null);
+  const [result, setResult] = useState<DiagnosisResult | null>(null);
   const [loading, setLoading] = useState(false);
 
   const handleDiagnose = async () => {
@@ -20,7 +34,7 @@ export default function Dashboard() {
 
       setResult(data);
 
-    } catch (error) {
+    } catch {
 
       alert("Backend error");
 

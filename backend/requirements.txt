@@ -8,6 +8,7 @@ SQLAlchemy==2.0.41
 
 # AI / ML
 groq>=0.12.0
+openai>=1.0.0
 scikit-learn==1.8.0
 joblib==1.5.1
 numpy==2.3.0
@@ -16,7 +17,6 @@ scipy==1.15.3
 # Auth
 python-jose[cryptography]==3.3.0
 passlib==1.7.4
-bcrypt==5.0.0
 
 # Data validation
 pydantic==2.11.4

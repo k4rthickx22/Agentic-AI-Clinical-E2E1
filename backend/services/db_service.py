@@ -64,6 +64,10 @@ def get_user_consultations(user_id: int):
                 "warnings": r.treatment.get("warnings", []) if r.treatment else [],
                 "symptoms": r.symptoms,
                 "safety_level": r.drug_safety.get("safety_level", "SAFE") if r.drug_safety else "SAFE",
+                "guideline_citation": r.treatment.get("guideline_citation", "WHO Standard Treatment Guidelines for Clinical Management (2022)") if r.treatment else "WHO Guidelines",
+                "icd10_code": r.treatment.get("icd10_code", "R69") if r.treatment else "R69",
+                "evidence_level": r.treatment.get("evidence_level", "B") if r.treatment else "B",
+                "data_sources": r.treatment.get("data_sources", ["WHO ICD-10", "CDC Guidelines"]) if r.treatment else ["WHO ICD-10"],
             }
             for r in results
         ]

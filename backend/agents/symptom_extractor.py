@@ -1,77 +1,99 @@
+
 import os
 import re
+import json
 from typing import Optional
 from dotenv import load_dotenv
 
-# Try importing OpenAI and Pydantic
 try:
-    from openai import OpenAI
-    from pydantic import BaseModel
-    HAS_LLM_DEPS = True
+    from groq import Groq
+    HAS_GROQ = True
 except ImportError:
-    HAS_LLM_DEPS = False
+    HAS_GROQ = False
 
 load_dotenv()
+_env_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), ".env")
+load_dotenv(dotenv_path=_env_path, override=True)
 
-if HAS_LLM_DEPS:
-    class SymptomSchema(BaseModel):
-        fever: bool
-        cough: bool
-        chest_pain: bool
-        breathing_difficulty: bool
-        fatigue: bool
-        headache: bool
-        sore_throat: bool
-        runny_nose: bool
-        vomiting: bool
-        bleeding: bool
-        # New clinical symptoms
-        abdominal_pain: bool
-        dizziness: bool
-        diarrhea: bool
-        rash: bool
-        joint_pain: bool
-        nausea: bool
-        loss_of_appetite: bool
-        confusion: bool
-        back_pain: bool
-        swelling: bool
-        duration_days: Optional[int]
-        severity: str  # "mild", "moderate", "severe", "unknown"
+groq_client = Groq(api_key=os.getenv("GROQ_API_KEY")) if HAS_GROQ and os.getenv("GROQ_API_KEY") else None
 
 
 class SymptomExtractor:
 
     def __init__(self):
-        self.api_key = os.getenv("OPENAI_API_KEY")
-        if HAS_LLM_DEPS and self.api_key:
-            self.client = OpenAI(api_key=self.api_key)
-        else:
-            self.client = None
+        self.client = groq_client
 
     def extract(self, symptoms_text):
-        if self.client and self.api_key:
+        if self.client:
             try:
-                return self._extract_llm(symptoms_text)
+                return self._extract_groq(symptoms_text)
             except Exception as e:
-                print(f"LLM Extraction failed: {e}. Falling back to rule-based.")
+                print(f"Groq Symptom Extraction failed: {e}. Falling back to rule-based.")
                 return self._extract_rule_based(symptoms_text)
         else:
             return self._extract_rule_based(symptoms_text)
 
-    def _extract_llm(self, text):
-        response = self.client.beta.chat.completions.parse(
-            model="gpt-4o-mini",
-            messages=[
-                {"role": "system", "content": "You are a clinical AI agent. Extract patient symptoms into structured data. If severity is not stated, use 'unknown'."},
-                {"role": "user", "content": text}
-            ],
-            response_format=SymptomSchema,
-        )
-        return response.choices[0].message.parsed.model_dump()
+    def _extract_groq(self, text):
+        prompt = f"""You are a clinical AI agent. Extract patient symptoms and intensity into JSON format.
 
-    def _extract_rule_based(self, symbols_text):
-        text = symbols_text.lower()
+Patient Symptoms Text: "{text}"
+
+Output JSON matching this exact structure:
+{{
+  "fever": true|false,
+  "cough": true|false,
+  "chest_pain": true|false,
+  "breathing_difficulty": true|false,
+  "fatigue": true|false,
+  "headache": true|false,
+  "sore_throat": true|false,
+  "runny_nose": true|false,
+  "vomiting": true|false,
+  "bleeding": true|false,
+  "abdominal_pain": true|false,
+  "dizziness": true|false,
+  "diarrhea": true|false,
+  "rash": true|false,
+  "joint_pain": true|false,
+  "nausea": true|false,
+  "loss_of_appetite": true|false,
+  "confusion": true|false,
+  "back_pain": true|false,
+  "swelling": true|false,
+  "duration_days": number|null,
+  "severity": "mild"|"moderate"|"severe"|"unknown"
+}}"""
+
+        response = self.client.chat.completions.create(
+            model="llama-3.1-8b-instant",
+            messages=[
+                {"role": "system", "content": "You extract structured clinical symptoms from patient text. Output JSON only."},
+                {"role": "user", "content": prompt}
+            ],
+            max_tokens=400,
+            temperature=0.1,
+            response_format={"type": "json_object"}
+        )
+        return json.loads(response.choices[0].message.content)
+
+    NEGATION_WORDS = ("no ", "not ", "without ", "denies ", "denied ", "negative for ", "absence of ")
+
+    def _is_negated(self, text: str, keyword: str, window: int = 4) -> bool:
+        idx = text.find(keyword)
+        if idx == -1:
+            return False
+        preceding = text[:idx].split()[-window:]
+        preceding_str = " ".join(preceding) + " "
+        return any(neg in preceding_str for neg in self.NEGATION_WORDS)
+
+    def _mark(self, structured: dict, text: str, field: str, keywords: tuple) -> None:
+        for kw in keywords:
+            if kw in text and not self._is_negated(text, kw):
+                structured[field] = True
+                break
+
+    def _extract_rule_based(self, symptoms_text):
+        text = str(symptoms_text).lower()
         structured: dict[str, bool | str | int | None] = {
             "fever": False,
             "cough": False,
@@ -83,7 +105,6 @@ class SymptomExtractor:
             "runny_nose": False,
             "vomiting": False,
             "bleeding": False,
-            # New symptoms
             "abdominal_pain": False,
             "dizziness": False,
             "diarrhea": False,
@@ -98,33 +119,39 @@ class SymptomExtractor:
             "severity": "unknown"
         }
 
-        if "fever" in text: structured["fever"] = True
-        if "cough" in text: structured["cough"] = True
-        if "chest pain" in text: structured["chest_pain"] = True
-        if "breath" in text or "dyspnea" in text: structured["breathing_difficulty"] = True
-        if "fatigue" in text or "weakness" in text: structured["fatigue"] = True
-        if "headache" in text: structured["headache"] = True
-        if "sore throat" in text: structured["sore_throat"] = True
-        if "runny nose" in text or "nasal congestion" in text: structured["runny_nose"] = True
-        if "vomiting" in text: structured["vomiting"] = True
-        if "bleeding" in text or "blood" in text: structured["bleeding"] = True
-        # New symptom extraction
-        if "abdomen" in text or "abdominal" in text or "stomach ache" in text or "belly pain" in text: structured["abdominal_pain"] = True
-        if "dizzy" in text or "dizziness" in text or "vertigo" in text: structured["dizziness"] = True
-        if "diarrhea" in text or "diarrhoea" in text or "loose stools" in text or "loose motion" in text: structured["diarrhea"] = True
-        if "rash" in text or "skin rash" in text or "spots" in text or "petechiae" in text: structured["rash"] = True
-        if "joint pain" in text or "joint ache" in text or "arthralgia" in text or "bone pain" in text: structured["joint_pain"] = True
-        if "nausea" in text or "nauseated" in text or "feel sick" in text: structured["nausea"] = True
-        if "no appetite" in text or "loss of appetite" in text or "not eating" in text or "anorexia" in text: structured["loss_of_appetite"] = True
-        if "confused" in text or "confusion" in text or "disoriented" in text or "altered" in text: structured["confusion"] = True
-        if "back pain" in text or "lower back" in text or "backache" in text or "lumbar" in text: structured["back_pain"] = True
-        if "swelling" in text or "swollen" in text or "edema" in text or "oedema" in text: structured["swelling"] = True
+        self._mark(structured, text, "fever", ("fever", "pyrexia", "temperature", "hot", "chills", "காய்ச்சல்", "बुखार"))
+        self._mark(structured, text, "cough", ("cough", "coughing", "இருமல்", "खांसी"))
+        self._mark(structured, text, "chest_pain", ("chest pain", "pain in chest", "pain in my left chest", "left chest", "chest tightness", "chest pressure", "chest discomfort", "rib pain", "costochondritis", "chest ache", "heart pain", "நெஞ்சு வலி", "छाती में दर्द"))
+        self._mark(structured, text, "breathing_difficulty", ("breath", "dyspnea", "shortness of breath", "gasping", "hard to breathe", "cannot breathe", "can't breathe", "suffocating"))
+        self._mark(structured, text, "fatigue", ("fatigue", "weakness", "tired", "exhausted", "lethargy"))
+        self._mark(structured, text, "headache", ("headache", "head ache", "head pain", "migraine", "throbbing head", "தலைவலி", "सिरदर्द"))
+        self._mark(structured, text, "sore_throat", ("sore throat", "throat pain", "throat irritation"))
+        self._mark(structured, text, "runny_nose", ("runny nose", "nasal congestion", "sneezing", "cold", "சளி", "जुकाम"))
+        self._mark(structured, text, "vomiting", ("vomiting", "vomit", "throw up", "puke"))
+        self._mark(structured, text, "bleeding", ("bleeding", "blood", "hemorrhage", "petechiae"))
+        self._mark(structured, text, "abdominal_pain", ("abdomen", "abdominal", "stomach ache", "stomach pain", "belly pain", "gut pain", "gastric pain", "cramp", "வயிறு வலி", "पेट दर्द"))
+        self._mark(structured, text, "dizziness", ("dizzy", "dizziness", "vertigo", "spinning", "head spinning", "தலைச்சுற்றல்", "चक्कर"))
+        self._mark(structured, text, "diarrhea", ("diarrhea", "diarrhoea", "loose stools", "loose motion"))
+        self._mark(structured, text, "rash", ("rash", "skin rash", "spots", "hives", "urticaria"))
+        self._mark(structured, text, "joint_pain", ("joint pain", "joint ache", "arthralgia", "bone pain", "knee pain"))
+        self._mark(structured, text, "nausea", ("nausea", "nauseated", "feel sick"))
+        
+        if any(kw in text for kw in ("no appetite", "loss of appetite", "not eating", "anorexia")):
+            structured["loss_of_appetite"] = True
+
+        self._mark(structured, text, "confusion", ("confused", "confusion", "disoriented", "altered"))
+        self._mark(structured, text, "back_pain", ("back pain", "lower back", "backache", "lumbar", "sciatica", "முதுகு வலி", "पीठ दर्द"))
+        self._mark(structured, text, "swelling", ("swelling", "swollen", "edema", "oedema"))
 
         match = re.search(r"(\d+)\s*day", text)
         if match: structured["duration_days"] = int(match.group(1))
 
-        if "severe" in text: structured["severity"] = "severe"
-        elif "moderate" in text: structured["severity"] = "moderate"
-        elif "mild" in text: structured["severity"] = "mild"
+        # Check severity / intensity keywords used by patients
+        if any(kw in text for kw in ("severe", "sever", "extreme", "unbearable", "intense", "terrible", "excruciating", "excessive", "worst", "crushing", "acute", "heavy", "bad")):
+            structured["severity"] = "severe"
+        elif any(kw in text for kw in ("moderate", "more", "moe", "increasing", "getting worse", "worsening", "persistent", "frequent")):
+            structured["severity"] = "moderate"
+        elif any(kw in text for kw in ("mild", "slight", "minor", "small", "low")):
+            structured["severity"] = "mild"
 
         return structured

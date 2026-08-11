@@ -1,6 +1,8 @@
 import joblib
+import os
 
-model = joblib.load('models/disease_model.pkl')
+BASE_DIR = os.path.dirname(os.path.dirname(__file__))
+model = joblib.load(os.path.join(BASE_DIR, 'models', 'disease_model.pkl'))
 tests = [
     'knee pain swollen after running',
     'lower back pain radiating to leg',

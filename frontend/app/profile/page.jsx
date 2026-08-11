@@ -91,7 +91,7 @@ export default function ProfilePage() {
       .then(setActivity)
       .catch(() => setActivity([]))
       .finally(() => setLoadingActivity(false));
-  }, []);
+  }, [router]);
 
   const handleSave = async () => {
     setSaving(true); setSaveMsg("");

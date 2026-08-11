@@ -1,4 +1,6 @@
 import os
+import re
+import json
 import joblib
 from pydantic import BaseModel, Field
 from typing import List
@@ -6,72 +8,134 @@ from dotenv import load_dotenv
 from agents.symptom_extractor import SymptomExtractor
 
 try:
-    from openai import OpenAI
-    HAS_LLM_DEPS = True
+    from groq import Groq
+    HAS_GROQ = True
 except ImportError:
-    HAS_LLM_DEPS = False
+    HAS_GROQ = False
 
 load_dotenv()
-client = OpenAI(api_key=os.getenv("OPENAI_API_KEY")) if HAS_LLM_DEPS and os.getenv("OPENAI_API_KEY") else None
+_env_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), ".env")
+load_dotenv(dotenv_path=_env_path, override=True)
 
-class DiseaseProbability(BaseModel):
-    disease: str = Field(description="The formal Medical name of the disease")
-    probability: float = Field(description="The probability (0.0 to 1.0) of this diagnosis")
+groq_client = Groq(api_key=os.getenv("GROQ_API_KEY")) if HAS_GROQ and os.getenv("GROQ_API_KEY") else None
 
-class DifferentialSchema(BaseModel):
-    predicted_disease: str = Field(description="The single most likely primary diagnosis")
-    disease_probabilities: List[DiseaseProbability] = Field(description="Top 5 differential diagnoses with their confidence probabilities")
+
+# Multi-lingual keyword map for rule-based fallback when Groq is unconfigured or offline
+MULTILINGUAL_SYMPTOM_MAP = {
+    # Tamil
+    "காய்ச்சல்": "fever",
+    "காய்ச்சல் அடிக்குது": "fever",
+    "நெஞ்சு வலி": "chest pain",
+    "நெஞ்சில் வலி": "chest pain",
+    "தலைவலி": "headache",
+    "இருமல்": "cough",
+    "சளி": "cold runny nose",
+    "வயிறு வலி": "stomach pain abdominal ache",
+    "கால் வலி": "leg pain sciatica",
+    "முதுகு வலி": "lower back pain",
+    "கண் சிவப்பு": "red eye conjunctivitis",
+    "காது வலி": "ear pain infection",
+    "மலச்சிக்கல்": "constipation",
+    "தலைச்சுற்றல்": "dizziness vertigo",
+    # Hindi
+    "बुखार": "fever",
+    "छाती में दर्द": "chest pain",
+    "दर्द": "pain",
+    "सिरदर्द": "headache",
+    "खांसी": "cough",
+    "जुकाम": "cold runny nose",
+    "पेट दर्द": "stomach pain abdominal ache",
+    "पीठ दर्द": "back pain",
+    "चक्कर": "dizziness vertigo",
+}
+
 
 class PatientAgent:
+    _model_cache = None
 
     def __init__(self):
         BASE_DIR = os.path.dirname(os.path.dirname(__file__))
-        self.model = joblib.load(os.path.join(BASE_DIR, "models", "disease_model.pkl"))
+        if PatientAgent._model_cache is None:
+            PatientAgent._model_cache = joblib.load(os.path.join(BASE_DIR, "models", "disease_model.pkl"))
+        self.model = PatientAgent._model_cache
         self.extractor = SymptomExtractor()
 
     def analyze_patient(self, age, gender, symptoms, allergies, conditions):
         structured_symptoms = self.extractor.extract(symptoms)
 
-        if client:
-            try:
-                return self._analyze_with_llm(age, gender, symptoms, allergies, conditions, structured_symptoms)
-            except Exception as e:
-                print(f"PatientAgent LLM error: {e}")
-                return self._analyze_rule_based(age, gender, symptoms, allergies, conditions, structured_symptoms)
-        
-        return self._analyze_rule_based(age, gender, symptoms, allergies, conditions, structured_symptoms)
+        # 1. Primary Diagnosis using our trained dataset ML model
+        dataset_result = self._analyze_rule_based(age, gender, symptoms, allergies, conditions, structured_symptoms)
+        top_prob = dataset_result.get("disease_probabilities", [{}])[0].get("probability", 0)
 
-    def _analyze_with_llm(self, age, gender, symptoms, allergies, conditions, structured_symptoms):
-        prompt = f"""
-You are an expert Clinical Diagnostician. 
-Evaluate the following patient profile and symptoms to derive a highly accurate Differential Diagnosis list.
+        # 2. If dataset model has good confidence (>= 0.35), USE OUR DATASET MODEL!
+        if top_prob >= 0.35:
+            dataset_result["source"] = "DATASET_ML_MODEL"
+            return dataset_result
+
+        # 3. ONLY IF symptom/disease is NOT in our dataset (confidence < 35%), fall back to Groq!
+        if groq_client:
+            try:
+                groq_res = self._analyze_with_groq(age, gender, symptoms, allergies, conditions, structured_symptoms)
+                groq_res["source"] = "GROQ_FALLBACK"
+                return groq_res
+            except Exception as e:
+                print(f"PatientAgent Groq fallback exception: {e}")
+
+        dataset_result["source"] = "DATASET_ML_MODEL"
+        return dataset_result
+
+    def _analyze_with_groq(self, age, gender, symptoms, allergies, conditions, structured_symptoms):
+        prompt = f"""You are a world-class Senior Clinical Physician.
+Evaluate the patient profile and reported symptoms (which may be in English, Tamil, Hindi, or any language) and determine the exact primary diagnosis and top 5 differential diagnoses.
 
 Patient Profile:
 - Age: {age}
 - Gender: {gender}
 - Pre-existing Conditions: {conditions}
-- Allergies: {allergies}
+- Known Allergies: {allergies}
 - Reported Symptoms: {symptoms}
-- Extracted Symptoms: {structured_symptoms}
 
-Instructions:
-1. Act like a personalized, highly accurate medical doctor. 
-2. If the user just provides vague symptoms like 'fever' or 'high fever', do NOT predict 'Dengue Fever' or rare diseases as the primary diagnosis. Instead, assign the highest probability to 'Viral Fever' (>70%) and keep 'Dengue Fever' very low (<5%) to avoid panicking the patient, unless specific warning signs (e.g., rash, bleeding, joint pain) are explicitly mentioned.
-3. If specific dangerous symptoms are provided (e.g., 'fever with retro orbital pain and petechiae'), shift the heavy confidence towards the precise disease (e.g., Dengue Fever).
-4. Return the exact predicted_disease and a list of 5 disease_probabilities.
-"""
+CRITICAL MEDICAL RULES:
+1. Translate symptoms internally if written in Tamil, Hindi, or other languages.
+2. For isolated, acute fever without specific red-flag systemic signs (e.g. "fever", "காய்ச்சல்", "fever since morning"), assign primary diagnosis to "Viral Fever" (>70% confidence). Do NOT diagnose Dengue Fever, Typhoid, or rare severe conditions unless specific cardinal features (such as petechiae, retro-orbital pain, or severe jaundice) are explicitly described.
+3. For chest pain described as superficial, localized, or aggravated by movement/breathing (e.g. "pain in my left chest"), assign primary diagnosis to "Costochondritis" or "Musculoskeletal Chest Pain" or "Acid Reflux" based on clinical presentation.
+4. Output STRICT JSON only (no markdown, no prose) matching this format:
+{{
+  "predicted_disease": "Primary Diagnosis Name",
+  "disease_probabilities": [
+    {{"disease": "Primary Diagnosis Name", "probability": 0.85}},
+    {{"disease": "Differential Diagnosis 2", "probability": 0.10}},
+    {{"disease": "Differential Diagnosis 3", "probability": 0.03}},
+    {{"disease": "Differential Diagnosis 4", "probability": 0.01}},
+    {{"disease": "Differential Diagnosis 5", "probability": 0.01}}
+  ]
+}}"""
 
-        response = client.beta.chat.completions.parse(
-            model="gpt-4o-mini",
-            messages=[{"role": "system", "content": prompt}],
-            response_format=DifferentialSchema
+        response = groq_client.chat.completions.create(
+            model="llama-3.3-70b-versatile",
+            messages=[
+                {"role": "system", "content": "You are a clinical AI agent. Always output valid JSON."},
+                {"role": "user", "content": prompt}
+            ],
+            max_tokens=600,
+            temperature=0.2,
+            response_format={"type": "json_object"}
         )
 
-        parsed = response.choices[0].message.parsed
-        disease_probs = [{"disease": d.disease, "probability": d.probability} for d in parsed.disease_probabilities]
+        raw = response.choices[0].message.content
+        parsed = json.loads(raw)
 
-        # Ensure sorted
-        disease_probs = sorted(disease_probs, key=lambda x: x["probability"], reverse=True)
+        predicted_disease = parsed.get("predicted_disease", "Viral Fever")
+        disease_probs = parsed.get("disease_probabilities", [
+            {"disease": predicted_disease, "probability": 0.85}
+        ])
+
+        # Ensure probabilities are properly sorted and formatted
+        disease_probs = sorted(
+            [{"disease": d.get("disease", "Unknown"), "probability": float(d.get("probability", 0.5))} for d in disease_probs],
+            key=lambda x: x["probability"],
+            reverse=True
+        )
 
         return {
             "age": age,
@@ -80,12 +144,21 @@ Instructions:
             "structured_symptoms": structured_symptoms,
             "allergies": allergies,
             "conditions": conditions,
-            "predicted_disease": parsed.predicted_disease,
+            "predicted_disease": predicted_disease,
             "disease_probabilities": disease_probs[:5]
         }
 
+    def _normalize_symptoms(self, text: str) -> str:
+        """Map Tamil / Hindi words to English keywords for TF-IDF vectorizer."""
+        normalized = text.lower()
+        for key, val in MULTILINGUAL_SYMPTOM_MAP.items():
+            if key in text:
+                normalized += f" {val}"
+        return normalized
+
     def _analyze_rule_based(self, age, gender, symptoms, allergies, conditions, structured_symptoms):
-        probs = self.model.predict_proba([symptoms])[0]
+        normalized = self._normalize_symptoms(str(symptoms))
+        probs = self.model.predict_proba([normalized])[0]
         classes = self.model.classes_
 
         disease_probs = sorted(
@@ -107,5 +180,5 @@ Instructions:
             "allergies": allergies,
             "conditions": conditions,
             "predicted_disease": predicted_disease,
-            "disease_probabilities": disease_probs[:5]   # Top-5 differential
+            "disease_probabilities": disease_probs[:5]
         }

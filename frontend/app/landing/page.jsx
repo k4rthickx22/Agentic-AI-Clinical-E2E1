@@ -87,7 +87,8 @@ body { background: #030811; color: ${TEXT}; font-family: 'Inter', -apple-system,
 .cta-sub { font-size: 17px; color: ${TEXT2}; margin-bottom: 36px; line-height: 1.65; }
 .footer { padding: 48px; border-top: 1px solid ${BORDER}; text-align: center; color: ${TEXT2}; font-size: 13px; }
 .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(16px); z-index: 500; display: flex; align-items: center; justify-content: center; animation: fadeIn 0.2s ease; padding: 16px; }
-.modal { background: rgba(8,13,24,0.99); border: 1px solid ${BORDER}; border-radius: 26px; padding: 44px; width: 440px; max-width: 100%; max-height: 90vh; overflow-y: auto; animation: scaleIn 0.25s ease; }
+.modal { background: rgba(8,13,24,0.99); border: 1px solid ${BORDER}; border-radius: 26px; padding: 44px; width: 440px; max-width: 100%; max-height: 90vh; overflow-y: auto; animation: scaleIn 0.25s ease; -ms-overflow-style: none; scrollbar-width: none; }
+.modal::-webkit-scrollbar { display: none; }
 .modal-title { font-size: 26px; font-weight: 800; letter-spacing: -0.7px; margin-bottom: 6px; }
 .modal-sub { font-size: 14px; color: ${TEXT2}; margin-bottom: 30px; }
 .input-group { margin-bottom: 16px; }
@@ -300,9 +301,9 @@ export default function LandingPage() {
             my<span style={{ color: ACCENT, marginLeft: 1 }}>Doctor</span>
           </div>
           <div className="nav-links">
-            <span className="nav-link" onClick={() => {}}>Features</span>
-            <span className="nav-link" onClick={() => {}}>How It Works</span>
-            <span className="nav-link" onClick={() => {}}>Reviews</span>
+            <span className="nav-link" onClick={() => document.getElementById('features')?.scrollIntoView({ behavior: 'smooth' })}>Features</span>
+            <span className="nav-link" onClick={() => document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth' })}>How It Works</span>
+            <span className="nav-link" onClick={() => document.getElementById('reviews')?.scrollIntoView({ behavior: 'smooth' })}>Reviews</span>
           </div>
           <div className="nav-btns">
             <button className="btn btn-secondary" onClick={() => { closeModal(); setModal("login"); }}>Sign In</button>
@@ -317,9 +318,9 @@ export default function LandingPage() {
         {/* Mobile nav overlay */}
         <div className={`mobile-nav-overlay${mobileMenuOpen ? " open" : ""}`}>
           <button onClick={() => setMobileMenuOpen(false)} style={{ position: "absolute", top: 20, right: 20, background: "rgba(255,255,255,0.07)", border: "none", borderRadius: "50%", width: 38, height: 38, color: TEXT, cursor: "pointer", fontSize: 18, display: "flex", alignItems: "center", justifyContent: "center" }}>✕</button>
-          <span className="mobile-nav-link" onClick={() => setMobileMenuOpen(false)}>Features</span>
-          <span className="mobile-nav-link" onClick={() => setMobileMenuOpen(false)}>How It Works</span>
-          <span className="mobile-nav-link" onClick={() => setMobileMenuOpen(false)}>Reviews</span>
+          <span className="mobile-nav-link" onClick={() => { setMobileMenuOpen(false); document.getElementById('features')?.scrollIntoView({ behavior: 'smooth' }); }}>Features</span>
+          <span className="mobile-nav-link" onClick={() => { setMobileMenuOpen(false); document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth' }); }}>How It Works</span>
+          <span className="mobile-nav-link" onClick={() => { setMobileMenuOpen(false); document.getElementById('reviews')?.scrollIntoView({ behavior: 'smooth' }); }}>Reviews</span>
           <div className="mobile-nav-btns">
             <button className="btn btn-secondary btn-full" onClick={() => { setMobileMenuOpen(false); closeModal(); setModal("login"); }}>Sign In</button>
             <button className="btn btn-primary btn-full" onClick={() => { setMobileMenuOpen(false); closeModal(); setModal("signup"); }}>Get Started Free</button>
@@ -355,7 +356,7 @@ export default function LandingPage() {
         </section>
 
         {/* Features */}
-        <section className="features">
+        <section id="features" className="features">
           <div className="section-heading">
             <div className="section-tag">Everything You Need</div>
             <div className="section-title">Like A Real Doctor, In Your Pocket</div>
@@ -373,7 +374,7 @@ export default function LandingPage() {
         </section>
 
         {/* How It Works */}
-        <section className="how-it-works">
+        <section id="how-it-works" className="how-it-works">
           <div className="section-heading">
             <div className="section-tag">Simple Process</div>
             <div className="section-title">How It Works</div>
@@ -391,11 +392,11 @@ export default function LandingPage() {
         </section>
 
         {/* Testimonials */}
-        <section className="testimonials">
+        <section id="reviews" className="testimonials">
           <div className="section-heading">
             <div className="section-tag">Real Stories</div>
             <div className="section-title">Patients Love myDoctor</div>
-            <div className="section-sub">Helping people in moments when a doctor isn't available</div>
+            <div className="section-sub">Helping people in moments when a doctor isn&apos;t available</div>
           </div>
           <div className="testi-grid">
             {TESTIMONIALS.map((t, i) => (
@@ -454,7 +455,7 @@ export default function LandingPage() {
                       {loading ? <div style={{ width: 16, height: 16, border: "2px solid rgba(255,255,255,0.3)", borderTopColor: "white", borderRadius: "50%", animation: "spin 0.7s linear infinite" }} /> : "Sign In →"}
                     </button>
                   </form>
-                  <div className="modal-footer">Don't have an account? <span onClick={() => setModal("signup")}>Create one free</span></div>
+                  <div className="modal-footer">Don&apos;t have an account? <span onClick={() => setModal("signup")}>Create one free</span></div>
                 </>
               ) : modal === "forgot" ? (
                 <>

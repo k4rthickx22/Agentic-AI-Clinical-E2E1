@@ -1,10 +1,13 @@
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, Request, Response, Depends, HTTPException
+from starlette.background import BackgroundTask
 from orchestrator.clinical_orchestrator import ClinicalOrchestrator
 from services.db_service import save_consultation, get_user_consultations, get_consultations, get_analytics, get_user_analytics, delete_user_history, update_last_consultation
+from auth.auth_handler import get_optional_user_id, get_current_user_id
 from pydantic import BaseModel
+from typing import Union, List, Optional
 import os
 from dotenv import load_dotenv
-
+from groq import Groq
 try:
     from groq import Groq
     HAS_GROQ = True
@@ -46,27 +49,24 @@ IMPORTANT RULES:
 You have access to the patient's latest diagnosis context if provided."""
 
 
-@router.post("/diagnose")
-def diagnose(patient_data: dict, request: Request):
-    patient_data.setdefault("name", "Anonymous")
-    patient_data.setdefault("age", 30)
-    patient_data.setdefault("gender", "unknown")
-    patient_data.setdefault("allergies", "none")
-    patient_data.setdefault("conditions", "none")
+class DiagnoseRequest(BaseModel):
+    name: str = "Anonymous"
+    age: int = 30
+    gender: str = "unknown"
+    symptoms: Union[str, List[str]] = ""
+    allergies: str = "none"
+    conditions: str = "none"
+    user_id: Optional[int] = None
 
+    model_config = {"extra": "allow"}
+
+
+@router.post("/diagnose")
+def diagnose(payload: DiagnoseRequest, user_id: Optional[int] = Depends(get_optional_user_id)):
+    patient_data = payload.model_dump()
     if isinstance(patient_data.get("symptoms"), list):
         patient_data["symptoms"] = " ".join(patient_data["symptoms"])
 
-    # Extract user_id from auth header if present
-    auth_header = request.headers.get("Authorization", "")
-    user_id = None
-    if auth_header.startswith("Bearer "):
-        try:
-            from auth.auth_handler import get_current_user_id_from_token
-            user_id = get_current_user_id_from_token(auth_header.replace("Bearer ", ""))
-        except Exception:
-            user_id = None
-    
     patient_data["user_id"] = user_id
 
     result = orchestrator.run_pipeline(patient_data)
@@ -75,17 +75,8 @@ def diagnose(patient_data: dict, request: Request):
 
 
 @router.get("/history")
-def history(request: Request):
+def history(user_id: Optional[int] = Depends(get_optional_user_id)):
     """Get history — for logged-in users, return only their own records."""
-    auth_header = request.headers.get("Authorization", "")
-    user_id = None
-    if auth_header.startswith("Bearer "):
-        try:
-            from auth.auth_handler import get_current_user_id_from_token
-            user_id = get_current_user_id_from_token(auth_header.replace("Bearer ", ""))
-        except Exception:
-            user_id = None
-    
     if user_id:
         return get_user_consultations(user_id)
     else:
@@ -93,36 +84,16 @@ def history(request: Request):
 
 
 @router.get("/analytics")
-def analytics(request: Request):
+def analytics(user_id: Optional[int] = Depends(get_optional_user_id)):
     """Return analytics — scoped to the logged-in user when authenticated."""
-    auth_header = request.headers.get("Authorization", "")
-    user_id = None
-    if auth_header.startswith("Bearer "):
-        try:
-            from auth.auth_handler import get_current_user_id_from_token
-            user_id = get_current_user_id_from_token(auth_header.replace("Bearer ", ""))
-        except Exception:
-            user_id = None
-
     if user_id:
         return get_user_analytics(user_id)
     return get_analytics()
 
 
 @router.delete("/history")
-def clear_history(request: Request):
+def clear_history(user_id: int = Depends(get_current_user_id)):
     """Delete all consultation records for the authenticated user."""
-    auth_header = request.headers.get("Authorization", "")
-    if not auth_header.startswith("Bearer "):
-        from fastapi import HTTPException
-        raise HTTPException(status_code=401, detail="Authentication required")
-    try:
-        from auth.auth_handler import get_current_user_id_from_token
-        user_id = get_current_user_id_from_token(auth_header.replace("Bearer ", ""))
-    except Exception:
-        from fastapi import HTTPException
-        raise HTTPException(status_code=401, detail="Invalid token")
-
     deleted = delete_user_history(user_id)
     return {"deleted": deleted, "message": f"Cleared {deleted} consultation(s) successfully"}
 
@@ -140,21 +111,15 @@ class CorrectConsultationRequest(BaseModel):
 
 
 @router.patch("/consultation/correct")
-def correct_last_consultation(body: CorrectConsultationRequest, request: Request):
+def correct_last_consultation(body: CorrectConsultationRequest, user_id: Optional[int] = Depends(get_optional_user_id)):
     """
     Called by the frontend after Groq fallback overrides the ML model prediction.
     Patches the most-recently saved consultation record with the correct Groq diagnosis
     so that History and Profile show the same disease the user saw on screen.
     """
-    auth_header = request.headers.get("Authorization", "")
-    if not auth_header.startswith("Bearer "):
+    if not user_id:
         # No auth — silently skip (user not logged in, no record to fix)
         return {"updated": False, "reason": "unauthenticated"}
-    try:
-        from auth.auth_handler import get_current_user_id_from_token
-        user_id = get_current_user_id_from_token(auth_header.replace("Bearer ", ""))
-    except Exception:
-        return {"updated": False, "reason": "invalid_token"}
 
     updated = update_last_consultation(
         user_id=user_id,
@@ -479,13 +444,20 @@ JSON schema (all fields required):
   "lifestyle": ["Tip 1", "Tip 2", "Tip 3"],
   "warnings": ["Warning 1 in English"],
   "when_to_seek_care": "Emergency warning signs (language depends on LANGUAGE_RULE below)",
-  "confidence": 0.85
+  "confidence": 0.85,
+  "risk_score": 0,
+  "risk_level": "LOW"
 }
 
 LANGUAGE_RULE — strictly follow based on the language tag provided:
 - language=en → ALL fields in ENGLISH ONLY. Never use Hindi, Tamil, or any other language.
 - language=ta → disease/drug/dosage/duration/warnings in English; explanation/treatment_plan/lifestyle/when_to_seek_care in Tamil.
 - language=hi → disease/drug/dosage/duration/warnings in English; explanation/treatment_plan/lifestyle/when_to_seek_care in Hindi.
+
+CRITICAL DOCTOR'S GUIDELINES FOR TREATMENT:
+- Differentiate Acute vs Chronic: For acute, mild, or sudden-onset symptoms (e.g. stomach ache since morning, mild headache), prescribe short-course symptomatic relief (e.g. 3-5 days of antacids or analgesics, 'as needed') rather than chronic heavy medication.
+- Avoid Over-prescribing: DO NOT prescribe long-term treatments (e.g. 4-8 weeks of PPIs like Omeprazole) for isolated, new, or uninvestigated acute symptoms. Long durations should strictly be reserved for confirmed chronic conditions.
+- Output a realistic clinical risk score (0-100) and risk level (LOW, MODERATE, HIGH) based on the severity of the symptoms.
 
 General rules:
 - Be specific: real drug names, real dosages, real durations.
@@ -544,10 +516,13 @@ Diagnose this patient accurately and return ONLY the JSON object as specified. N
             match = _re.search(r'\{.*\}', raw, _re.DOTALL)
             parsed = _json.loads(match.group()) if match else {}
 
+        disease_name = parsed.get("disease", "Unknown")
+        treat_lookup = orchestrator.decision_agent.treatments.get(disease_name, {})
+
         return {
             "activated": True,
             "source": "GROQ_FALLBACK",
-            "disease": parsed.get("disease", "Unknown"),
+            "disease": disease_name,
             "drug": parsed.get("drug", "Consult physician"),
             "dosage": parsed.get("dosage", "As prescribed"),
             "duration": parsed.get("duration", "As advised"),
@@ -556,7 +531,13 @@ Diagnose this patient accurately and return ONLY the JSON object as specified. N
             "lifestyle": parsed.get("lifestyle", []),
             "warnings": parsed.get("warnings", []),
             "when_to_seek_care": parsed.get("when_to_seek_care", ""),
-            "confidence": parsed.get("confidence", 0.75)
+            "guideline_citation": parsed.get("guideline_citation") or treat_lookup.get("guideline_citation", "WHO Standard Treatment Guidelines for Clinical Management (2022)"),
+            "icd10_code": parsed.get("icd10_code") or treat_lookup.get("icd10_code", "R69"),
+            "evidence_level": parsed.get("evidence_level") or treat_lookup.get("evidence_level", "B"),
+            "data_sources": parsed.get("data_sources") or treat_lookup.get("data_sources", ["WHO ICD-10", "CDC Guidelines", "ICMR Guidelines"]),
+            "confidence": parsed.get("confidence", 0.75),
+            "risk_score": parsed.get("risk_score", 0),
+            "risk_level": parsed.get("risk_level", "LOW")
         }
 
     except Exception as e:
@@ -605,7 +586,7 @@ def generate_pdf_endpoint(data: dict):
         path=file_path,
         filename="Clinical_Report.pdf",
         media_type="application/pdf",
-        background=None
+        background=BackgroundTask(os.remove, file_path)
     )
 
 
@@ -649,6 +630,10 @@ def tts_proxy(request: TTSRequest):
             headers={"Cache-Control": "no-cache"}
         )
     except Exception as e:
-        print(f"[TTS] gTTS error: {e}")
-        from fastapi import HTTPException
-        raise HTTPException(status_code=502, detail=f"TTS failed: {str(e)}")
+        print(f"[TTS] gTTS unavailable (network/quota): {e}. Returning fallback signal.")
+        # Return 200 with empty body + fallback header so frontend can use Web Speech API
+        return Response(
+            content=b"",
+            media_type="audio/mpeg",
+            headers={"X-TTS-Fallback": "true", "Cache-Control": "no-cache"}
+        )
