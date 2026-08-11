@@ -30,14 +30,16 @@ def home():
 @app.get("/api/health")
 def health():
     """Health check endpoint — used by frontend to verify backend connectivity."""
+    db_status = "disconnected"
     try:
         from sqlalchemy import text
         from database.db import SessionLocal
         db = SessionLocal()
         db.execute(text("SELECT 1"))
         db.close()
-        return {"status": "ok", "database": "connected", "version": "2.0.0"}
+        db_status = "connected"
     except Exception as e:
-        return {"status": "error", "database": "disconnected", "detail": str(e)}
+        db_status = f"error: {str(e)}"
+    return {"status": "ok", "database": db_status, "version": "2.0.0"}
 
 
