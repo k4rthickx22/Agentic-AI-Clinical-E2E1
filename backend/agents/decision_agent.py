@@ -1,6 +1,7 @@
 import os
 import json
 import csv
+from agents.clinical_reference import get_recommended_lab_tests
 
 
 # Map ML model class names → treatment lookup keys
@@ -35,6 +36,7 @@ DISEASE_ALIASES = {
     # Headache types
     "Migraine": "Migraine",
     "Tension Headache": "Tension Headache",
+    "Tension-Type Headache": "Tension Headache",
     "Cluster Headache": "Cluster Headache",
     "Sinus Headache": "Sinus Headache",
     # Infections
@@ -51,8 +53,42 @@ DISEASE_ALIASES = {
     # Skin
     "Skin Allergy": "Skin Allergy",
     "Urticaria": "Skin Allergy",
+    "Acute urticaria (allergic)": "Skin Allergy",
+    "Acute Urticaria": "Skin Allergy",
     "Eczema": "Skin Allergy",
     "Contact Dermatitis": "Skin Allergy",
+    # Chest & Musculoskeletal
+    "Costochondritis": "Costochondritis",
+    "Chest Pain": "Costochondritis",
+    "Musculoskeletal Chest Pain": "Costochondritis",
+    "Acid Reflux": "Acid Reflux",
+    "GERD": "Acid Reflux",
+    "Knee Pain": "Knee Pain",
+    "Lower Back Pain": "Lower Back Pain",
+    "Back Pain": "Lower Back Pain",
+    "Muscle Strain": "Muscle Strain",
+    "Ankle Sprain": "Ankle Sprain",
+    "Plantar Fasciitis": "Plantar Fasciitis",
+    "Tennis Elbow": "Tennis Elbow",
+    "Sciatica": "Sciatica",
+    "Osteoarthritis": "Osteoarthritis",
+    "Carpal Tunnel Syndrome": "Carpal Tunnel Syndrome",
+    "Neck Pain": "Neck Pain",
+    "Shoulder Pain": "Shoulder Pain",
+    # EENT
+    "Ear Infection": "Ear Infection",
+    "Conjunctivitis": "Conjunctivitis",
+    "Tonsillitis": "Tonsillitis",
+    "Sinusitis": "Sinusitis",
+    # GI & Mental Health & General
+    "Constipation": "Constipation",
+    "Haemorrhoids": "Haemorrhoids",
+    "Hemorrhoids": "Haemorrhoids",
+    "Irritable Bowel Syndrome": "Irritable Bowel Syndrome",
+    "IBS": "Irritable Bowel Syndrome",
+    "Insomnia": "Insomnia",
+    "Anxiety": "Anxiety",
+    "Vertigo": "Vertigo",
 }
 
 
@@ -148,7 +184,7 @@ class DecisionAgent:
         # Filter by age range and allergy safety
         safe = [
             d for d in candidates
-            if d["min_age"] <= patient_age <= d["max_age"]
+            if (patient_age is None or d["min_age"] <= patient_age <= d["max_age"])
             and (d["allergy"] == "None" or d["allergy"].lower() not in allergies_lower)
         ]
 
@@ -159,17 +195,96 @@ class DecisionAgent:
         safe.sort(key=lambda x: x["effectiveness_score"], reverse=True)
         return safe[0] if safe else None
 
+    def _call_api_fallback_for_treatment(self, disease: str, symptoms: str = "", age: int = None, allergies: str = "none", conditions: str = "none") -> dict:
+        """
+        Dynamic LLM API Fallback for Drug, Dosage, Duration, and Treatment Plan
+        tailored to patient-reported symptoms and primary diagnosis when dataset matches are missing.
+        """
+        try:
+            from api.diagnosis_api import groq_client, call_groq
+            if not groq_client:
+                return {}
+
+            prompt = f"""You are Dr. MedAI, an expert clinical physician assistant.
+Provide a personalized medical treatment plan for the following patient based on their primary diagnosis and reported symptoms:
+
+PATIENT CASE DETAILS:
+- Primary Diagnosis: {disease}
+- Patient-Reported Symptoms: {symptoms if symptoms else 'General symptoms of ' + disease}
+- Patient Age: {age}
+- Pre-existing Conditions: {conditions}
+- Known Allergies: {allergies}
+
+REQUIREMENTS FOR JSON RESPONSE:
+1. "drug": Recommend the most effective first-line medication name and strength tailored to {disease} and symptoms ({symptoms}).
+2. "dosage": State exact daily dosing instructions, administration timing relative to food, and safety limits.
+3. "duration": State explicit duration of treatment course (e.g. 3-5 days, 7 days, or ongoing maintenance).
+4. "treatment_plan": Provide a 6-step actionable clinical plan array:
+   - Step 1: Clinical Confirmation & Baseline Assessment for {disease}
+   - Step 2: Pharmacotherapy Initiation (exact drug & dosage)
+   - Step 3: Treatment Schedule & Duration Protocol
+   - Step 4: Symptom-Specific Relief & Supportive Care for {symptoms}
+   - Step 5: Daily Symptom & Vital Tracking
+   - Step 6: Red Flags & Emergency Escalation
+
+Return ONLY a valid JSON object with this exact structure:
+{{
+  "disease": "{disease}",
+  "drug": "First-line medication name and strength",
+  "dosage": "Exact dosage instructions",
+  "duration": "Treatment duration course",
+  "treatment_plan": [
+    "Step 1: Clinical Confirmation & Baseline Assessment",
+    "Step 2: Start prescribed medication at exact dose",
+    "Step 3: Treatment Schedule & Duration Protocol",
+    "Step 4: Symptom-Specific Relief & Supportive Care",
+    "Step 5: Daily Symptom & Vital Tracking",
+    "Step 6: Red Flags & Emergency Escalation"
+  ]
+}}"""
+            response = call_groq(
+                groq_client,
+                messages=[
+                    {"role": "system", "content": "You are a clinical physician assistant. Output valid JSON only."},
+                    {"role": "user", "content": prompt}
+                ],
+                model_type="large",
+                max_tokens=800,
+                temperature=0.3,
+                response_format={"type": "json_object"}
+            )
+            raw = response.choices[0].message.content
+            try:
+                parsed = json.loads(raw)
+            except Exception:
+                import re as _re
+                match = _re.search(r'\{.*\}', raw, _re.DOTALL)
+                parsed = json.loads(match.group()) if match else {}
+            return parsed if isinstance(parsed, dict) else {}
+        except Exception as e:
+            print(f"[DecisionAgent] LLM API Fallback error: {e}")
+            return {}
+
     def make_decision(self, profile: dict, ranked_drugs: list) -> dict:
         """
-        Select the best treatment plan from ranked_drugs with fallback to treatments.json.
+        Select the best treatment plan from ranked_drugs with fallback to treatments.json & Groq LLM API.
         """
         predicted_disease = profile.get("predicted_disease", "Unknown")
+        symptoms = str(profile.get("symptoms", ""))
         resolved = self._resolve_disease(predicted_disease)
-        age = int(profile.get("age", 30) or 30)
+        age = profile.get("age")
+        if age is not None:
+            try:
+                age = int(age)
+            except (ValueError, TypeError):
+                age = None
         allergies = str(profile.get("allergies", ""))
+        conditions = str(profile.get("conditions", ""))
 
-        # Fetch full treatment from JSON
-        treatment_data = self.treatments.get(resolved, self.treatments.get(predicted_disease, {}))
+        # Fetch full treatment from JSON (safely guarantee a dict is returned)
+        treatment_data = self.treatments.get(resolved) or self.treatments.get(predicted_disease)
+        if not isinstance(treatment_data, dict):
+            treatment_data = {}
 
         # Fetch best drug from CSV for this patient
         csv_drug = self._pick_best_drug_from_csv(resolved, age, allergies)
@@ -180,8 +295,38 @@ class DecisionAgent:
             else treatment_data.get("drug")
         )
 
-        if not recommended_drug or recommended_drug == "Consult a physician":
-            recommended_drug = self._get_fallback_drug(resolved)
+        api_fallback = {}
+        if not recommended_drug or recommended_drug in ("Consult a physician", "Consult physician"):
+            api_fallback = self._call_api_fallback_for_treatment(resolved, symptoms, age, allergies, conditions)
+            recommended_drug = api_fallback.get("drug") or self._get_fallback_drug(resolved)
+
+        # Antibiotic Stewardship Validation (NICE/WHO/ICMR Guidelines)
+        # Prevent antibiotic recommendations for uncomplicated viral conditions or unconfirmed febrile syndromes
+        UNCOMPLICATED_VIRAL_CONDITIONS = {
+            "Common Cold", "Acute Upper Respiratory Infection", "Viral Fever",
+            "Acute Bronchitis", "Bronchitis", "Influenza", "Viral Pharyngitis", "Allergic Rhinitis",
+            "Sinus Headache", "Tension Headache", "Migraine", "Normal Fever"
+        }
+        ANTIBIOTIC_KEYWORDS = (
+            "amoxicillin", "azithromycin", "ciprofloxacin", "augmentin", "doxycycline",
+            "cephalexin", "clarithromycin", "amoxicillin-clavulanate", "levofloxacin",
+            "ceftriaxone", "cotrimoxazole", "metronidazole"
+        )
+        
+        # If acute viral condition, or unconfirmed febrile presentation, withhold routine empirical antibiotics
+        certainty_flag = profile.get("flag", "possible")
+        is_unconfirmed = certainty_flag in ("possible", "suspected", "insufficient_information")
+        
+        if (resolved in UNCOMPLICATED_VIRAL_CONDITIONS or (resolved == "Bacterial Fever" and is_unconfirmed)) and recommended_drug:
+            if any(ab in recommended_drug.lower() for ab in ANTIBIOTIC_KEYWORDS):
+                # Replace with evidence-based supportive care and antipyretic relief
+                if treatment_data.get("drug") and not any(ab in treatment_data["drug"].lower() for ab in ANTIBIOTIC_KEYWORDS):
+                    recommended_drug = treatment_data["drug"]
+                else:
+                    recommended_drug = "Symptomatic supportive care (Antibiotics not indicated for uncomplicated or unconfirmed viral/febrile illness)"
+                    if treatment_data.get("dosage"):
+                        # If dosage had antibiotics, clean it
+                        dosage = "Symptomatic relief (e.g. Paracetamol as needed for fever/pain) | Adequate oral hydration"
 
         # Build dosage string
         if csv_drug and csv_drug.get("dosage"):
@@ -189,10 +334,12 @@ class DecisionAgent:
             if treatment_data.get("dosage"):
                 dosage = treatment_data["dosage"]
         else:
-            dosage = treatment_data.get("dosage", "Take 1 tablet as prescribed or as needed for symptomatic relief")
+            dosage = treatment_data.get("dosage") or api_fallback.get("dosage") or self._get_fallback_dosage(resolved, recommended_drug)
 
-        duration = treatment_data.get("duration", "3–5 days (until symptoms resolve)")
+        duration = treatment_data.get("duration") or api_fallback.get("duration") or self._get_fallback_duration(resolved)
         lifestyle = treatment_data.get("lifestyle", [])
+        if isinstance(lifestyle, list):
+            lifestyle = [l.get("tip", l.get("description", str(l))) if isinstance(l, dict) else str(l) for l in lifestyle]
         if not lifestyle or not isinstance(lifestyle, list) or len(lifestyle) == 0:
             lifestyle = self._get_fallback_lifestyle(resolved)
 
@@ -202,8 +349,15 @@ class DecisionAgent:
         # Build warnings
         warnings = self._build_warnings(profile, recommended_drug, resolved)
 
-        # Build step-by-step plan
-        treatment_plan = self._build_treatment_plan(resolved, recommended_drug, dosage, duration)
+        # Diagnostic Blood / Laboratory Test Assessment
+        recommended_lab_tests = get_recommended_lab_tests(resolved, symptoms)
+
+        # Build step-by-step plan (prefer JSON treatment_plan > API Fallback > Rule-based Plan)
+        json_plan = treatment_data.get("treatment_plan") or api_fallback.get("treatment_plan")
+        if isinstance(json_plan, list) and len(json_plan) > 0:
+            treatment_plan = json_plan
+        else:
+            treatment_plan = self._build_treatment_plan(resolved, recommended_drug, dosage, duration, recommended_lab_tests)
 
         # Extract Authorised Healthcare Guideline Metadata
         guideline_citation = treatment_data.get("guideline_citation", "WHO Standard Treatment Guidelines for Clinical Management (2022)")
@@ -225,19 +379,62 @@ class DecisionAgent:
             "icd10_code": icd10_code,
             "evidence_level": evidence_level,
             "data_sources": data_sources,
+            "recommended_lab_tests": recommended_lab_tests,
         }
 
     def _get_fallback_drug(self, disease: str) -> str:
         dl = disease.lower()
-        if "costochondritis" in dl or "chest pain" in dl or "muscle" in dl or "joint" in dl:
+        if "costochondritis" in dl or "chest pain" in dl or "rib pain" in dl:
             return "Ibuprofen 400mg"
-        if "fever" in dl or "headache" in dl or "cold" in dl:
+        if "dengue" in dl or "typhoid" in dl or "malaria" in dl or "fever" in dl or "headache" in dl or "cold" in dl or "flu" in dl:
             return "Paracetamol 650mg"
-        if "reflux" in dl or "gastric" in dl or "acidity" in dl:
+        if "pneumonia" in dl:
+            return "Amoxicillin 500mg (Physician prescription required)"
+        if "bronchit" in dl or "cough" in dl or "respiratory" in dl:
+            return "Guaifenesin 400mg (Hydration & steam inhalation)"
+        if "reflux" in dl or "gastric" in dl or "acidity" in dl or "gerd" in dl or "ulcer" in dl:
             return "Pantoprazole 40mg"
-        if "allergy" in dl or "skin" in dl or "rash" in dl:
+        if "diarrhea" in dl or "gastroenteritis" in dl or "food poisoning" in dl:
+            return "Oral Rehydration Salts (ORS) + Zinc 20mg"
+        if "uti" in dl or "urinary" in dl or "bladder" in dl:
+            return "Nitrofurantoin 100mg"
+        if "allergy" in dl or "skin" in dl or "rash" in dl or "hives" in dl:
             return "Cetirizine 10mg"
+        if "diabet" in dl:
+            return "Metformin 500mg"
+        if "hypertension" in dl or "high bp" in dl or "blood pressure" in dl:
+            return "Amlodipine 5mg"
+        if "migraine" in dl:
+            return "Naproxen 500mg"
         return "Paracetamol 500mg"
+
+    def _get_fallback_dosage(self, disease: str, drug: str) -> str:
+        d = drug.lower()
+        if "paracetamol" in d:
+            return "650mg every 6 hours after food as needed (maximum 4g per day)"
+        if "ibuprofen" in d:
+            return "400mg every 8 hours with food or milk (maximum 1.2g per day)"
+        if "pantoprazole" in d or "omeprazole" in d:
+            return "40mg once daily in the morning 30 minutes before breakfast"
+        if "amoxicillin" in d:
+            return "500mg three times daily after meals at 8-hour intervals"
+        if "cetirizine" in d:
+            return "10mg once daily at bedtime"
+        if "metformin" in d:
+            return "500mg twice daily with morning and evening meals"
+        if "amlodipine" in d:
+            return "5mg once daily in the morning"
+        if "ors" in d or "rehydration" in d:
+            return "Dissolve 1 sachet in 1 liter clean water; drink 200ml after each loose stool"
+        return "Take 1 tablet as prescribed after food with a full glass of water"
+
+    def _get_fallback_duration(self, disease: str) -> str:
+        dl = disease.lower()
+        if any(c in dl for c in ["dengue", "pneumonia", "typhoid", "malaria", "sepsis", "bacterial", "chest pain", "cardiac", "stroke", "meningitis", "cluster"]):
+            return "Immediate: Consult nearby hospital or doctor immediately"
+        if any(c in dl for c in ["diabet", "hypertension", "thyroid", "asthma", "anemia", "chronic", "osteoarth"]):
+            return "Immediate: Consult doctor for prescription & management plan (Do not self-treat)"
+        return "2–3 days (consult nearby doctor if symptoms persist)"
 
     def _get_fallback_lifestyle(self, disease: str) -> list:
         dl = disease.lower()
@@ -249,7 +446,7 @@ class DecisionAgent:
                 "Practice relaxed, gentle deep breathing exercises",
                 "Avoid activities that provoke sharp chest wall pain"
             ]
-        if "fever" in dl or "cold" in dl or "flu" in dl:
+        if "fever" in dl or "cold" in dl or "flu" in dl or "dengue" in dl:
             return [
                 "Drink 8-10 glasses of fluids (water, warm soups, electrolyte solutions) daily",
                 "Get at least 8 hours of uninterrupted bed rest daily",
@@ -282,8 +479,16 @@ class DecisionAgent:
                 "Monitor closely during treatment and inform your doctor."
             )
 
-        age = int(profile.get("age", 30) or 30)
-        if age < 12:
+        age = profile.get("age")
+        if age is not None:
+            try:
+                age = int(age)
+            except (ValueError, TypeError):
+                age = None
+
+        if age is None:
+            warnings.append("⚠️ Age not provided: Dosage may need adjustment. Please provide patient age for accurate treatment.")
+        elif age < 12:
             warnings.append("⚠️ Pediatric patient: Dosage must be adjusted per body weight. Confirm with a pediatrician before use.")
         elif age > 65:
             warnings.append("⚠️ Elderly patient: Start at lower dosage and monitor for adverse effects, especially kidney and liver function.")
@@ -298,12 +503,31 @@ class DecisionAgent:
 
         return warnings if warnings else ["✅ No specific allergy or safety concerns detected. Follow dosage instructions carefully."]
 
-    def _build_treatment_plan(self, disease: str, drug: str, dosage: str, duration: str) -> list:
-        return [
-            f"1️⃣ Confirm diagnosis of {disease} — consult a doctor for verification if needed.",
-            f"2️⃣ Start {drug} at the prescribed dosage: {dosage}.",
-            f"3️⃣ Continue treatment for: {duration}.",
-            "4️⃣ Track symptoms daily — note any changes or new symptoms.",
-            "5️⃣ Follow all lifestyle recommendations for faster recovery.",
-            "6️⃣ Follow up with your doctor if symptoms persist or worsen.",
+    def _build_treatment_plan(self, disease: str, drug: str, dosage: str, duration: str, lab_tests: dict | None = None) -> list:
+        is_immediate = "immediate" in duration.lower()
+        step3 = (
+            f"3️⃣ Clinical Action & Referral: {duration}. Do not rely solely on home management."
+            if is_immediate
+            else f"3️⃣ Treatment Schedule & Duration: Maintain exact medication timing for a course of {duration}. If symptoms persist beyond 2–3 days, consult a physician."
+        )
+
+        plan = [
+            f"1️⃣ Clinical Confirmation & Assessment: Confirm clinical presentation of {disease}.",
+            f"2️⃣ Pharmacotherapy Guidance: Recommended regimen: {drug} ({dosage}).",
+            step3,
         ]
+
+        if lab_tests and lab_tests.get("required"):
+            test_summary = ", ".join(lab_tests.get("tests", [])[:3])
+            plan.append(f"4️⃣ Recommended Diagnostic Tests: {test_summary} at a {lab_tests.get('facility', 'nearby hospital or laboratory')}. ({lab_tests.get('urgency', 'Promptly')}).")
+            plan.append("5️⃣ Daily Symptom & Vital Tracking: Record symptom changes and temperature twice daily.")
+            plan.append("6️⃣ Supportive Care & Lifestyle Protocol: Adhere strictly to hydration, rest, and dietary adjustments.")
+            plan.append("7️⃣ Red Flags & Emergency Escalation: Seek immediate emergency medical care if severe pain, high fever (>103°F), breathlessness, or confusion occurs.")
+        else:
+            plan.append("4️⃣ Daily Symptom & Vital Tracking: Record symptom changes and temperature twice daily.")
+            plan.append("5️⃣ Supportive Care & Lifestyle Protocol: Adhere strictly to hydration, rest, and dietary adjustments.")
+            plan.append("6️⃣ Red Flags & Emergency Escalation: Seek immediate emergency medical care if severe pain, high fever (>103°F), breathlessness, or confusion occurs.")
+            plan.append("7️⃣ Re-evaluation & Physician Consultation: Follow up with a licensed physician if not completely resolved.")
+
+        return plan
+

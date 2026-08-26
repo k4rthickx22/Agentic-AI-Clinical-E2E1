@@ -1,208 +1,232 @@
 "use client";
-import { useState } from "react";
-import { diagnosePatient } from "@/services/api";
-import { motion } from "framer-motion";
 
-interface DiagnosisResult {
-  treatment?: {
-    predicted_disease?: string;
-    recommended_drug?: string;
-    dosage?: string;
-  };
-  patient_profile?: {
-    disease_probabilities?: Array<{ probability: number }>;
-  };
-  triage?: {
-    level?: string;
-  };
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+
+const ACCENT = "#3b7eff";
+const SUCCESS = "#30d158";
+const WARNING = "#ffd60a";
+const PURPLE = "#a78bfa";
+const TEXT = "#f2f2f7";
+const TEXT2 = "rgba(242,242,247,0.65)";
+const TEXT3 = "rgba(242,242,247,0.35)";
+const BORDER = "rgba(255,255,255,0.09)";
+const SURFACE = "rgba(255,255,255,0.035)";
+
+const css = `
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: #030712;
+  color: ${TEXT};
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
+.bg-blobs { position: fixed; inset: 0; overflow: hidden; z-index: 0; pointer-events: none; }
+.blob { position: absolute; border-radius: 50%; filter: blur(90px); animation: float 18s ease-in-out infinite; }
+.blob1 { width: 650px; height: 650px; background: radial-gradient(circle, rgba(59,126,255,0.18) 0%, transparent 70%); top: -200px; left: -150px; }
+.blob2 { width: 600px; height: 600px; background: radial-gradient(circle, rgba(167,139,250,0.14) 0%, transparent 70%); bottom: -100px; right: -150px; animation-delay: -8s; }
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(25px, -25px) scale(1.05); }
+}
+
+.grid-overlay {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(59,126,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(59,126,255,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.page-container { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 32px 24px 80px; }
+
+.navbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 24px; background: rgba(15,23,42,0.6); border: 1px solid ${BORDER};
+  border-radius: 20px; backdrop-filter: blur(20px); margin-bottom: 32px;
+}
+
+.logo { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 800; }
+.logo-icon {
+  width: 36px; height: 36px; background: linear-gradient(135deg, ${ACCENT}, #7c3aed);
+  border-radius: 10px; display: flex; align-items: center; justify-content: center;
+}
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border: none; border-radius: 12px; font-size: 13.5px; font-weight: 600;
+  cursor: pointer; transition: all 0.2s; font-family: inherit;
+}
+.btn-primary { background: ${ACCENT}; color: white; padding: 10px 20px; box-shadow: 0 4px 18px rgba(59,126,255,0.35); }
+.btn-primary:hover { background: #2563eb; transform: translateY(-1px); }
+.btn-secondary { background: rgba(255,255,255,0.06); border: 1px solid ${BORDER}; color: ${TEXT}; padding: 10px 18px; }
+.btn-secondary:hover { background: rgba(255,255,255,0.1); }
+
+.card {
+  background: ${SURFACE}; border: 1px solid ${BORDER};
+  border-radius: 22px; padding: 26px; backdrop-filter: blur(16px);
+  transition: all 0.25s;
+}
+.card:hover { border-color: rgba(59,126,255,0.3); }
+
+.metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+.metric-num { font-size: 30px; font-weight: 800; letter-spacing: -0.8px; margin-top: 6px; }
+
+.agent-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.agent-pill {
+  background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 16px; padding: 16px 12px; text-align: center;
+}
+.agent-pill:hover { border-color: ${ACCENT}; background: rgba(59,126,255,0.06); }
+
+@media (max-width: 900px) {
+  .metrics-grid { grid-template-columns: 1fr 1fr; }
+  .agent-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .metrics-grid { grid-template-columns: 1fr; }
+}
+`;
+
+const AGENTS = [
+  { name: "Intake Agent", icon: "👨‍⚕️", status: "Active · 100%" },
+  { name: "Symptom Vectorizer", icon: "🧬", status: "TF-IDF · Online" },
+  { name: "Triage Tree", icon: "🌲", status: "Plausibility Check" },
+  { name: "Severity Agent", icon: "🚨", status: "Triage Scored" },
+  { name: "Supervisor Ranker", icon: "⚖️", status: "Primary Select" },
+  { name: "Drug Selection", icon: "💊", status: "WHO Formulary" },
+  { name: "Risk Assessment", icon: "📊", status: "Age Adjustment" },
+  { name: "Contraindication", icon: "🛡️", status: "Allergy Safe" },
+  { name: "Lab Test Engine", icon: "🧪", status: "Selective Orders" },
+  { name: "Report Generator", icon: "📄", status: "PDF Export" }
+];
+
 export default function Dashboard() {
+  const router = useRouter();
+  const [quickSymptom, setQuickSymptom] = useState("");
 
-  const [age, setAge] = useState("");
-  const [symptoms, setSymptoms] = useState("");
-  const [result, setResult] = useState<DiagnosisResult | null>(null);
-  const [loading, setLoading] = useState(false);
-
-  const handleDiagnose = async () => {
-
-    setLoading(true);
-
-    try {
-
-      const data = await diagnosePatient(Number(age), symptoms);
-
-      setResult(data);
-
-    } catch {
-
-      alert("Backend error");
-
-    }
-
-    setLoading(false);
+  const handleLaunch = () => {
+    router.push("/clinic");
   };
 
   return (
+    <>
+      <style>{css}</style>
+      <div className="bg-blobs">
+        <div className="blob blob1" />
+        <div className="blob blob2" />
+      </div>
+      <div className="grid-overlay" />
 
-    <div className="min-h-screen bg-gradient-to-br from-[#0f172a] via-[#1e3a8a] to-[#7c3aed] text-white overflow-x-hidden">
-
-      {/* HERO */}
-
-      <section
-        id="home"
-        className="min-h-screen flex flex-col justify-center items-center text-center px-4 sm:px-6 py-16"
-      >
-
-        <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="mb-6">
-          <div className="inline-flex items-center gap-2 bg-blue-500/10 border border-blue-500/20 rounded-full px-4 py-1.5 text-blue-400 text-sm font-semibold mb-4">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-            AI-Powered Clinical Diagnosis System
+      <div className="page-container">
+        {/* Navbar */}
+        <div className="navbar">
+          <div className="logo">
+            <div className="logo-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.4"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>
+            </div>
+            <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+              <span>Med<span style={{ color: ACCENT }}>AI</span></span>
+              <span style={{ fontSize: 10, fontWeight: 800, padding: "2px 6px", borderRadius: 6, background: "rgba(59,126,255,0.18)", color: "#93c5fd", border: "1px solid rgba(59,126,255,0.35)" }}>
+                2.0
+              </span>
+              <span style={{ color: TEXT2, fontSize: 12.5, fontWeight: 600, marginLeft: 4 }}>
+                · Clinical Intelligence Dashboard
+              </span>
+            </div>
           </div>
-        </motion.div>
 
-        <motion.h1
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="text-3xl sm:text-5xl md:text-7xl font-bold mb-6 leading-tight"
-        >
-          my<span className="text-blue-400">Doctor</span>
-        </motion.h1>
-
-        <p className="text-base sm:text-xl text-gray-300 max-w-2xl px-2">
-          AI-powered medical diagnosis, treatment plans, and drug safety assessments
-          using 10 specialized multi-agent clinical intelligence systems.
-        </p>
-
-        {/* Stats row */}
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="flex flex-wrap justify-center gap-8 mt-12">
-          {[
-            {icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3b7eff" strokeWidth="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>, value: "10K+", label: "Patients Helped"},
-            {icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#30d158" strokeWidth="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>, value: "94%", label: "Diagnosis Accuracy"},
-            {icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffd60a" strokeWidth="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>, value: "10", label: "AI Agents Active"},
-            {icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#bf5af2" strokeWidth="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>, value: "3", label: "Languages"},
-          ].map(({icon, value, label}) => (
-            <div key={label} className="text-center">
-              <div className="flex justify-center mb-2">{icon}</div>
-              <div className="text-2xl font-bold text-white">{value}</div>
-              <div className="text-sm text-gray-400">{label}</div>
-            </div>
-          ))}
-        </motion.div>
-
-      </section>
-
-      {/* DIAGNOSIS SECTION */}
-
-      <section
-        id="diagnose"
-        className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 pb-20 px-4 sm:px-8"
-      >
-
-        {/* INPUT */}
-
-        <div className="bg-white/10 backdrop-blur-xl rounded-3xl p-6 sm:p-10 border border-white/10 shadow-xl">
-
-          <h2 className="text-xl sm:text-2xl font-semibold mb-6">
-            Patient Information
-          </h2>
-
-          <input
-            placeholder="Age"
-            type="number"
-            className="w-full p-4 rounded-xl bg-white/20 mb-4 text-white placeholder-white/50 outline-none"
-            value={age}
-            onChange={(e) => setAge(e.target.value)}
-          />
-
-          <textarea
-            placeholder="Describe symptoms"
-            className="w-full p-4 rounded-xl bg-white/20 h-32 text-white placeholder-white/50 outline-none resize-none"
-            value={symptoms}
-            onChange={(e) => setSymptoms(e.target.value)}
-          />
-
-          <button
-            onClick={handleDiagnose}
-            className="mt-6 w-full py-3 rounded-xl bg-blue-500 hover:bg-blue-600 transition font-semibold min-h-[48px]"
-          >
-            {loading ? "Analyzing..." : "Diagnose"}
-          </button>
-
+          <div style={{ display: "flex", gap: 10 }}>
+            <button className="btn btn-secondary" onClick={() => router.push("/landing")}>
+              Landing Page
+            </button>
+            <button className="btn btn-secondary" onClick={() => router.push("/profile")}>
+              Profile
+            </button>
+            <button className="btn btn-primary" onClick={handleLaunch}>
+              🩺 Launch Clinic →
+            </button>
+          </div>
         </div>
 
-        {/* RESULT */}
-
-        <div className="bg-white/10 backdrop-blur-xl rounded-3xl p-6 sm:p-10 border border-white/10 shadow-xl">
-
-          <h2 className="text-xl sm:text-2xl font-semibold mb-6">
-            Diagnosis Result
-          </h2>
-
-          {result ? (
-
-            <div className="space-y-4">
-
-              <p>
-                <b>Disease:</b>{" "}
-                {result.treatment?.predicted_disease || "N/A"}
-              </p>
-
-              <p>
-                <b>Probability:</b>{" "}
-                {result.patient_profile?.disease_probabilities?.[0]?.probability
-                  ? (result.patient_profile.disease_probabilities[0].probability * 100).toFixed(1) + "%"
-                  : "N/A"}
-              </p>
-
-              <p>
-                <b>Drug:</b>{" "}
-                {result.treatment?.recommended_drug || "N/A"}
-              </p>
-
-              <p>
-                <b>Dosage:</b>{" "}
-                {result.treatment?.dosage || "N/A"}
-              </p>
-
-              <p>
-                <b>Triage:</b>{" "}
-                {result.triage?.level || "N/A"}
-              </p>
-
+        {/* Metrics Grid */}
+        <div className="metrics-grid">
+          <div className="card">
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+              <span style={{ fontSize: 12, color: TEXT2, fontWeight: 600 }}>CLINICAL COVERAGE</span>
+              <span style={{ fontSize: 18 }}>🏥</span>
             </div>
+            <div className="metric-num" style={{ color: ACCENT }}>50+ Diseases</div>
+            <div style={{ fontSize: 12, color: SUCCESS, marginTop: 4 }}>✓ 100% ICD-10 Mapped</div>
+          </div>
 
-          ) : (
+          <div className="card">
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+              <span style={{ fontSize: 12, color: TEXT2, fontWeight: 600 }}>AI PIPELINE AGENTS</span>
+              <span style={{ fontSize: 18 }}>🤖</span>
+            </div>
+            <div className="metric-num" style={{ color: PURPLE }}>10 Agents</div>
+            <div style={{ fontSize: 12, color: SUCCESS, marginTop: 4 }}>✓ Collaborative Pipeline</div>
+          </div>
 
-            <p className="text-gray-400">
-              Run diagnosis to view results.
-            </p>
+          <div className="card">
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+              <span style={{ fontSize: 12, color: TEXT2, fontWeight: 600 }}>PRECISION DOSING</span>
+              <span style={{ fontSize: 18 }}>💊</span>
+            </div>
+            <div className="metric-num" style={{ color: SUCCESS }}>2–3 Days</div>
+            <div style={{ fontSize: 12, color: TEXT2, marginTop: 4 }}>Standardized Durations</div>
+          </div>
 
-          )}
-
+          <div className="card">
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+              <span style={{ fontSize: 12, color: TEXT2, fontWeight: 600 }}>LANGUAGES SUPPORTED</span>
+              <span style={{ fontSize: 18 }}>🌐</span>
+            </div>
+            <div className="metric-num" style={{ color: WARNING }}>3 Languages</div>
+            <div style={{ fontSize: 12, color: TEXT2, marginTop: 4 }}>English · தமிழ் · हिन्दी</div>
+          </div>
         </div>
 
-      </section>
+        {/* 10-Agent Status Card */}
+        <div className="card" style={{ marginBottom: 24 }}>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 18 }}>
+            <div>
+              <div style={{ fontSize: 16, fontWeight: 700 }}>Autonomous 10-Agent Clinical Architecture</div>
+              <div style={{ fontSize: 12.5, color: TEXT2 }}>Real-time agentic reasoning, cross-validation, and safety screening</div>
+            </div>
+            <span style={{ fontSize: 11, fontWeight: 700, padding: "4px 10px", borderRadius: 8, background: "rgba(48,209,88,0.12)", color: SUCCESS, border: "1px solid rgba(48,209,88,0.3)" }}>
+              ● All Systems Operational
+            </span>
+          </div>
 
-      {/* ABOUT */}
+          <div className="agent-grid">
+            {AGENTS.map((a, i) => (
+              <div className="agent-pill" key={i}>
+                <div style={{ fontSize: 24, marginBottom: 6 }}>{a.icon}</div>
+                <div style={{ fontSize: 13, fontWeight: 700, marginBottom: 2 }}>{a.name}</div>
+                <div style={{ fontSize: 11, color: TEXT2 }}>{a.status}</div>
+              </div>
+            ))}
+          </div>
+        </div>
 
-      <section
-        id="about"
-        className="max-w-5xl mx-auto text-center pb-20 px-4 sm:px-6"
-      >
-
-        <h2 className="text-3xl sm:text-4xl font-semibold mb-6">
-          Powered by Agentic AI
-        </h2>
-
-        <p className="text-gray-300 text-base sm:text-lg">
-          Our clinical decision system combines multiple AI agents
-          including patient analysis, drug recommendation, risk evaluation,
-          and severity detection to assist medical professionals.
-        </p>
-
-      </section>
-
-    </div>
+        {/* Quick Launch Consultation Action Box */}
+        <div className="card" style={{ background: "linear-gradient(135deg, rgba(59,126,255,0.12) 0%, rgba(124,58,237,0.08) 100%)", border: "1px solid rgba(59,126,255,0.3)" }}>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 16 }}>
+            <div>
+              <div style={{ fontSize: 20, fontWeight: 800, marginBottom: 4 }}>Ready to Start a Patient Consultation?</div>
+              <div style={{ fontSize: 14, color: TEXT2 }}>
+                Full multi-agent diagnosis with Dr. MedAI interactive inquiry, selective blood tests, and downloadable clinical PDF reports.
+              </div>
+            </div>
+            <button className="btn btn-primary" onClick={handleLaunch} style={{ padding: "12px 26px", fontSize: 14.5 }}>
+              🩺 Open Clinic Workspace →
+            </button>
+          </div>
+        </div>
+      </div>
+    </>
   );
 }

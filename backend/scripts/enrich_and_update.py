@@ -59,11 +59,11 @@ CLINICAL_METADATA = {
         "evidence_level": "B",
         "sources": ["WHO ICD-10", "NICE Guidelines", "CDC Chest Cold Guide"]
     },
-    "COVID-19": {
-        "icd10": "U07.1",
-        "guideline": "WHO Therapeutics and COVID-19 Living Guideline (2023)",
-        "evidence_level": "A",
-        "sources": ["WHO ICD-10", "WHO COVID-19 Database", "FDA Emergency Use Directory"]
+    "Costochondritis": {
+        "icd10": "M94.0",
+        "guideline": "AAFP Guidelines on Management of Chest Wall Pain (2021)",
+        "evidence_level": "B",
+        "sources": ["WHO ICD-10", "AAFP Guidelines", "Mayo Clinic Review"]
     },
     "Carpal Tunnel Syndrome": {
         "icd10": "G56.00",
@@ -384,9 +384,9 @@ DISEASE_SYMPTOM_KEYWORDS = {
         "productive wet cough", "bronchial mucus", "wheezing cough", "green yellow sputum",
         "chest discomfort", "post-viral cough", "bronchial inflammation", "shortness of breath chest congestion"
     ],
-    "COVID-19": [
-        "anosmia loss of smell", "ageusia loss of taste", "fever cough fatigue", "shortness of breath covid",
-        "sars-cov-2 positive", "hypoxia oxygen drop", "bilateral lung infiltrates", "sore throat myalgia covid"
+    "Costochondritis": [
+        "severe chest pain and body pain", "chest wall tenderness rib pain", "sharp chest pain on deep breath", "costochondral joint pain",
+        "sternum pain tender to touch", "chest muscle ache", "anterior chest tenderness", "substernal wall ache"
     ],
     "Carpal Tunnel Syndrome": [
         "wrist pain numbness", "tingling fingers thumb index", "median nerve compression", "numb hands typing",
@@ -671,7 +671,7 @@ disease_drug_template = {
     "Bacterial Fever": [("Amoxicillin-Clavulanate", "625mg twice daily", "Antibiotic"), ("Paracetamol", "500mg every 6 hours", "Antipyretic"), ("Cefuroxime", "250mg twice daily", "Antibiotic")],
     "Bacterial Infection": [("Amoxicillin", "500mg 3x/day", "Antibiotic"), ("Azithromycin", "250mg daily", "Antibiotic"), ("Cephalexin", "500mg twice daily", "Antibiotic")],
     "Bronchitis": [("Amoxicillin", "500mg 3x/day", "Antibiotic"), ("Dextromethorphan", "30mg every 6h", "Antitussive"), ("Guaifenesin", "400mg every 4h", "Expectorant")],
-    "COVID-19": [("Paracetamol", "500mg every 6h", "Antipyretic"), ("Paxlovid", "150mg-100mg twice daily", "Antiviral"), ("Remdesivir", "200mg IV injection", "Antiviral")],
+    "Costochondritis": [("Ibuprofen", "400mg 3x/day", "NSAID"), ("Paracetamol", "650mg every 6h", "Analgesic"), ("Diclofenac gel", "1% topical application", "NSAID Gel")],
     "Carpal Tunnel Syndrome": [("Ibuprofen", "400mg 3x/day", "NSAID"), ("Naproxen", "250mg twice daily", "NSAID"), ("Methylprednisolone", "4mg pack dose", "Corticosteroid")],
     "Cluster Headache": [("Sumatriptan", "6mg subcutaneous", "Triptan"), ("Verapamil", "80mg 3x/day", "Calcium Channel Blocker"), ("Oxygen therapy", "100% O2 15 L/min", "Gas")],
     "Common Cold": [("Cetirizine", "10mg once daily", "Antihistamine"), ("Levocetirizine", "5mg once daily", "Antihistamine"), ("Pseudoephedrine", "60mg every 6h", "Decongestant")],

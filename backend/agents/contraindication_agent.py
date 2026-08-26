@@ -1,138 +1,140 @@
-import os
-import json
-from pydantic import BaseModel, Field
-from typing import List
-from dotenv import load_dotenv
+"""
+ContraindicationAgent — Phase 5 Deterministic Clinical Contraindication Engine.
 
-try:
-    from groq import Groq
-    HAS_GROQ = True
-except ImportError:
-    HAS_GROQ = False
+Evaluates proposed pharmacological interventions against patient factors:
+- Pregnancy & Trimester Status
+- Renal Function / Chronic Kidney Disease
+- Hepatic Impairment / Liver Disease
+- Bleeding Risk & Acute Viral Hemorrhagic Presentations (Dengue)
+- Cardiovascular Disease & Severe Hypertension
+- Asthma & NSAID-Exacerbated Respiratory Disease
+- Peptic Ulcer Disease & Active GI Bleeding
+- Documented Allergies
 
-load_dotenv()
-_env_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), ".env")
-load_dotenv(dotenv_path=_env_path, override=True)
+Returns structured status:
+CLEAR | CAUTION | UNKNOWN | CONTRAINDICATED
+"""
 
-groq_client = Groq(api_key=os.getenv("GROQ_API_KEY")) if HAS_GROQ and os.getenv("GROQ_API_KEY") else None
+from typing import Dict, Any, List, Optional
+from agents.allergy_safety_engine import AllergySafetyEngine
 
 
 class ContraindicationAgent:
+    """Deterministic clinical contraindication evaluation engine."""
 
-    def evaluate(self, patient_profile, final_decision, triage):
-        if groq_client:
-            try:
-                return self._evaluate_with_groq(patient_profile, final_decision, triage)
-            except Exception as e:
-                print(f"ContraindicationAgent Groq error: {e}")
-                return self._evaluate_rule_based(patient_profile, final_decision, triage)
+    def __init__(self):
+        self.allergy_engine = AllergySafetyEngine()
 
-        return self._evaluate_rule_based(patient_profile, final_decision, triage)
-
-    def _evaluate_with_groq(self, patient_profile, final_decision, triage):
-        triage_score = triage.get("score", 20)
-        prompt = f"""You are a strict Clinical Pharmacologist & Drug Safety Evaluator.
-Review the proposed treatment plan for drug safety, allergies, and contraindications.
-
-Patient Profile:
-- Age: {patient_profile["age"]}
-- Gender: {patient_profile["gender"]}
-- Symptoms: {patient_profile["symptoms"]}
-- Pre-existing Conditions: {patient_profile["conditions"]}
-- Allergies: {patient_profile["allergies"]}
-
-Proposed Treatment:
-- Predicted Disease: {final_decision["predicted_disease"]}
-- Recommended Drug: {final_decision["recommended_drug"]}
-- Dosage: {final_decision["dosage"]}
-
-Triage Level: {triage["level"]} (Clinical Severity Score: {triage_score})
-
-Instructions:
-1. Output JSON only.
-2. Calculate a realistic risk_score (0-100) reflecting patient severity (base score = {triage_score}).
-3. Set safety_level to 'SAFE', 'CAUTION', or 'UNSAFE'.
-4. Provide specific clinical_warnings.
-
-JSON Schema:
-{{
-  "safety_level": "SAFE|CAUTION|UNSAFE",
-  "risk_score": {triage_score},
-  "clinical_warnings": ["Warning 1"],
-  "final_recommendation": "{final_decision['recommended_drug']}"
-}}"""
-
-        response = groq_client.chat.completions.create(
-            model="llama-3.1-8b-instant",
-            messages=[
-                {"role": "system", "content": "You evaluate drug safety and contraindications. Output JSON only."},
-                {"role": "user", "content": prompt}
-            ],
-            max_tokens=400,
-            temperature=0.1,
-            response_format={"type": "json_object"}
-        )
-        parsed = json.loads(response.choices[0].message.content)
-        # Ensure risk_score is at least triage_score
-        parsed["risk_score"] = max(parsed.get("risk_score", triage_score), triage_score)
-        return parsed
-
-    def _evaluate_rule_based(self, patient_profile, final_decision, triage):
-        age = patient_profile["age"]
-        conditions = str(patient_profile["conditions"]).lower()
-        allergies = str(patient_profile.get("allergies", "")).lower()
-        structured = patient_profile["structured_symptoms"]
-        drug = final_decision["recommended_drug"]
+    def evaluate(
+        self,
+        patient_profile: Dict[str, Any],
+        final_decision: Dict[str, Any],
+        triage: Dict[str, Any]
+    ) -> Dict[str, Any]:
+        """
+        Performs multi-factorial deterministic contraindication evaluation.
+        """
+        age = patient_profile.get("age")
+        conditions = str(patient_profile.get("conditions", "")).lower()
+        allergies = str(patient_profile.get("allergies", ""))
+        disease = str(final_decision.get("predicted_disease", "")).lower()
+        drug = str(final_decision.get("recommended_drug", ""))
         drug_lower = drug.lower()
 
-        # Start with the clinical triage score so safety risk score aligns
         triage_score = triage.get("score", 20)
         risk_score = triage_score
-        warnings = []
+        warnings: List[str] = []
+        contraindications_found: List[str] = []
+        is_blocked = False
         adjusted_drug = drug
 
-        # Allergy Checks
-        if any(a in allergies for a in [drug_lower, drug_lower.split()[0] if drug_lower else ""]) and allergies not in ("none", "nil", "n/a", ""):
+        # ── 1. Allergy Safety Engine Integration ──────────────────────────────
+        allergy_eval = self.allergy_engine.evaluate_allergy_safety(drug, allergies)
+        if allergy_eval["allergy_detected"]:
             risk_score += 50
-            warnings.append(f"SEVERE ALLERGY WARNING: Patient is allergic to {drug}.")
-            adjusted_drug = "Alternative medication required — consult physician"
+            is_blocked = True
+            contraindications_found.append(f"Allergy Contraindication: {allergy_eval['reason']}")
+            warnings.append(f"🚫 {allergy_eval['reason']}")
+            adjusted_drug = "Medication Blocked: Documented Patient Allergy"
 
-        if "penicillin" in allergies and any(x in drug_lower for x in ["amoxicillin", "ampicillin", "augmentin"]):
-            risk_score += 40
-            warnings.append("Penicillin allergy detected — cross-reactivity risk with Amoxicillin/Ampicillin.")
-            adjusted_drug = "Azithromycin or alternative antibiotic recommended"
+        # ── 2. Dengue / Bleeding Risk NSAID Prohibition ───────────────────────
+        if "dengue" in disease or "dengue" in conditions or any(w in conditions for w in ["thrombocytopenia", "bleeding disorder", "hemophilia"]):
+            if any(ns in drug_lower for ns in ["ibuprofen", "aspirin", "naproxen", "diclofenac", "ketorolac", "mefenamic", "nsaid"]):
+                risk_score += 55
+                is_blocked = True
+                contraindications_found.append("NSAIDs strictly contraindicated in Dengue/bleeding diathesis due to platelet dysfunction and hemorrhage risk.")
+                warnings.append("🚫 ABSOLUTE CONTRAINDICATION: NSAIDs/Aspirin strictly prohibited in Dengue / active bleeding risk. Paracetamol is the only approved antipyretic.")
+                adjusted_drug = "Paracetamol (Acetaminophen) only — NSAIDs strictly prohibited"
 
-        if "dengue" in str(final_decision.get("predicted_disease", "")).lower():
-            if any(x in drug_lower for x in ["ibuprofen", "aspirin", "naproxen", "diclofenac", "nsaid"]):
+        # ── 3. Pregnancy Contraindications ────────────────────────────────────
+        if any(w in conditions for w in ["pregnant", "pregnancy", "trimester"]):
+            if any(ns in drug_lower for ns in ["ibuprofen", "naproxen", "diclofenac", "aspirin"]):
                 risk_score += 45
-                warnings.append("CRITICAL: NSAIDs/Aspirin are CONTRAINDICATED in Dengue — risk of bleeding.")
-                adjusted_drug = "Paracetamol (Acetaminophen) only — NSAIDs strictly avoided"
+                is_blocked = True
+                contraindications_found.append("NSAIDs contraindicated in pregnancy (especially 3rd trimester: risk of premature ductus arteriosus closure).")
+                warnings.append("🚫 Pregnancy Contraindication: NSAIDs avoided in pregnancy. Paracetamol is the preferred analgesic.")
+                adjusted_drug = "Paracetamol (NSAIDs contraindicated in pregnancy)"
+            elif any(tetra in drug_lower for tetra in ["doxycycline", "tetracycline", "minocycline"]):
+                risk_score += 50
+                is_blocked = True
+                contraindications_found.append("Tetracyclines contraindicated in pregnancy (fetal bone growth impairment & teeth discoloration).")
+                warnings.append("🚫 Pregnancy Contraindication: Tetracyclines contraindicated during pregnancy.")
+                adjusted_drug = "Alternative antibiotic required (Consult Obstetrician)"
+            elif any(ace in drug_lower for ace in ["enalapril", "lisinopril", "ramipril", "losartan", "telmisartan"]):
+                risk_score += 50
+                is_blocked = True
+                contraindications_found.append("ACE inhibitors / ARBs strictly contraindicated in pregnancy (teratogenic / renal dysgenesis).")
+                warnings.append("🚫 Pregnancy Contraindication: ACE inhibitors/ARBs teratogenic in pregnancy.")
+                adjusted_drug = "Labetalol or Methyldopa (Physician prescription required)"
 
-        if age >= 65:
-            risk_score += 10
-            warnings.append("Elderly patient — monitor drug tolerance closely.")
-        if age <= 5:
-            risk_score += 10
-            warnings.append("Pediatric patient — weight-based dosage adjustment required.")
+        # ── 4. Renal Impairment / Chronic Kidney Disease ──────────────────────
+        if any(w in conditions for w in ["kidney", "renal", "ckd", "nephropathy", "dialysis"]):
+            if any(ns in drug_lower for ns in ["ibuprofen", "naproxen", "diclofenac", "ketorolac"]):
+                risk_score += 35
+                contraindications_found.append("NSAIDs contraindicated / caution in renal disease due to renal prostaglandin inhibition and acute kidney injury risk.")
+                warnings.append("⚠️ Renal Precaution: NSAIDs can worsen renal function. Use Paracetamol or non-nephrotoxic alternative.")
+            if "metformin" in drug_lower:
+                risk_score += 30
+                warnings.append("⚠️ Renal Precaution: Metformin requires eGFR monitoring (contraindicated in severe renal impairment eGFR < 30 mL/min).")
 
-        if "kidney" in conditions or "renal" in conditions:
-            risk_score += 15
-            warnings.append("Kidney/renal condition detected — dosage adjustment required.")
-        if "liver" in conditions:
-            risk_score += 15
-            warnings.append("Liver condition detected — caution with hepatically metabolized drugs.")
+        # ── 5. Hepatic Impairment / Liver Disease ──────────────────────────────
+        if any(w in conditions for w in ["liver", "hepatic", "cirrhosis", "hepatitis", "jaundice"]):
+            if "paracetamol" in drug_lower or "acetaminophen" in drug_lower:
+                risk_score += 20
+                warnings.append("⚠️ Hepatic Precaution: Paracetamol dose must be restricted to maximum 2g/day in liver impairment; avoid in acute liver failure.")
 
-        if risk_score >= 60:
-            safety_level = "UNSAFE"
-        elif risk_score >= 35:
+        # ── 6. Active Peptic Ulcer Disease & GI Bleeding ──────────────────────
+        if any(w in conditions for w in ["peptic ulcer", "gastric ulcer", "gi bleeding", "melena", "stomach ulcer"]):
+            if any(ns in drug_lower for ns in ["ibuprofen", "aspirin", "naproxen", "diclofenac"]):
+                risk_score += 40
+                contraindications_found.append("NSAIDs contraindicated in active peptic ulcer disease or history of GI bleeding.")
+                warnings.append("⚠️ GI Precaution: NSAIDs aggravate peptic ulcers. Use Paracetamol + PPI or consult gastroenterologist.")
+
+        # ── 7. Asthma / NSAID-Exacerbated Respiratory Disease ─────────────────
+        if "asthma" in conditions or "bronchospasm" in conditions:
+            if "aspirin" in drug_lower or "ibuprofen" in drug_lower:
+                warnings.append("ℹ️ Asthma Precaution: Screen for Aspirin-Exacerbated Respiratory Disease (AERD) / NSAID-induced bronchospasm.")
+
+        # ── 8. Status & Safety Level Determination ────────────────────────────
+        if is_blocked or len(contraindications_found) > 0:
+            status = "CONTRAINDICATED"
+            safety_level = "DANGER"
+            risk_score = max(risk_score, 75)
+        elif len(warnings) > 0:
+            status = "CAUTION"
             safety_level = "CAUTION"
+            risk_score = max(risk_score, 40)
         else:
+            status = "CLEAR"
             safety_level = "SAFE"
 
         return {
+            "status": status,
             "safety_level": safety_level,
-            "risk_score": min(risk_score, 95),
-            "clinical_warnings": warnings if warnings else ["✅ No specific allergy or safety concerns detected."],
-            "final_recommendation": adjusted_drug
+            "risk_score": min(risk_score, 100),
+            "clinical_warnings": warnings,
+            "contraindications_found": contraindications_found,
+            "final_recommendation": adjusted_drug,
+            "is_blocked": is_blocked,
+            "allergy_evaluation": allergy_eval
         }
-

@@ -131,36 +131,63 @@ export default function ProfilePage() {
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        body { background: radial-gradient(circle at 50% 0%, #1a2342 0%, #060912 60%); background-attachment: fixed; color: ${TEXT}; font-family: 'Inter', -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+        body { background: #030712; color: ${TEXT}; font-family: 'Plus Jakarta Sans', -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+        .bg-blobs { position: fixed; inset: 0; overflow: hidden; z-index: 0; pointer-events: none; }
+        .blob { position: absolute; border-radius: 50%; filter: blur(90px); animation: float 18s ease-in-out infinite; }
+        .blob1 { width: 600px; height: 600px; background: radial-gradient(circle, rgba(59,126,255,0.18) 0%, transparent 70%); top: -200px; left: -150px; }
+        .blob2 { width: 550px; height: 550px; background: radial-gradient(circle, rgba(167,139,250,0.14) 0%, transparent 70%); bottom: -100px; right: -150px; }
+        @keyframes float { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(20px, -20px) scale(1.05); } }
+        .grid-overlay { position: fixed; inset: 0; z-index: 0; pointer-events: none; background-image: linear-gradient(rgba(59,126,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(59,126,255,0.03) 1px, transparent 1px); background-size: 60px 60px; }
         @keyframes fadeUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
         @keyframes slideIn { from { opacity:0; transform:translateX(20px); } to { opacity:1; transform:translateX(0); } }
-        .field { width:100%; background:rgba(255,255,255,0.05); border:1px solid ${BORDER}; border-radius:12px; padding:12px 15px; color:${TEXT}; font-size:14px; font-family:inherit; outline:none; transition:border-color 0.2s; }
-        .field:focus { border-color:${ACCENT}; box-shadow:0 0 0 3px rgba(59,126,255,0.12); }
+        .field { width:100%; background:rgba(255,255,255,0.05); border:1px solid ${BORDER}; border-radius:12px; padding:12px 15px; color:${TEXT}; font-size:14px; font-family:inherit; outline:none; transition:all 0.2s; }
+        .field:focus { border-color:${ACCENT}; box-shadow:0 0 0 3px rgba(59,126,255,0.16); background:rgba(255,255,255,0.07); }
         .field::placeholder { color:rgba(242,242,247,0.3); }
-        .glass { background:${SURFACE}; border:1px solid ${BORDER}; border-radius:18px; backdrop-filter:blur(20px); transition:border-color 0.2s; }
-        .glass:hover { border-color:rgba(255,255,255,0.13); }
+        .glass { background:${SURFACE}; border:1px solid ${BORDER}; border-radius:20px; backdrop-filter:blur(20px); transition:all 0.2s; }
+        .glass:hover { border-color:rgba(59,126,255,0.3); }
         .btn { display:inline-flex; align-items:center; justify-content:center; gap:7px; border:none; border-radius:12px; font-size:14px; font-weight:600; cursor:pointer; transition:all 0.2s; font-family:inherit; }
-        .btn-primary { background:${ACCENT}; color:white; padding:11px 22px; }
-        .btn-primary:hover { background:#2d6fe8; transform:translateY(-1px); box-shadow:0 8px 24px rgba(59,126,255,0.4); }
+        .btn-primary { background:linear-gradient(135deg, ${ACCENT}, #2563eb); color:white; padding:11px 22px; box-shadow:0 4px 16px rgba(59,126,255,0.35); }
+        .btn-primary:hover { transform:translateY(-1px); box-shadow:0 8px 24px rgba(59,126,255,0.5); }
         .btn-primary:disabled { opacity:0.5; cursor:not-allowed; transform:none; box-shadow:none; }
         .btn-ghost { background:rgba(255,255,255,0.05); border:1px solid ${BORDER}; color:${TEXT2}; padding:9px 18px; }
-        .btn-ghost:hover { background:rgba(255,255,255,0.08); color:${TEXT}; }
+        .btn-ghost:hover { background:rgba(255,255,255,0.09); color:${TEXT}; }
         .btn-danger { background:rgba(255,69,58,0.1); border:1px solid rgba(255,69,58,0.25); color:${DANGER}; padding:9px 18px; }
         .btn-danger:hover { background:rgba(255,69,58,0.18); }
         .tag { display:inline-flex; align-items:center; gap:6px; padding:5px 13px; border-radius:100px; font-size:12px; font-weight:600; }
         ::-webkit-scrollbar { width:4px; } ::-webkit-scrollbar-track { background:transparent; } ::-webkit-scrollbar-thumb { background:rgba(255,255,255,0.12); border-radius:4px; }
       `}</style>
 
-      <div style={{ minHeight: "100vh", padding: "36px 20px" }}>
+      <div className="bg-blobs">
+        <div className="blob blob1" />
+        <div className="blob blob2" />
+      </div>
+      <div className="grid-overlay" />
+
+      <div style={{ position: "relative", zIndex: 1, minHeight: "100vh", padding: "36px 20px" }}>
         <div style={{ maxWidth: 760, margin: "0 auto", fontFamily: "Inter, -apple-system, sans-serif", color: TEXT }}>
 
-          {/* Back */}
-          <button className="btn btn-ghost" onClick={() => router.push("/clinic")} style={{ marginBottom: 20, fontSize: 13 }}>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><polyline points="15 18 9 12 15 6"/></svg>
-            {t(lang, "diagnosisTitle") ? t(lang, "diagnose") : "Back to Clinic"}
-          </button>
+          {/* Top Brand Bar */}
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 24, flexWrap: "wrap", gap: 12 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+              <div style={{ width: 36, height: 36, borderRadius: 10, background: "linear-gradient(135deg,#3b7eff,#7c3aed)", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 0 14px rgba(59,126,255,0.35)" }}>
+                <IconStethoscope size={18} color="white" />
+              </div>
+              <div>
+                <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                  <span style={{ fontSize: 17, fontWeight: 800, letterSpacing: "-0.4px" }}>Med<span style={{ color: ACCENT }}>AI</span></span>
+                  <span style={{ fontSize: 10, fontWeight: 800, padding: "2px 7px", borderRadius: 6, background: "rgba(59,126,255,0.18)", color: "#93c5fd", border: "1px solid rgba(59,126,255,0.35)" }}>2.0</span>
+                </div>
+                <div style={{ fontSize: 10, color: TEXT3 }}>Multi-Agent Clinical Intelligence System · Evidence-Based 2.0</div>
+              </div>
+            </div>
+
+            <button className="btn btn-ghost" onClick={() => router.push("/clinic")} style={{ fontSize: 13 }}>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+              {t(lang, "diagnosisTitle") ? t(lang, "diagnose") : "Back to Clinic"}
+            </button>
+          </div>
 
           {/* Header card */}
           <div className="glass" style={{ padding: 32, marginBottom: 20, animation: "fadeUp 0.4s ease" }}>

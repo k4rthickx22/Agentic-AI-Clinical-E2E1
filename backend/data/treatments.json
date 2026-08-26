@@ -2,7 +2,7 @@
   "Viral Fever": {
     "drug": "Paracetamol 500mg",
     "dosage": "500mg every 6 hours (max 4g/day)",
-    "duration": "3–5 days",
+    "duration": "2–3 days (consult doctor if fever persists)",
     "explanation": "Paracetamol effectively reduces fever and relieves body pain in viral infections. Stay hydrated and rest well.",
     "lifestyle": [
       "Drink at least 8–10 glasses of water or ORS per day",
@@ -13,19 +13,21 @@
       "Do not self-medicate with antibiotics (viral, not bacterial)"
     ],
     "when_to_seek_care": "If fever exceeds 103°F, lasts more than 5 days, or you develop difficulty breathing — seek medical attention immediately.",
-    "icd10_code": "R50.9",
-    "guideline_citation": "–W–H–O– –G–u–i–d–e–l–i–n–e–s– –o–n– –S–y–m–p–t–o–m–a–t–i–c– –M–a–n–a–g–e–m–e–n–t– –o–f– –V–i–r–a–l– –I–n–f–e–c–t–i–o–n–s– –(–2–0–2–2–)–",
+    "icd10_code": "B34.9",
+    "guideline_citation": "WHO & ICMR Guidelines on Clinical Management of Viral Syndrome (2022)",
     "evidence_level": "A",
     "data_sources": [
-      "WHO ICD-10 Classification",
-      "WHO Standard Treatment Guidelines",
-      "CDC Viral Disease Protocol"
-    ]
+      "WHO ICD-11",
+      "ICMR Guidelines",
+      "NHP India",
+      "openFDA"
+    ],
+    "icd11_code": "1D00"
   },
   "Bacterial Fever": {
     "drug": "Amoxicillin-Clavulanate 625mg + Paracetamol 500mg",
     "dosage": "Amoxicillin-Clavulanate 625mg twice daily | Paracetamol 500mg every 6 hours",
-    "duration": "5–7 days (complete full antibiotic course)",
+    "duration": "Immediate: Consult nearby doctor or clinic for clinical evaluation & prescription",
     "explanation": "Bacterial fever requires targeted antibiotic therapy. Amoxicillin-Clavulanate covers a broad spectrum of gram-positive and gram-negative organisms. Always complete the full course.",
     "lifestyle": [
       "Complete the full antibiotic course even if fever subsides in 2–3 days",
@@ -37,18 +39,20 @@
     ],
     "when_to_seek_care": "Seek emergency if fever exceeds 104°F, you develop confusion, rapid breathing, or cold/clammy skin — these indicate sepsis.",
     "icd10_code": "A49.9 / R50.9",
-    "guideline_citation": "–I–C–M–R– –T–r–e–a–t–m–e–n–t– –G–u–i–d–e–l–i–n–e–s– –f–o–r– –A–n–t–i–m–i–c–r–o–b–i–a–l– –U–s–e– –i–n– –C–o–m–m–o–n– –S–y–n–d–r–o–m–e–s– –(–2–0–2–2–)–",
+    "guideline_citation": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes (2022)",
     "evidence_level": "A",
     "data_sources": [
-      "WHO ICD-10 Classification",
-      "ICMR Guidelines for Antimicrobial Stewardship",
-      "NICE Guidelines"
-    ]
+      "WHO ICD-11",
+      "ICMR Guidelines",
+      "NHP India",
+      "openFDA"
+    ],
+    "icd11_code": "MG26 / 1B10"
   },
   "Normal Fever": {
     "drug": "Paracetamol 500mg",
     "dosage": "500mg every 6 hours as needed (max 4g/day)",
-    "duration": "3–5 days",
+    "duration": "2–3 days (consult doctor if fever persists)",
     "explanation": "A mild fever is usually the body's immune response. Paracetamol helps control temperature and discomfort.",
     "lifestyle": [
       "Drink plenty of fluids — water, coconut water, ORS",
@@ -60,18 +64,20 @@
     ],
     "when_to_seek_care": "Seek care if fever > 103°F, lasts more than 3 days, or accompanied by rash, stiff neck, or breathing trouble.",
     "icd10_code": "R50.9",
-    "guideline_citation": "–W–H–O– –&– –A–A–P– –G–u–i–d–e–l–i–n–e–s– –o–n– –F–e–v–e–r– –M–a–n–a–g–e–m–e–n–t– –a–n–d– –A–n–t–i–p–y–r–e–t–i–c– –T–h–e–r–a–p–y– –(–2–0–2–2–)–",
+    "guideline_citation": "NICE Clinical Guideline: Fever in Adults / Children (2021) & NHP India",
     "evidence_level": "A",
     "data_sources": [
-      "WHO ICD-10 Classification",
-      "AAP Clinical Guidelines",
-      "NICE Guidelines on Fever"
-    ]
+      "WHO ICD-11",
+      "NICE Guidelines",
+      "NHP India",
+      "openFDA"
+    ],
+    "icd11_code": "MG26"
   },
   "Common Cold": {
     "drug": "Paracetamol 500mg + Cetirizine 10mg",
     "dosage": "Paracetamol every 6 hours | Cetirizine once daily at bedtime",
-    "duration": "3–5 days",
+    "duration": "2–3 days (consult doctor if symptoms worsen)",
     "explanation": "Paracetamol manages fever and body ache. Cetirizine (antihistamine) relieves runny nose and sneezing. Steam inhalation helps decongest airways.",
     "lifestyle": [
       "Steam inhalation twice daily (add eucalyptus oil if available)",
@@ -83,18 +89,20 @@
     ],
     "when_to_seek_care": "Seek care if symptoms worsen after 7 days, high fever develops, or you experience sinus pain or earache.",
     "icd10_code": "J00",
-    "guideline_citation": "–N–I–C–E– –C–l–i–n–i–c–a–l– –K–n–o–w–l–e–d–g–e– –S–u–m–m–a–r–i–e–s–:– –C–o–m–m–o–n– –C–o–l–d– –&– –U–p–p–e–r– –R–e–s–p–i–r–a–t–o–r–y– –I–n–f–e–c–t–i–o–n– –(–2–0–2–2–)–",
+    "guideline_citation": "CDC Common Cold Clinical Overview & NICE Clinical Knowledge Summaries (2022)",
     "evidence_level": "A",
     "data_sources": [
-      "WHO ICD-10 Classification",
-      "NICE Clinical Guidelines",
-      "CDC Respiratory Infection Guidance"
-    ]
+      "WHO ICD-11",
+      "CDC",
+      "NICE Guidelines",
+      "NHP India"
+    ],
+    "icd11_code": "CA00"
   },
   "Influenza": {
     "drug": "Oseltamivir (Tamiflu) 75mg + Paracetamol 500mg",
     "dosage": "Oseltamivir 75mg twice daily for 5 days | Paracetamol 500mg every 6 hours",
-    "duration": "5–7 days",
+    "duration": "2–3 days (consult nearby doctor immediately if high fever or breathlessness)",
     "explanation": "Oseltamivir is an antiviral that reduces flu duration and severity when started within 48 hours of symptom onset. Paracetamol manages fever and body ache. NSAIDs may be used for pain relief.",
     "lifestyle": [
       "Isolate yourself to prevent spreading flu to others",
@@ -106,19 +114,21 @@
     ],
     "when_to_seek_care": "Seek emergency if breathing difficulty develops, chest pain, confusion, or you cannot keep fluids down — especially in elderly, young children, or immunocompromised.",
     "icd10_code": "J11.1",
-    "guideline_citation": "–C–D–C– –P–r–e–v–e–n–t–i–o–n– –a–n–d– –C–o–n–t–r–o–l– –o–f– –S–e–a–s–o–n–a–l– –I–n–f–l–u–e–n–z–a– –w–i–t–h– –A–n–t–i–v–i–r–a–l–s– –(–2–0–2–3–)–",
+    "guideline_citation": "CDC Influenza Clinical Guidance (2023) & WHO Global Influenza Programme",
     "evidence_level": "A",
     "data_sources": [
-      "WHO ICD-10 Classification",
-      "CDC Influenza Clinical Guidance",
-      "IDSA Antiviral Treatment Guidelines"
-    ]
+      "WHO ICD-11",
+      "CDC",
+      "WHO EML",
+      "ICMR Guidelines"
+    ],
+    "icd11_code": "1E30"
   },
   "Bronchitis": {
-    "drug": "Amoxicillin 500mg + Guaifenesin 400mg + Salbutamol inhaler",
-    "dosage": "Amoxicillin 500mg 3x daily (if bacterial) | Guaifenesin 400mg every 4 hours | Salbutamol 2 puffs PRN",
-    "duration": "7–10 days",
-    "explanation": "Bronchitis involves inflammation of the bronchial tubes. Guaifenesin helps loosen mucus. Antibiotics are used only if sputum is purulent (green/yellow). Salbutamol relieves wheeze.",
+    "drug": "Guaifenesin 400mg + Salbutamol inhaler (Antibiotic only if confirmed bacterial)",
+    "dosage": "Guaifenesin 400mg every 4 hours | Salbutamol 2 puffs as needed | Amoxicillin 500mg 3x daily ONLY if sputum is purulent (green/yellow) — consult physician before starting antibiotics",
+    "duration": "5–7 days supportive care (consult doctor if cough persists >3 weeks or breathing difficulty occurs)",
+    "explanation": "Acute bronchitis is almost always viral (NICE 2020). Antibiotics are NOT recommended routinely. Guaifenesin loosens mucus. Salbutamol relieves wheeze. Antibiotics are reserved for patients with confirmed bacterial infection (purulent sputum + systemic signs) — consult a physician before prescribing.",
     "lifestyle": [
       "Steam inhalation with menthol/eucalyptus 3 times daily",
       "Drink 2–3 litres of warm fluids daily to thin mucus",
@@ -129,18 +139,20 @@
     ],
     "when_to_seek_care": "Seek care if cough lasts more than 3 weeks, sputum is blood-tinged, breathing worsens, or you develop high fever > 103°F.",
     "icd10_code": "J40",
-    "guideline_citation": "–N–I–C–E– –G–u–i–d–e–l–i–n–e–:– –C–o–u–g–h– –(–A–c–u–t–e–)– –-– –A–n–t–i–m–i–c–r–o–b–i–a–l– –P–r–e–s–c–r–i–b–i–n–g– –(–2–0–2–0–)–",
-    "evidence_level": "B",
+    "guideline_citation": "NICE Guideline CG69: Respiratory Tract Infections — Antibiotic Prescribing (2008, updated 2020) & CDC Chest Cold Guide",
+    "evidence_level": "A",
     "data_sources": [
-      "WHO ICD-10",
+      "WHO ICD-11",
       "NICE Guidelines",
-      "CDC Chest Cold Guide"
-    ]
+      "CDC",
+      "openFDA"
+    ],
+    "icd11_code": "CA20"
   },
   "Dengue Fever": {
     "drug": "Paracetamol 500mg (NSAIDs strictly avoided)",
-    "dosage": "500mg every 6 hours — NEVER use Ibuprofen or Aspirin",
-    "duration": "5–7 days with strict medical monitoring",
+    "dosage": "500mg every 6 hours — NEVER use Ibuprofen or Aspirin (risk of hemorrhage)",
+    "duration": "Immediate: Consult nearby hospital or clinic immediately for platelet monitoring",
     "explanation": "Dengue is a viral hemorrhagic fever spread by Aedes mosquitoes. Paracetamol controls fever. NSAIDs like Ibuprofen increase bleeding risk and are strictly contraindicated. Platelet monitoring is essential.",
     "lifestyle": [
       "Drink oral rehydration solution (ORS) every 2–3 hours",
@@ -149,22 +161,24 @@
       "Monitor platelet count daily (hospital/clinic)",
       "Sleep under mosquito nets and use repellent",
       "Seek immediate care if gums bleed or rash appears",
-      "Papaya leaf juice may help support platelet recovery"
+      "Papaya leaf juice is a traditional remedy — current WHO guidelines do not endorse it as a substitute for medical treatment; do not delay hospital care"
     ],
     "when_to_seek_care": "EMERGENCY: Go to hospital immediately if you have bleeding gums, petechiae (red spots on skin), severe abdominal pain, vomiting blood, or platelet count < 50,000.",
     "icd10_code": "A90",
-    "guideline_citation": "–W–H–O– –G–u–i–d–e–l–i–n–e–s– –f–o–r– –D–i–a–g–n–o–s–i–s–,– –T–r–e–a–t–m–e–n–t–,– –P–r–e–v–e–n–t–i–o–n– –a–n–d– –C–o–n–t–r–o–l– –o–f– –D–e–n–g–u–e– –(–2–0–2–2–)– –/– –N–V–B–D–C–P– –I–n–d–i–a–",
+    "guideline_citation": "WHO Dengue Guidelines for Diagnosis, Treatment, Prevention and Control (2022) & ICMR Guidelines",
     "evidence_level": "A",
     "data_sources": [
-      "WHO ICD-10 Classification",
-      "WHO Regional Office for South-East Asia (SEARO)",
-      "NVBDCP Ministry of Health"
-    ]
+      "WHO ICD-11",
+      "WHO GHO",
+      "ICMR Guidelines",
+      "NHP India"
+    ],
+    "icd11_code": "1D20"
   },
   "Typhoid Fever": {
     "drug": "Ciprofloxacin 500mg or Azithromycin 500mg",
     "dosage": "Ciprofloxacin 500mg twice daily for 7–14 days OR Azithromycin 500mg once daily for 7 days",
-    "duration": "7–14 days (full course mandatory)",
+    "duration": "Immediate: Consult nearby hospital or physician immediately for blood culture & treatment",
     "explanation": "Typhoid is caused by Salmonella Typhi via contaminated food/water. Ciprofloxacin or Azithromycin are first-line antibiotics. Supportive hydration and rest are critical. Drug resistance is rising — culture before treating if possible.",
     "lifestyle": [
       "Drink only boiled or purified water",
@@ -176,18 +190,20 @@
     ],
     "when_to_seek_care": "Seek emergency for intestinal perforation signs: sudden severe abdominal pain, rigid abdomen, high fever with confusion or collapse.",
     "icd10_code": "A01.00",
-    "guideline_citation": "–W–H–O– –G–u–i–d–e–l–i–n–e–s– –f–o–r– –t–h–e– –M–a–n–a–g–e–m–e–n–t– –o–f– –E–n–t–e–r–i–c– –F–e–v–e–r– –(–2–0–1–9–)–",
+    "guideline_citation": "WHO Guidelines on Typhoid Fever Diagnosis and Treatment (2022) & ICMR Guidelines",
     "evidence_level": "A",
     "data_sources": [
-      "WHO ICD-10",
-      "WHO Guidelines",
-      "ICMR guidelines"
-    ]
+      "WHO ICD-11",
+      "WHO GHO",
+      "ICMR Guidelines",
+      "openFDA / RxNorm"
+    ],
+    "icd11_code": "1A07"
   },
   "Malaria": {
     "drug": "Artemether-Lumefantrine 80/480mg (Coartem) — first line",
     "dosage": "4 tablets at 0, 8, 24, 36, 48, 60 hours (weight-based) — take with fatty food for absorption",
-    "duration": "3-day course (6 doses total)",
+    "duration": "Immediate: Consult nearby clinic or hospital immediately for blood smear/RDT testing",
     "explanation": "Malaria is caused by Plasmodium parasites (falciparum most dangerous) via Anopheles mosquito bite. Artemisinin-based combination therapy (ACT) is the gold standard. Severe malaria requires IV Artesunate. Chloroquine for Vivax where sensitive.",
     "lifestyle": [
       "Complete the full malaria treatment course without interruption",
@@ -199,21 +215,23 @@
     ],
     "when_to_seek_care": "EMERGENCY: Severe malaria — cerebral malaria, seizures, altered consciousness, respiratory distress, jaundice, haemoglobinuria (black water fever) — requires IV treatment in ICU.",
     "icd10_code": "B54",
-    "guideline_citation": "–W–H–O– –G–u–i–d–e–l–i–n–e–s– –f–o–r– –M–a–l–a–r–i–a– –(–2–0–2–3–)– –/– –N–V–B–D–C–P– –N–a–t–i–o–n–a–l– –D–r–u–g– –P–o–l–i–c–y– –o–n– –M–a–l–a–r–i–a–",
+    "guideline_citation": "WHO Guidelines for Malaria (2023) & ICMR National Guidelines for Malaria Elimination",
     "evidence_level": "A",
     "data_sources": [
-      "WHO ICD-10 Classification",
-      "WHO Global Malaria Programme",
-      "Ministry of Health & Family Welfare"
-    ]
+      "WHO ICD-11",
+      "WHO GHO",
+      "ICMR Guidelines",
+      "NHP India"
+    ],
+    "icd11_code": "1F40"
   },
   "Pneumonia": {
     "drug": "Azithromycin 500mg (antibiotic)",
     "dosage": "500mg once daily for 5 days",
-    "duration": "5–7 days (full antibiotic course must be completed)",
+    "duration": "Immediate: Consult nearby hospital or doctor immediately for chest assessment",
     "explanation": "Azithromycin is a broad-spectrum antibiotic effective for community-acquired pneumonia. Complete the full course even if feeling better.",
     "lifestyle": [
-      "Complete absolute bed rest for 5–7 days",
+      "Complete bed rest for 5–7 days or until fever subsides and breathing improves",
       "Drink 8–10 glasses of water daily to loosen mucus",
       "Eat high-protein food — eggs, dal, chicken broth",
       "Do NOT stop antibiotics early even if symptoms improve",
@@ -222,18 +240,20 @@
     ],
     "when_to_seek_care": "Seek emergency if breathing worsens, lips turn blue, chest pain is severe, or oxygen levels drop below 94%.",
     "icd10_code": "J18.9",
-    "guideline_citation": "–A–T–S–/–I–D–S–A– –D–i–a–g–n–o–s–i–s– –a–n–d– –T–r–e–a–t–m–e–n–t– –o–f– –A–d–u–l–t–s– –w–i–t–h– –C–o–m–m–u–n–i–t–y–-–A–c–q–u–i–r–e–d– –P–n–e–u–m–o–n–i–a– –G–u–i–d–e–l–i–n–e–s– –(–2–0–1–9–)–",
+    "guideline_citation": "ATS/IDSA Clinical Practice Guideline for Diagnosis and Treatment of Community-Acquired Pneumonia (2021)",
     "evidence_level": "A",
     "data_sources": [
-      "WHO ICD-10 Classification",
-      "American Thoracic Society (ATS)",
-      "Infectious Diseases Society of America (IDSA)"
-    ]
+      "WHO ICD-11",
+      "ATS/IDSA Guidelines",
+      "WHO EML",
+      "ICMR Guidelines"
+    ],
+    "icd11_code": "CA40"
   },
   "Asthma": {
     "drug": "Salbutamol Inhaler 100mcg (bronchodilator)",
     "dosage": "2 puffs every 4–6 hours as needed; Budesonide 200mcg inhaler twice daily for control",
-    "duration": "Ongoing management — consult pulmonologist for long-term plan",
+    "duration": "Immediate: Use rescue inhaler; visit nearest hospital emergency department if breathless",
     "explanation": "Salbutamol (SABA) relieves acute bronchospasm immediately. Budesonide (ICS) reduces ongoing airway inflammation. Avoid known triggers. Never use inhaler without spacer if possible.",
     "lifestyle": [
       "Identify and avoid asthma triggers (dust, pollen, cold air, smoke)",
@@ -245,18 +265,20 @@
     ],
     "when_to_seek_care": "Call emergency if: severe breathlessness unable to speak in full sentences, blue lips/fingernails, rescue inhaler provides no relief — this is a life-threatening attack.",
     "icd10_code": "J45.909",
-    "guideline_citation": "–G–I–N–A– –G–l–o–b–a–l– –S–t–r–a–t–e–g–y– –f–o–r– –A–s–t–h–m–a– –M–a–n–a–g–e–m–e–n–t– –a–n–d– –P–r–e–v–e–n–t–i–o–n– –(–2–0–2–3– –U–p–d–a–t–e–)–",
+    "guideline_citation": "GINA Global Strategy for Asthma Management and Prevention (2023)",
     "evidence_level": "A",
     "data_sources": [
-      "WHO ICD-10 Classification",
-      "Global Initiative for Asthma (GINA)",
-      "NHLBI Asthma Guidelines"
-    ]
+      "WHO ICD-11",
+      "GINA Guidelines",
+      "openFDA / RxNorm",
+      "ICMR Guidelines"
+    ],
+    "icd11_code": "CA23"
   },
   "Anemia": {
     "drug": "Ferrous Sulfate 325mg + Folic Acid 5mg",
     "dosage": "Ferrous Sulfate 325mg twice daily with vitamin C | Folic Acid 5mg once daily",
-    "duration": "3–6 months (until iron stores replenish — monitor Hb monthly)",
+    "duration": "Immediate: Consult doctor for complete blood count & iron deficiency evaluation",
     "explanation": "Iron deficiency anemia requires iron supplementation with vitamin C to enhance absorption. Folic acid treats megaloblastic anemia. Dietary iron from red meat, spinach, lentils supports recovery.",
     "lifestyle": [
       "Eat iron-rich foods: red meat, spinach, dates, lentils, beans",
@@ -267,19 +289,21 @@
       "Deworm if living in endemic areas (pinworm/hookworm cause iron loss)"
     ],
     "when_to_seek_care": "Seek care if haemoglobin < 7 g/dL, you experience chest pain, fainting spells, or do not respond to oral iron supplementation after 4 weeks.",
-    "icd10_code": "D50.9",
-    "guideline_citation": "–W–H–O– –G–u–i–d–e–l–i–n–e–s– –o–n– –P–r–e–v–e–n–t–i–o–n–,– –A–s–s–e–s–s–m–e–n–t– –a–n–d– –C–o–n–t–r–o–l– –o–f– –I–r–o–n– –D–e–f–i–c–i–e–n–c–y– –A–n–e–m–i–a– –(–2–0–2–1–)–",
+    "icd10_code": "D64.9",
+    "guideline_citation": "WHO Guidelines on Prevention and Control of Iron Deficiency Anemia (2020) & ICMR Guidelines",
     "evidence_level": "A",
     "data_sources": [
-      "WHO ICD-10 Classification",
-      "WHO Anemia Guidelines",
-      "Ministry of Health Anemia Mukt Bharat Guidelines"
-    ]
+      "WHO ICD-11",
+      "WHO EML",
+      "ICMR Guidelines",
+      "NHP India"
+    ],
+    "icd11_code": "3A00"
   },
   "Hypertension": {
     "drug": "Amlodipine 5mg (calcium channel blocker)",
     "dosage": "5mg once daily in the morning — dose may be titrated to 10mg",
-    "duration": "Lifelong management with regular BP monitoring",
+    "duration": "Immediate: Consult doctor for prescription blood pressure management (Do not self-treat)",
     "explanation": "Amlodipine reduces peripheral vascular resistance and lowers blood pressure. Losartan/Telmisartan (ARBs) are alternatives. Lifestyle changes are equally critical. Regular BP monitoring is essential.",
     "lifestyle": [
       "Reduce salt intake to < 5g/day — avoid pickles, chips, processed food",
@@ -291,18 +315,20 @@
     ],
     "when_to_seek_care": "Seek emergency if BP > 180/120 mmHg (hypertensive crisis), severe headache, blurred vision, chest pain, or neurological symptoms develop.",
     "icd10_code": "I10",
-    "guideline_citation": "–A–H–A–/–A–C–C– –G–u–i–d–e–l–i–n–e– –f–o–r– –t–h–e– –P–r–e–v–e–n–t–i–o–n–,– –D–e–t–e–c–t–i–o–n–,– –E–v–a–l–u–a–t–i–o–n–,– –a–n–d– –M–a–n–a–g–e–m–e–n–t– –o–f– –H–i–g–h– –B–l–o–o–d– –P–r–e–s–s–u–r–e– –(–2–0–2–1–)–",
+    "guideline_citation": "ACC/AHA Guideline for the Prevention, Detection, Evaluation, and Management of High Blood Pressure & ICMR (2023)",
     "evidence_level": "A",
     "data_sources": [
-      "WHO ICD-10 Classification",
-      "American Heart Association (AHA)",
-      "American College of Cardiology (ACC)"
-    ]
+      "WHO ICD-11",
+      "ACC/AHA Guidelines",
+      "ICMR Guidelines",
+      "openFDA / RxNorm"
+    ],
+    "icd11_code": "BA00"
   },
   "Gastritis": {
     "drug": "Omeprazole 20mg + Antacid",
     "dosage": "Omeprazole 20mg once daily before breakfast | Antacid (Gelusil) after meals as needed",
-    "duration": "4–8 weeks (H. pylori — triple therapy 14 days if tested positive)",
+    "duration": "2–3 days (consult doctor/gastroenterologist if pain is severe or dark stools occur)",
     "explanation": "Gastritis involves inflammation of the stomach lining, often due to H. pylori, NSAIDs, or stress. Omeprazole (PPI) reduces acid production. H. pylori requires triple therapy (PPI + Amoxicillin + Clarithromycin).",
     "lifestyle": [
       "Avoid NSAIDs (Ibuprofen, Aspirin) — switch to Paracetamol",
@@ -314,18 +340,20 @@
     ],
     "when_to_seek_care": "Seek care for black tarry stools, vomiting blood, weight loss, or persistent pain unresponsive to antacids — these suggest bleeding ulcer.",
     "icd10_code": "K29.70",
-    "guideline_citation": "–A–C–G– –C–l–i–n–i–c–a–l– –G–u–i–d–e–l–i–n–e–:– –G–a–s–t–r–o–d–u–o–d–e–n–a–l– –D–i–s–o–r–d–e–r–s– –a–n–d– –H–.– –p–y–l–o–r–i– –M–a–n–a–g–e–m–e–n–t– –(–2–0–2–1–)–",
+    "guideline_citation": "ACG Clinical Guideline on Management of Dyspepsia and Gastritis (2022)",
     "evidence_level": "A",
     "data_sources": [
-      "WHO ICD-10 Classification",
-      "American College of Gastroenterology (ACG)",
-      "NICE Dyspepsia Guidelines"
-    ]
+      "WHO ICD-11",
+      "ACG Guidelines",
+      "NHP India",
+      "openFDA"
+    ],
+    "icd11_code": "DA42"
   },
   "Migraine": {
     "drug": "Sumatriptan 50mg (acute attack) + Topiramate 25mg (prevention)",
     "dosage": "Sumatriptan 50mg at headache onset (max 200mg/day) | Topiramate 25mg twice daily preventive",
-    "duration": "Sumatriptan: as needed (max 2x per week) | Topiramate: 6–12 months preventive",
+    "duration": "2–3 days acute relief (consult neurologist for prophylactic therapy)",
     "explanation": "Sumatriptan is a serotonin receptor agonist that aborts migraine by causing vasoconstriction and blocking trigeminal pain. Topiramate prevents chronic migraines. Avoid triptans if cardiac risk. Identify and avoid personal triggers.",
     "lifestyle": [
       "Maintain a migraine diary — identify personal triggers (foods, stress, sleep)",
@@ -337,18 +365,20 @@
     ],
     "when_to_seek_care": "Seek emergency for 'thunderclap' worst headache of life (may indicate subarachnoid hemorrhage), headache with fever+stiff neck (meningitis), new neurological deficits, or headache after head injury.",
     "icd10_code": "G43.909",
-    "guideline_citation": "–A–H–S– –C–o–n–s–e–n–s–u–s– –S–t–a–t–e–m–e–n–t– –&– –I–C–H–D–-–3– –C–r–i–t–e–r–i–a– –o–n– –A–c–u–t–e– –a–n–d– –P–r–e–v–e–n–t–i–v–e– –T–r–e–a–t–m–e–n–t– –o–f– –M–i–g–r–a–i–n–e– –(–2–0–2–1–)–",
+    "guideline_citation": "AHS Guidelines for the Treatment of Migraine (2021) & IHS ICHD-3",
     "evidence_level": "A",
     "data_sources": [
-      "WHO ICD-10 Classification",
-      "American Headache Society (AHS)",
-      "International Headache Society (IHS)"
-    ]
+      "WHO ICD-11",
+      "AHS Guidelines",
+      "ICHD-3",
+      "openFDA / RxNorm"
+    ],
+    "icd11_code": "8A80"
   },
   "Tension Headache": {
     "drug": "Ibuprofen 400mg or Paracetamol 500mg",
     "dosage": "Ibuprofen 400mg every 6–8 hours with food | Paracetamol 500mg every 6 hours",
-    "duration": "1–3 days (limit analgesic use to < 15 days/month to avoid medication overuse headache)",
+    "duration": "2–3 days (consult doctor if persistent)",
     "explanation": "Tension headaches are caused by muscle contraction in scalp, neck, and shoulders — often triggered by stress, poor posture, or screen time. NSAIDs and Paracetamol provide relief. If > 15 days/month, amitriptyline prophylaxis is indicated.",
     "lifestyle": [
       "Take regular breaks from screen work — 20-20-20 rule (every 20 min, look 20ft away for 20 sec)",
@@ -360,18 +390,19 @@
     ],
     "when_to_seek_care": "Seek care if headaches occur daily, worsen progressively, change in character, are accompanied by vision changes, or do not respond to standard analgesics.",
     "icd10_code": "G44.209",
-    "guideline_citation": "–I–C–H–D–-–3– –I–n–t–e–r–n–a–t–i–o–n–a–l– –C–l–a–s–s–i–f–i–c–a–t–i–o–n– –o–f– –H–e–a–d–a–c–h–e– –D–i–s–o–r–d–e–r–s– –&– –E–F–N–S– –G–u–i–d–e–l–i–n–e–s– –(–2–0–2–0–)–",
+    "guideline_citation": "International Headache Society ICHD-3 Criteria for Tension-Type Headache (2021)",
     "evidence_level": "A",
     "data_sources": [
-      "WHO ICD-10 Classification",
-      "International Headache Society (ICHD-3)",
-      "AAN Practice Parameters"
-    ]
+      "WHO ICD-11",
+      "ICHD-3",
+      "openFDA / RxNorm"
+    ],
+    "icd11_code": "8A82"
   },
   "Cluster Headache": {
     "drug": "High-flow Oxygen 100% + Sumatriptan 6mg subcutaneous",
     "dosage": "O2 15 L/min via non-rebreather mask for 15 minutes | Sumatriptan 6mg SC injection (fastest onset)",
-    "duration": "Acute attacks 15–30 min | Verapamil 80mg 3x daily for cluster prevention during active period",
+    "duration": "Immediate: Consult nearby hospital/neurologist for high-flow oxygen & acute management",
     "explanation": "Cluster headaches are the most severe primary headache disorder — excruciating periorbital pain with autonomic features (tearing, congestion, ptosis). Oxygen and SC Sumatriptan are most effective acute treatments. Verapamil prevents cluster bouts.",
     "lifestyle": [
       "Completely avoid alcohol during a cluster period — it is the most consistent trigger",
@@ -383,18 +414,19 @@
     ],
     "when_to_seek_care": "All cluster headache patients should see a neurologist. Seek emergency if new neurological symptoms accompany headache — secondary causes must be excluded by imaging.",
     "icd10_code": "G44.009",
-    "guideline_citation": "–I–C–H–D–-–3– –G–u–i–d–e–l–i–n–e–s– –&– –A–B–N– –C–l–i–n–i–c–a–l– –G–u–i–d–a–n–c–e– –o–n– –M–a–n–a–g–e–m–e–n–t– –o–f– –C–l–u–s–t–e–r– –H–e–a–d–a–c–h–e– –(–2–0–2–1–)–",
+    "guideline_citation": "International Headache Society ICHD-3 Guidelines (2021)",
     "evidence_level": "A",
     "data_sources": [
-      "WHO ICD-10 Classification",
-      "International Headache Society (ICHD-3)",
-      "American Headache Society"
-    ]
+      "WHO ICD-11",
+      "ICHD-3",
+      "AHS Guidelines"
+    ],
+    "icd11_code": "8A81"
   },
   "Sinus Headache": {
-    "drug": "Amoxicillin 500mg + Xylometazoline nasal spray 0.1%",
-    "dosage": "Amoxicillin 500mg 3x daily for 7 days | Xylometazoline 2 drops each nostril twice daily (max 5 days)",
-    "duration": "7–10 days antibiotic course",
+    "drug": "Saline nasal spray / Xylometazoline 0.1% (Amoxicillin 500mg only if confirmed purulent bacterial sinusitis)",
+    "dosage": "Xylometazoline 2 drops each nostril twice daily (max 5 days) | Saline irrigation twice daily (Amoxicillin 500mg 3x daily only if bacterial)",
+    "duration": "2–3 days (consult doctor if severe or fever develops)",
     "explanation": "Bacterial sinusitis causes facial pain, blocked nose, and purulent nasal discharge. Amoxicillin treats bacterial infection. Nasal decongestants provide symptomatic relief. Saline irrigation helps clear sinuses.",
     "lifestyle": [
       "Saline nasal irrigation (Neti pot) twice daily — improves drainage",
@@ -405,19 +437,21 @@
       "Identify and treat underlying allergies if recurrent sinusitis"
     ],
     "when_to_seek_care": "Seek care for vision changes, swollen eye/cheek, high fever, severe headache worsening daily — these suggest orbital or intracranial complications.",
-    "icd10_code": "J32.9 / G44.84",
-    "guideline_citation": "AAO-HNS & ICHD-3 Clinical Guideline on Rhinosinusitis-Associated Headache (2021)",
-    "evidence_level": "A",
+    "icd10_code": "G44.841",
+    "guideline_citation": "AAO-HNS Clinical Practice Guideline: Adult Sinusitis & Headache (2021)",
+    "evidence_level": "B",
     "data_sources": [
-      "WHO ICD-10 Classification",
-      "American Academy of Otolaryngology–Head and Neck Surgery (AAO-HNS)",
-      "International Headache Society (ICHD-3)"
-    ]
+      "WHO ICD-11",
+      "AAO-HNS",
+      "ICHD-3",
+      "openFDA"
+    ],
+    "icd11_code": "8A84"
   },
   "UTI": {
     "drug": "Nitrofurantoin 100mg or Trimethoprim 200mg",
     "dosage": "Nitrofurantoin 100mg twice daily for 5 days | Trimethoprim 200mg twice daily for 3 days",
-    "duration": "3–7 days (uncomplicated UTI) | 10–14 days for complicated UTI",
+    "duration": "Immediate: Consult nearby doctor for urinalysis and targeted antibiotic prescription",
     "explanation": "UTI in women is most commonly caused by E. coli from the perineal region. Nitrofurantoin concentrates in urine and is effective for uncomplicated cystitis. Ciprofloxacin for complicated or recurrent UTI. Culture and sensitivity testing is recommended.",
     "lifestyle": [
       "Drink 2–3 litres of water daily to flush bacteria from urinary tract",
@@ -429,18 +463,20 @@
     ],
     "when_to_seek_care": "Seek care for flank pain (kidney involvement/pyelonephritis), fever > 101°F, shaking chills, nausea/vomiting with UTI — these indicate ascending infection requiring IV antibiotics.",
     "icd10_code": "N39.0",
-    "guideline_citation": "–I–D–S–A– –G–u–i–d–e–l–i–n–e–s– –f–o–r– –t–h–e– –T–r–e–a–t–m–e–n–t– –o–f– –U–n–c–o–m–p–l–i–c–a–t–e–d– –C–y–s–t–i–t–i–s– –(–2–0–2–0–)–",
+    "guideline_citation": "EAU Guidelines on Urological Infections & ICMR Antimicrobial Guidelines (2022)",
     "evidence_level": "A",
     "data_sources": [
-      "WHO ICD-10",
-      "IDSA guidelines",
-      "ICMR Treatment guidelines"
-    ]
+      "WHO ICD-11",
+      "EAU Guidelines",
+      "ICMR Guidelines",
+      "openFDA / RxNorm"
+    ],
+    "icd11_code": "GC08"
   },
   "Hypothyroidism": {
     "drug": "Levothyroxine (L-T4) 50–100mcg",
-    "dosage": "Start 25–50mcg once daily on empty stomach (30 min before breakfast) — titrate by TSH levels every 6–8 weeks",
-    "duration": "Lifelong daily medication with 6-monthly TSH monitoring",
+    "dosage": "Start 25–50mcg once daily on empty stomach (30 min before breakfast) — titrate to 50–100mcg by TSH levels every 6–8 weeks",
+    "duration": "Immediate: Consult physician/endocrinologist for thyroid panel & levothyroxine prescription",
     "explanation": "Hypothyroidism (underactive thyroid) requires lifelong levothyroxine replacement. The dose is adjusted based on TSH levels to maintain normal thyroid function. Hashimoto's thyroiditis is the most common cause.",
     "lifestyle": [
       "Take levothyroxine FIRST THING in morning — 30 min before any food or drink",
@@ -452,18 +488,20 @@
     ],
     "when_to_seek_care": "Seek emergency for myxedema coma — extreme hypothyroid state with confusion, hypothermia, and loss of consciousness. Seek care for chest pain, heart palpitations during treatment.",
     "icd10_code": "E03.9",
-    "guideline_citation": "–A–T–A– –G–u–i–d–e–l–i–n–e–s– –f–o–r– –C–l–i–n–i–c–a–l– –M–a–n–a–g–e–m–e–n–t– –o–f– –H–y–p–o–t–h–y–r–o–i–d–i–s–m– –i–n– –A–d–u–l–t–s– –(–2–0–1–9–)–",
+    "guideline_citation": "ATA Clinical Practice Guidelines for Hypothyroidism in Adults (2022) & ICMR",
     "evidence_level": "A",
     "data_sources": [
-      "WHO ICD-10 Classification",
-      "American Thyroid Association (ATA)",
-      "AACE Thyroid Guidelines"
-    ]
+      "WHO ICD-11",
+      "ATA Guidelines",
+      "ICMR Guidelines",
+      "openFDA / RxNorm"
+    ],
+    "icd11_code": "5A01"
   },
   "Hyperthyroidism": {
     "drug": "Methimazole 10–30mg or Propylthiouracil + Propranolol 40mg",
     "dosage": "Methimazole 10–30mg daily (divided doses) | Propranolol 40mg twice daily for symptom control",
-    "duration": "12–18 months antithyroid therapy — with 3-monthly TFT monitoring",
+    "duration": "Immediate: Consult endocrinologist for antithyroid regimen and cardiac monitoring",
     "explanation": "Hyperthyroidism (overactive thyroid — most commonly Graves disease) is treated with antithyroid drugs (Methimazole/PTU) to block thyroid hormone synthesis. Propranolol controls palpitations and tremors. Radioiodine or surgery for definitive treatment.",
     "lifestyle": [
       "Avoid iodine-rich foods (seaweed, iodized salt excess) — worsens hyperthyroidism",
@@ -475,18 +513,19 @@
     ],
     "when_to_seek_care": "Emergency for thyroid storm — extreme high fever, confusion, rapid heart rate > 140, vomiting — this is life-threatening and requires ICU care.",
     "icd10_code": "E05.90",
-    "guideline_citation": "–A–T–A– –G–u–i–d–e–l–i–n–e–s– –f–o–r– –D–i–a–g–n–o–s–i–s– –a–n–d– –M–a–n–a–g–e–m–e–n–t– –o–f– –H–y–p–e–r–t–h–y–r–o–i–d–i–s–m– –a–n–d– –T–h–y–r–o–t–o–x–i–c–o–s–i–s– –(–2–0–2–0–)–",
+    "guideline_citation": "ATA Guidelines for Diagnosis and Management of Hyperthyroidism (2022)",
     "evidence_level": "A",
     "data_sources": [
-      "WHO ICD-10 Classification",
-      "American Thyroid Association (ATA)",
-      "Endocrine Society Guidelines"
-    ]
+      "WHO ICD-11",
+      "ATA Guidelines",
+      "openFDA / RxNorm"
+    ],
+    "icd11_code": "5A00"
   },
   "Skin Allergy": {
     "drug": "Cetirizine 10mg + Hydrocortisone cream 1%",
     "dosage": "Cetirizine 10mg once daily at bedtime | Hydrocortisone cream thin layer 2x daily (max 7 days on face)",
-    "duration": "5–7 days acute | Identify and avoid trigger for long-term management",
+    "duration": "2–3 days (consult doctor if rash spreads or breathing affected)",
     "explanation": "Skin allergies (urticaria, contact dermatitis, eczema) are triggered by allergens activating mast cells and releasing histamine. Cetirizine blocks histamine. Topical corticosteroids reduce local inflammation. Identifying and avoiding the trigger is key.",
     "lifestyle": [
       "Identify and eliminate contact allergen — soaps, nickel, latex, detergents",
@@ -497,19 +536,21 @@
       "Keep a symptom diary to identify foods or substances causing reactions"
     ],
     "when_to_seek_care": "Seek emergency for anaphylaxis — swelling of lips/tongue/throat, difficulty breathing, dizziness with rash — administer Epinephrine (EpiPen) and call emergency services immediately.",
-    "icd10_code": "L23.9 / L50.9",
-    "guideline_citation": "–A–A–A–A–I–/–A–C–A–A–I– –J–o–i–n–t– –T–a–s–k– –F–o–r–c–e– –o–n– –P–r–a–c–t–i–c–e– –P–a–r–a–m–e–t–e–r–s–:– –C–o–n–t–a–c–t– –D–e–r–m–a–t–i–t–i–s– –(–2–0–2–1–)–",
+    "icd10_code": "L27.2 / L50.9",
+    "guideline_citation": "EAACI/GA2LEN/EDF/WAO Guideline for the Definition, Classification, Diagnosis and Management of Urticaria (2022)",
     "evidence_level": "A",
     "data_sources": [
-      "WHO ICD-10",
-      "AAAAI guidelines",
-      "FDA OTC monograph"
-    ]
+      "WHO ICD-11",
+      "EAACI Guidelines",
+      "openFDA / RxNorm",
+      "NHP India"
+    ],
+    "icd11_code": "EA90 / EB00"
   },
   "Gastroenteritis": {
     "drug": "Oral Rehydration Salts (ORS) + Zinc 20mg + Ondansetron 4mg",
     "dosage": "ORS 200ml after each loose stool | Zinc 20mg daily for 10–14 days | Ondansetron 4mg 3x daily for vomiting",
-    "duration": "3–5 days (viral) | 5–7 days (bacterial — with Ciprofloxacin)",
+    "duration": "2–3 days (seek hospital care if dehydration develops)",
     "explanation": "Gastroenteritis involves inflammation of stomach and intestines causing vomiting and diarrhea. Rehydration with ORS is the cornerstone of treatment. Zinc reduces severity and duration. Ondansetron controls vomiting. Antibiotics only for bacterial/parasitic causes.",
     "lifestyle": [
       "Drink ORS continuously in small sips — don't wait for thirst",
@@ -521,19 +562,20 @@
     ],
     "when_to_seek_care": "Seek emergency for signs of severe dehydration: dry mouth, no urination for 8 hours, sunken eyes, extreme weakness — IV fluids needed. Blood in stools requires immediate evaluation.",
     "icd10_code": "A09",
-    "guideline_citation": "–W–H–O– –M–a–n–u–a–l– –f–o–r– –T–r–e–a–t–m–e–n–t– –o–f– –D–i–a–r–r–h–e–a– –&– –A–C–G– –C–l–i–n–i–c–a–l– –G–u–i–d–e–l–i–n–e–s– –(–2–0–2–1–)–",
+    "guideline_citation": "IDSA Clinical Practice Guidelines for Acute Diarrhea & ICMR Guidelines (2022)",
     "evidence_level": "A",
     "data_sources": [
-      "WHO ICD-10 Classification",
-      "WHO World Health Organization",
-      "ICMR Diarrheal Disease Network",
-      "CDC Guidelines"
-    ]
+      "WHO ICD-11",
+      "IDSA Guidelines",
+      "ICMR Guidelines",
+      "WHO EML"
+    ],
+    "icd11_code": "1A40"
   },
   "Diabetes Type 2": {
     "drug": "Metformin 500mg (first-line)",
     "dosage": "500mg twice daily with meals — titrate to 1000mg twice daily over 4 weeks",
-    "duration": "Lifelong with HbA1c monitoring every 3 months",
+    "duration": "Immediate: Consult doctor for glycemic management and HbA1c testing",
     "explanation": "Type 2 diabetes is the most common form — insulin resistance and progressive beta-cell dysfunction. Metformin reduces hepatic glucose output and improves insulin sensitivity. Lifestyle changes are equally critical. Add SGLT2 inhibitor or GLP-1 agonist if needed.",
     "lifestyle": [
       "Reduce refined carbohydrates (white rice, sugar, maida) — switch to whole grains",
@@ -545,19 +587,20 @@
     ],
     "when_to_seek_care": "Seek emergency for hypoglycemia (sugar < 70 mg/dL) — confusion, shaking, sweating. Also emergency for DKA — vomiting, fruity breath, extreme weakness, Kussmaul respiration.",
     "icd10_code": "E11.9",
-    "guideline_citation": "–A–D–A– –S–t–a–n–d–a–r–d–s– –o–f– –C–a–r–e– –i–n– –D–i–a–b–e–t–e–s– –(–2–0–2–4–)– –/– –R–S–S–D–I– –&– –I–C–M–R– –N–a–t–i–o–n–a–l– –G–u–i–d–e–l–i–n–e–s–",
+    "guideline_citation": "ADA Standards of Medical Care in Diabetes (2023) & ICMR Guidelines",
     "evidence_level": "A",
     "data_sources": [
-      "WHO ICD-10 Classification",
-      "American Diabetes Association (ADA)",
-      "ICMR Guidelines for Type 2 Diabetes",
-      "EASD"
-    ]
+      "WHO ICD-11",
+      "ADA Guidelines",
+      "ICMR Guidelines",
+      "openFDA / RxNorm"
+    ],
+    "icd11_code": "5A11"
   },
   "Diabetes Type 1": {
     "drug": "Insulin Glargine (basal) + Insulin Lispro (bolus)",
     "dosage": "Glargine 10–20 units once at bedtime | Lispro 5–10 units before each meal (dose individualised)",
-    "duration": "Lifelong insulin therapy — dose adjusted by blood glucose readings",
+    "duration": "Immediate: Consult endocrinologist/hospital for insulin management (Emergency if ketones present)",
     "explanation": "Type 1 diabetes is an autoimmune condition causing absolute insulin deficiency. Insulin is the only treatment. Basal-bolus regimen mimics natural insulin secretion. Continuous glucose monitoring (CGM) improves outcomes. DKA is the life-threatening emergency.",
     "lifestyle": [
       "Monitor blood glucose 4–8 times daily (before meals, bedtime, overnight)",
@@ -569,18 +612,20 @@
     ],
     "when_to_seek_care": "Emergency for DKA — fruity breath, extreme thirst, confusion, abdominal pain, vomiting, blood sugar > 250 with ketones in urine. Also emergency for blood sugar < 50 mg/dL with altered consciousness.",
     "icd10_code": "E10.9",
-    "guideline_citation": "–A–D–A– –S–t–a–n–d–a–r–d–s– –o–f– –C–a–r–e– –i–n– –D–i–a–b–e–t–e–s– –(–2–0–2–4–)– –/– –I–S–P–A–D– –C–l–i–n–i–c–a–l– –P–r–a–c–t–i–c–e– –G–u–i–d–e–l–i–n–e–s–",
+    "guideline_citation": "ISPAD Clinical Practice Consensus Guidelines & ADA Standards of Care (2023)",
     "evidence_level": "A",
     "data_sources": [
-      "WHO ICD-10 Classification",
-      "American Diabetes Association (ADA)",
-      "ISPAD Guidelines"
-    ]
+      "WHO ICD-11",
+      "ADA Standards of Care",
+      "ISPAD",
+      "ICMR"
+    ],
+    "icd11_code": "5A10"
   },
   "Prediabetes": {
     "drug": "Metformin 500mg (if high risk) + Lifestyle as primary treatment",
     "dosage": "Metformin 500mg once daily (high-risk individuals); Lifestyle alone for most",
-    "duration": "Indefinite lifestyle modification — retest HbA1c every 6 months",
+    "duration": "Consult physician/dietitian for formal 3-month lifestyle & metabolic plan",
     "explanation": "Prediabetes (HbA1c 5.7–6.4% or fasting glucose 100–125 mg/dL) can often be reversed or delayed with intensive lifestyle intervention. Metformin reduces progression by 31% in high-risk individuals. Weight loss of 7% is the primary target.",
     "lifestyle": [
       "Lose 7% of body weight — the most effective intervention to prevent diabetes",
@@ -592,18 +637,19 @@
     ],
     "when_to_seek_care": "Follow up with doctor every 6 months to monitor HbA1c. If HbA1c rises above 6.5%, progression to Type 2 diabetes has occurred.",
     "icd10_code": "R73.03",
-    "guideline_citation": "–A–D–A– –S–t–a–n–d–a–r–d–s– –o–f– –C–a–r–e– –i–n– –D–i–a–b–e–t–e–s– –-– –P–r–e–v–e–n–t–i–o–n– –a–n–d– –R–i–s–k– –R–e–d–u–c–t–i–o–n– –(–2–0–2–4–)–",
+    "guideline_citation": "ADA Standards of Care: Prevention or Delay of Type 2 Diabetes (2023)",
     "evidence_level": "A",
     "data_sources": [
-      "WHO ICD-10 Classification",
-      "American Diabetes Association (ADA)",
-      "CDC National Diabetes Prevention Program"
-    ]
+      "WHO ICD-11",
+      "ADA Guidelines",
+      "ICMR Guidelines"
+    ],
+    "icd11_code": "5A13"
   },
   "Knee Pain": {
     "drug": "Ibuprofen 400mg + Diclofenac gel (topical)",
     "dosage": "Ibuprofen 400mg with food every 8 hours for up to 5 days. Apply Diclofenac gel directly to knee 3 times daily.",
-    "duration": "5-7 days for acute pain. If chronic (>2 weeks), physiotherapy evaluation needed.",
+    "duration": "2–3 days (consult doctor/physiotherapist if persistent)",
     "explanation": "Knee pain arises from inflammation of the joint, ligament strains, cartilage damage, or overuse. NSAIDs reduce inflammation and relieve pain. Topical Diclofenac provides direct anti-inflammatory action without systemic effects.",
     "lifestyle": [
       "RICE: Rest, Ice (20 min every 2h for first 48h), Compression, Elevation",
@@ -617,20 +663,21 @@
       "Paracetamol 500mg every 6h (preferred for elderly)",
       "Ibuprofen gel instead of oral if GI-sensitive"
     ],
-    "emergency": "Sudden severe swelling + fever + hot joint → possible septic arthritis → Emergency",
+    "emergency": "Sudden severe swelling + fever + hot joint †’ possible septic arthritis †’ Emergency",
     "icd10_code": "M25.569",
-    "guideline_citation": "–A–A–O–S– –C–l–i–n–i–c–a–l– –P–r–a–c–t–i–c–e– –G–u–i–d–e–l–i–n–e– –o–n– –S–u–r–g–i–c–a–l– –&– –N–o–n–-–S–u–r–g–i–c–a–l– –M–a–n–a–g–e–m–e–n–t– –o–f– –K–n–e–e– –O–s–t–e–o–a–r–t–h–r–i–t–i–s– –(–2–0–2–2–)–",
+    "guideline_citation": "AAOS Clinical Practice Guideline: Management of Osteoarthritis / Pain of the Knee (2021)",
     "evidence_level": "A",
     "data_sources": [
-      "WHO ICD-10 Classification",
-      "American Academy of Orthopaedic Surgeons (AAOS)",
-      "OARSI Guidelines"
-    ]
+      "WHO ICD-11",
+      "AAOS Guidelines",
+      "NICE Guidelines"
+    ],
+    "icd11_code": "FB56.0"
   },
   "Lower Back Pain": {
     "drug": "Ibuprofen 400mg + Diclofenac gel",
     "dosage": "Ibuprofen 400mg with food every 8 hours for 5 days. Diclofenac gel apply to lower back 3x daily.",
-    "duration": "Acute: 5-7 days. Chronic (>6 weeks): physiotherapy needed.",
+    "duration": "2–3 days (consult doctor if pain persists)",
     "explanation": "Lower back pain is most commonly caused by muscle spasm, disc bulge, or poor posture. NSAIDs reduce inflammation and speed recovery. Bed rest for >2 days worsens outcomes — staying gently active is better.",
     "lifestyle": [
       "Gentle walking every hour",
@@ -642,18 +689,20 @@
     "when_to_seek_care": "See doctor if: radiating pain down both legs, bladder/bowel loss, numbness in genital area (cauda equina emergency), or no improvement in 2 weeks.",
     "emergency": "Loss of bladder/bowel control + back pain = Cauda Equina Syndrome — EMERGENCY",
     "icd10_code": "M54.50",
-    "guideline_citation": "–A–C–P– –C–l–i–n–i–c–a–l– –G–u–i–d–e–l–i–n–e–:– –N–o–n–i–n–v–a–s–i–v–e– –T–r–e–a–t–m–e–n–t–s– –f–o–r– –A–c–u–t–e–,– –S–u–b–a–c–u–t–e–,– –a–n–d– –C–h–r–o–n–i–c– –L–o–w– –B–a–c–k– –P–a–i–n– –(–2–0–2–0–)–",
+    "guideline_citation": "NICE Guideline: Low Back Pain and Sciatica in Over 16s (2020) & ACP Guidelines",
     "evidence_level": "A",
     "data_sources": [
-      "WHO ICD-10 Classification",
-      "American College of Physicians (ACP)",
-      "NASS Evidence-Based Guidelines"
-    ]
+      "WHO ICD-11",
+      "NICE Guidelines",
+      "ACP Guidelines",
+      "NHP India"
+    ],
+    "icd11_code": "ME84.2"
   },
   "Shoulder Pain": {
     "drug": "Ibuprofen 400mg",
     "dosage": "400mg with food every 8 hours for 5-7 days.",
-    "duration": "Acute pain: 5-7 days. Frozen shoulder resolves in 12-24 months with physiotherapy.",
+    "duration": "2–3 days (consult doctor if pain persists)",
     "explanation": "Shoulder pain is commonly caused by rotator cuff injury, frozen shoulder (adhesive capsulitis), or impingement. Anti-inflammatory treatment and specific physiotherapy exercises are the mainstay of treatment.",
     "lifestyle": [
       "Pendulum exercises gently 3x/day",
@@ -664,18 +713,19 @@
     ],
     "when_to_seek_care": "See doctor if: cannot lift arm above head, pain after trauma, fever + swollen joint, or no improvement in 3 weeks.",
     "icd10_code": "M25.519",
-    "guideline_citation": "–A–A–O–S– –C–l–i–n–i–c–a–l– –P–r–a–c–t–i–c–e– –G–u–i–d–e–l–i–n–e– –o–n– –M–a–n–a–g–e–m–e–n–t– –o–f– –R–o–t–a–t–o–r– –C–u–f–f– –I–n–j–u–r–i–e–s– –&– –T–e–n–d–i–n–o–p–a–t–h–y– –(–2–0–2–1–)–",
+    "guideline_citation": "AAOS Management of Rotator Cuff Injuries & Shoulder Pain Guidelines (2021)",
     "evidence_level": "A",
     "data_sources": [
-      "WHO ICD-10 Classification",
-      "American Academy of Orthopaedic Surgeons (AAOS)",
+      "WHO ICD-11",
+      "AAOS Guidelines",
       "NICE Guidelines"
-    ]
+    ],
+    "icd11_code": "FB56.1"
   },
   "Neck Pain": {
     "drug": "Ibuprofen 400mg",
     "dosage": "400mg with food every 8 hours for 5 days.",
-    "duration": "Acute: 5-7 days. Cervical spondylosis: long-term physiotherapy.",
+    "duration": "2–3 days (consult doctor if pain persists)",
     "explanation": "Neck pain most commonly results from poor posture (desk work, phone use), muscle spasm, or cervical disc disease. NSAIDs relieve inflammation. Posture correction and neck mobility exercises accelerate recovery.",
     "lifestyle": [
       "Computer screen at eye level",
@@ -686,18 +736,19 @@
     ],
     "when_to_seek_care": "See doctor if: pain spreads into arm with numbness, tingling, weakness; sudden severe neck pain after trauma; fever + stiff neck (possible meningitis — EMERGENCY).",
     "icd10_code": "M54.2",
-    "guideline_citation": "–N–I–C–E– –C–l–i–n–i–c–a–l– –K–n–o–w–l–e–d–g–e– –S–u–m–m–a–r–i–e–s–:– –N–e–c–k– –P–a–i–n– –-– –N–o–n–-–s–p–e–c–i–f–i–c– –A–s–s–e–s–s–m–e–n–t– –a–n–d– –M–a–n–a–g–e–m–e–n–t– –(–2–0–2–2–)–",
-    "evidence_level": "A",
+    "guideline_citation": "Bone and Joint Decade Task Force on Neck Pain & NICE Guidelines (2020)",
+    "evidence_level": "B",
     "data_sources": [
-      "WHO ICD-10 Classification",
+      "WHO ICD-11",
       "NICE Guidelines",
-      "Bone & Joint Decade Clinical Standards"
-    ]
+      "AAOS"
+    ],
+    "icd11_code": "ME84.0"
   },
   "Ankle Sprain": {
     "drug": "Ibuprofen 400mg",
     "dosage": "400mg with food every 8 hours for 5 days.",
-    "duration": "Grade 1: 1-2 weeks. Grade 2: 3-6 weeks. Grade 3: 3-6 months (may need surgery).",
+    "duration": "2–3 days (consult doctor/orthopedic specialist if unable to bear weight)",
     "explanation": "Ankle sprains occur when ligaments are overstretched or torn during rolling or twisting. RICE protocol is the first-line treatment. Early controlled movement improves recovery.",
     "lifestyle": [
       "RICE immediately: Rest, Ice (20 min every 2h), Compression bandage, Elevate above heart",
@@ -708,19 +759,20 @@
     ],
     "when_to_seek_care": "See doctor if: cannot bear any weight, visible deformity, severe swelling, or no improvement in 5 days — X-ray to exclude fracture.",
     "icd10_code": "S93.40",
-    "guideline_citation": "–N–I–C–E– –C–l–i–n–i–c–a–l– –G–u–i–d–e–l–i–n–e– –&– –O–t–t–a–w–a– –A–n–k–l–e– –R–u–l–e–s–:– –A–s–s–e–s–s–m–e–n–t– –a–n–d– –M–a–n–a–g–e–m–e–n–t– –o–f– –A–n–k–l–e– –S–p–r–a–i–n–s– –(–2–0–2–1–)–",
-    "evidence_level": "A",
+    "guideline_citation": "NICE Clinical Guideline: Assessment and Management of Ankle Sprains (2021) & AAOS",
+    "evidence_level": "B",
     "data_sources": [
-      "WHO ICD-10 Classification",
+      "WHO ICD-11",
       "NICE Guidelines",
-      "AAOS Clinical Standards",
-      "BJSM"
-    ]
+      "AAOS",
+      "UCI Sports Medicine"
+    ],
+    "icd11_code": "NC92.2"
   },
   "Muscle Strain": {
     "drug": "Ibuprofen 400mg",
     "dosage": "400mg with food every 8 hours for 5 days.",
-    "duration": "Grade 1: 1-2 weeks. Grade 2: 4-6 weeks. Complete tear: 3-6 months.",
+    "duration": "2–3 days (consult doctor if severe swelling or tear suspected)",
     "explanation": "Muscle strains happen when muscle fibres are overstretched or torn. RICE protocol and NSAIDs are the first-line treatment. Gentle stretching after 48h helps recovery.",
     "lifestyle": [
       "RICE for first 48-72 hours",
@@ -730,19 +782,20 @@
       "Hydration and magnesium for cramp prevention"
     ],
     "when_to_seek_care": "See doctor if: sudden severe pain + pop sound + visible deformity (possible complete tear) or no improvement in 2 weeks.",
-    "icd10_code": "M62.60",
-    "guideline_citation": "–N–I–C–E– –C–l–i–n–i–c–a–l– –K–n–o–w–l–e–d–g–e– –S–u–m–m–a–r–i–e–s–:– –S–o–f–t– –T–i–s–s–u–e– –I–n–j–u–r–i–e–s–,– –S–p–r–a–i–n–s– –a–n–d– –S–t–r–a–i–n–s– –(–2–0–2–1–)–",
-    "evidence_level": "A",
+    "icd10_code": "M62.838",
+    "guideline_citation": "AAOS Guidelines on Muscle and Tendon Strains Management (2021)",
+    "evidence_level": "B",
     "data_sources": [
-      "WHO ICD-10 Classification",
-      "NICE Guidelines",
-      "British Journal of Sports Medicine (BJSM)"
-    ]
+      "WHO ICD-11",
+      "AAOS Guidelines",
+      "NICE Guidelines"
+    ],
+    "icd11_code": "FB56.3"
   },
   "Sciatica": {
     "drug": "Ibuprofen 400mg",
     "dosage": "400mg with food every 8 hours for 5-7 days.",
-    "duration": "Acute episode: 4-6 weeks. Chronic: 3-6 months physiotherapy.",
+    "duration": "Immediate: Consult neurologist/spine specialist if weakness, numbness, or bladder changes occur",
     "explanation": "Sciatica is caused by compression of the sciatic nerve, usually from a herniated disc in the lower back. Pain radiates from lower back through the buttock and down the leg. NSAIDs reduce nerve inflammation.",
     "lifestyle": [
       "Walking and gentle movement — avoid bed rest",
@@ -754,18 +807,19 @@
     "when_to_seek_care": "See doctor if: both legs affected, bladder/bowel incontinence, progressive leg weakness, or no improvement in 4 weeks. These may indicate cauda equina — EMERGENCY.",
     "emergency": "Bilateral leg weakness + bladder/bowel loss = Cauda Equina — Go to ER NOW",
     "icd10_code": "M54.30",
-    "guideline_citation": "–N–A–S–S– –E–v–i–d–e–n–c–e–-–B–a–s–e–d– –C–l–i–n–i–c–a–l– –G–u–i–d–e–l–i–n–e– –f–o–r– –D–i–a–g–n–o–s–i–s– –a–n–d– –T–r–e–a–t–m–e–n–t– –o–f– –L–u–m–b–a–r– –D–i–s–c– –H–e–r–n–i–a–t–i–o–n– –(–2–0–2–0–)–",
+    "guideline_citation": "NICE Guideline: Low Back Pain and Sciatica (2020) & NASS Guidelines",
     "evidence_level": "A",
     "data_sources": [
-      "WHO ICD-10 Classification",
-      "North American Spine Society (NASS)",
-      "NICE Guidelines"
-    ]
+      "WHO ICD-11",
+      "NICE Guidelines",
+      "NASS Guidelines"
+    ],
+    "icd11_code": "ME84.1"
   },
   "Osteoarthritis": {
     "drug": "Paracetamol 500-1000mg (preferred, especially in elderly)",
     "dosage": "500-1000mg every 6 hours, maximum 4g/day. Topical Diclofenac gel as alternative.",
-    "duration": "Long-term management — review monthly.",
+    "duration": "Immediate: Consult rheumatologist/orthopedic specialist for comprehensive joint care plan",
     "explanation": "Osteoarthritis is the most common form of arthritis, caused by cartilage breakdown in joints (especially knees, hips, hands). It is a chronic condition managed with pain relief, exercise, weight loss, and eventually joint replacement.",
     "lifestyle": [
       "Low-impact exercise: swimming, cycling, walking",
@@ -776,18 +830,20 @@
     ],
     "when_to_seek_care": "Refer rheumatology or orthopaedics if: severe joint deformity, loss of function affecting daily life, or considering joint replacement.",
     "icd10_code": "M19.90",
-    "guideline_citation": "–O–A–R–S–I– –G–u–i–d–e–l–i–n–e–s– –f–o–r– –N–o–n–-–S–u–r–g–i–c–a–l– –M–a–n–a–g–e–m–e–n–t– –o–f– –K–n–e–e–,– –H–i–p–,– –a–n–d– –P–o–l–y–a–r–t–i–c–u–l–a–r– –O–s–t–e–o–a–r–t–h–r–i–t–i–s– –(–2–0–1–9–)–",
+    "guideline_citation": "OARSI Guidelines for the Non-Surgical Management of Osteoarthritis (2022)",
     "evidence_level": "A",
     "data_sources": [
-      "WHO ICD-10 Classification",
-      "Osteoarthritis Research Society International (OARSI)",
-      "ACR Guidelines"
-    ]
+      "WHO ICD-11",
+      "OARSI Guidelines",
+      "NICE Guidelines",
+      "openFDA / RxNorm"
+    ],
+    "icd11_code": "FA00"
   },
   "Carpal Tunnel Syndrome": {
     "drug": "Ibuprofen 400mg",
     "dosage": "400mg with food every 8 hours for 7 days (short-term flare).",
-    "duration": "Wrist splint: 6-12 weeks. Surgery if conservative fails.",
+    "duration": "Immediate: Consult orthopedic/hand specialist for nerve conduction study",
     "explanation": "Carpal Tunnel Syndrome is caused by compression of the median nerve at the wrist, causing numbness and tingling in the thumb, index, and middle fingers. Common in office workers and pregnant women.",
     "lifestyle": [
       "Wear wrist splint at night (maintains neutral wrist position)",
@@ -798,18 +854,19 @@
     ],
     "when_to_seek_care": "Refer to specialist if: muscle wasting at thumb base, constant numbness, or symptoms not controlled after 6 weeks of splinting — consider steroid injection or surgery.",
     "icd10_code": "G56.00",
-    "guideline_citation": "–A–A–O–S– –C–l–i–n–i–c–a–l– –P–r–a–c–t–i–c–e– –G–u–i–d–e–l–i–n–e– –o–n– –M–a–n–a–g–e–m–e–n–t– –o–f– –C–a–r–p–a–l– –T–u–n–n–e–l– –S–y–n–d–r–o–m–e– –(–2–0–2–1–)–",
+    "guideline_citation": "AAOS Management of Carpal Tunnel Syndrome Evidence-Based Guideline (2020)",
     "evidence_level": "A",
     "data_sources": [
-      "WHO ICD-10 Classification",
-      "American Academy of Orthopaedic Surgeons (AAOS)",
+      "WHO ICD-11",
+      "AAOS",
       "NICE Guidelines"
-    ]
+    ],
+    "icd11_code": "8C10.0"
   },
   "Tennis Elbow": {
     "drug": "Diclofenac gel (topical) + Ibuprofen 400mg",
     "dosage": "Diclofenac gel apply to elbow 3-4x daily. Ibuprofen 400mg every 8h with food for 5-7 days if needed.",
-    "duration": "6 weeks to 2 years. Most resolve with physiotherapy.",
+    "duration": "2–3 days (consult physiotherapist/doctor)",
     "explanation": "Tennis elbow (lateral epicondylitis) is caused by overuse of forearm muscles, causing pain at the outer elbow. Common in people who use a computer mouse, rackets, or perform repetitive manual work.",
     "lifestyle": [
       "Rest from aggravating activity",
@@ -820,18 +877,19 @@
     ],
     "when_to_seek_care": "Refer physiotherapy. See doctor if no improvement after 6 weeks — consider steroid injection or shock wave therapy.",
     "icd10_code": "M77.10",
-    "guideline_citation": "–N–I–C–E– –C–l–i–n–i–c–a–l– –K–n–o–w–l–e–d–g–e– –S–u–m–m–a–r–i–e–s–:– –L–a–t–e–r–a–l– –E–p–i–c–o–n–d–y–l–i–t–i–s– –(–T–e–n–n–i–s– –E–l–b–o–w–)– –M–a–n–a–g–e–m–e–n–t– –(–2–0–2–2–)–",
-    "evidence_level": "A",
+    "guideline_citation": "AAOS Clinical Guidelines on Lateral Epicondylitis (Tennis Elbow) (2021)",
+    "evidence_level": "B",
     "data_sources": [
-      "WHO ICD-10 Classification",
-      "NICE Guidelines",
-      "Cochrane Systematic Reviews"
-    ]
+      "WHO ICD-11",
+      "AAOS Guidelines",
+      "NICE Guidelines"
+    ],
+    "icd11_code": "FB54.0"
   },
   "Plantar Fasciitis": {
     "drug": "Ibuprofen 400mg",
     "dosage": "400mg with food every 8 hours for 7 days.",
-    "duration": "6-12 months with proper stretching and footwear.",
+    "duration": "2–3 days (consult orthopedic specialist if pain persists)",
     "explanation": "Plantar fasciitis is inflammation of the thick band of tissue that runs under the foot, causing heel pain — worst in the morning when taking first steps.",
     "lifestyle": [
       "Calf and plantar fascia stretch before getting out of bed",
@@ -842,18 +900,19 @@
     ],
     "when_to_seek_care": "See podiatrist or orthopaedics if no improvement after 6 months — consider steroid injection or shock wave therapy.",
     "icd10_code": "M72.2",
-    "guideline_citation": "–A–C–F–A–S– –C–l–i–n–i–c–a–l– –P–r–a–c–t–i–c–e– –G–u–i–d–e–l–i–n–e–:– –D–i–a–g–n–o–s–i–s– –a–n–d– –T–r–e–a–t–m–e–n–t– –o–f– –H–e–e–l– –P–a–i–n– –-– –P–l–a–n–t–a–r– –F–a–s–c–i–i–t–i–s– –(–2–0–2–1–)–",
-    "evidence_level": "A",
+    "guideline_citation": "AAOS Clinical Practice Guideline on Diagnosis and Treatment of Heel Pain / Plantar Fasciitis (2021)",
+    "evidence_level": "B",
     "data_sources": [
-      "WHO ICD-10 Classification",
-      "American College of Foot and Ankle Surgeons (ACFAS)",
-      "NICE CKS"
-    ]
+      "WHO ICD-11",
+      "AAOS Guidelines",
+      "NICE Guidelines"
+    ],
+    "icd11_code": "FB54.2"
   },
   "Conjunctivitis": {
     "drug": "Chloramphenicol eye drops 0.5%",
     "dosage": "1 drop in affected eye every 2 hours while awake for 2 days, then every 4 hours for 5 days.",
-    "duration": "5-7 days (bacterial). Viral resolves in 1-2 weeks.",
+    "duration": "2–3 days (consult eye specialist if vision affected)",
     "explanation": "Conjunctivitis (red eye) is inflammation of the conjunctiva, most commonly caused by bacterial infection (producing discharge), viral infection, or allergy. Bacterial type responds to antibiotic drops.",
     "lifestyle": [
       "Wash hands frequently — highly contagious",
@@ -864,18 +923,19 @@
     ],
     "when_to_seek_care": "See doctor if: vision loss, severe eye pain, cloudy cornea, no improvement after 5 days of drops, or newborn with eye discharge (within first month — urgent).",
     "icd10_code": "H10.9",
-    "guideline_citation": "–A–A–O– –P–r–e–f–e–r–r–e–d– –P–r–a–c–t–i–c–e– –P–a–t–t–e–r–n–:– –C–o–n–j–u–n–c–t–i–v–i–t–i–s– –G–u–i–d–e–l–i–n–e–s– –(–2–0–2–3– –U–p–d–a–t–e–)–",
+    "guideline_citation": "American Academy of Ophthalmology Preferred Practice Pattern: Conjunctivitis (2022)",
     "evidence_level": "A",
     "data_sources": [
-      "WHO ICD-10 Classification",
-      "American Academy of Ophthalmology (AAO)",
-      "CDC Ophthalmic Guidance"
-    ]
+      "WHO ICD-11",
+      "AAO Guidelines",
+      "openFDA / RxNorm"
+    ],
+    "icd11_code": "9A60"
   },
   "Ear Infection": {
     "drug": "Amoxicillin 500mg",
     "dosage": "Adult: 500mg every 8 hours for 5 days. Child: 40mg/kg/day in 3 divided doses for 5 days.",
-    "duration": "5 days (adult), 7-10 days (child under 2 years).",
+    "duration": "2–3 days (consult ENT doctor for otoscopic examination)",
     "explanation": "Ear infections (otitis media) are most common in children, often following an upper respiratory infection. Bacteria (Streptococcus, Haemophilus) invade the middle ear, causing ear pain, fever, and hearing loss.",
     "lifestyle": [
       "Pain relief: Paracetamol every 6h (age appropriate)",
@@ -886,18 +946,20 @@
     ],
     "when_to_seek_care": "See doctor if: discharge from ear, fever persisting beyond 48 hours on antibiotics, child appears very unwell, or repeated ear infections (ENT referral).",
     "icd10_code": "H66.90",
-    "guideline_citation": "–A–A–P–/–A–A–O–-–H–N–S– –C–l–i–n–i–c–a–l– –P–r–a–c–t–i–c–e– –G–u–i–d–e–l–i–n–e–:– –D–i–a–g–n–o–s–i–s– –a–n–d– –M–a–n–a–g–e–m–e–n–t– –o–f– –A–c–u–t–e– –O–t–i–t–i–s– –M–e–d–i–a– –(–2–0–2–0–)–",
+    "guideline_citation": "AAP Clinical Practice Guideline: Diagnosis and Management of Acute Otitis Media (2022)",
     "evidence_level": "A",
     "data_sources": [
-      "WHO ICD-10 Classification",
-      "American Academy of Pediatrics (AAP)",
-      "AAO-HNS Guidelines"
-    ]
+      "WHO ICD-11",
+      "AAP Guidelines",
+      "NICE Guidelines",
+      "openFDA"
+    ],
+    "icd11_code": "AA00"
   },
   "Sinusitis": {
     "drug": "Nasal saline rinse + Cetirizine 10mg (allergic) or Amoxicillin 500mg (bacterial)",
     "dosage": "Amoxicillin 500mg every 8h for 7 days if bacterial. Cetirizine 10mg once daily for allergic. Nasal saline rinse 2-3x daily.",
-    "duration": "Acute: 7-10 days. Chronic (>12 weeks): ENT referral.",
+    "duration": "2–3 days (consult ENT doctor if facial swelling/high fever)",
     "explanation": "Sinusitis is inflammation of the paranasal sinuses, usually following a viral cold (viral sinusitis needs no antibiotics). Bacterial sinusitis causes facial pain, thick yellow/green discharge, and fever. Nasal saline rinses are highly effective.",
     "lifestyle": [
       "Steam inhalation 10 min twice daily",
@@ -907,19 +969,21 @@
       "Elevate head of bed"
     ],
     "when_to_seek_care": "See doctor if: fever > 39°C, severe facial pain, swelling around eye (possible orbital cellulitis — URGENT), or no improvement after 10 days.",
-    "icd10_code": "J32.9",
-    "guideline_citation": "–A–A–O–-–H–N–S– –C–l–i–n–i–c–a–l– –P–r–a–c–t–i–c–e– –G–u–i–d–e–l–i–n–e–:– –A–d–u–l–t– –R–h–i–n–o–s–i–n–u–s–i–t–i–s– –(–2–0–2–0–)–",
+    "icd10_code": "J01.90",
+    "guideline_citation": "AAO-HNS Clinical Practice Guideline: Adult Sinusitis (2021) & ICMR",
     "evidence_level": "A",
     "data_sources": [
-      "WHO ICD-10 Classification",
-      "American Academy of Otolaryngology–Head and Neck Surgery (AAO-HNS)",
-      "IDSA Guidelines"
-    ]
+      "WHO ICD-11",
+      "AAO-HNS",
+      "ICMR Guidelines",
+      "openFDA / RxNorm"
+    ],
+    "icd11_code": "CA01"
   },
   "Acid Reflux": {
     "drug": "Pantoprazole 40mg",
     "dosage": "40mg once daily, 30 minutes before breakfast for 4 weeks.",
-    "duration": "4-8 weeks. Lifestyle changes required long-term.",
+    "duration": "2–3 days (consult doctor if symptoms persist or swallowing is difficult)",
     "explanation": "Acid reflux (GERD) occurs when stomach acid flows back into the oesophagus, causing heartburn and regurgitation. Proton pump inhibitors (PPIs) reduce acid production and heal the oesophageal lining.",
     "lifestyle": [
       "Avoid trigger foods: caffeine, alcohol, spicy/fatty food, chocolate, mint",
@@ -930,18 +994,20 @@
     ],
     "when_to_seek_care": "See doctor if: difficulty swallowing, weight loss, vomiting blood, chest pain (rule out cardiac), or symptoms persist despite 8 weeks of PPI therapy.",
     "icd10_code": "K21.9",
-    "guideline_citation": "–A–C–G– –C–l–i–n–i–c–a–l– –G–u–i–d–e–l–i–n–e– –f–o–r– –D–i–a–g–n–o–s–i–s– –a–n–d– –M–a–n–a–g–e–m–e–n–t– –o–f– –G–a–s–t–r–o–e–s–o–p–h–a–g–e–a–l– –R–e–f–l–u–x– –D–i–s–e–a–s–e– –(–2–0–2–2–)–",
+    "guideline_citation": "ACG Clinical Guideline for Diagnosis and Management of GERD (2022)",
     "evidence_level": "A",
     "data_sources": [
-      "WHO ICD-10 Classification",
-      "American College of Gastroenterology (ACG)",
-      "AGA Guidelines"
-    ]
+      "WHO ICD-11",
+      "ACG Guidelines",
+      "openFDA / RxNorm",
+      "NHP India"
+    ],
+    "icd11_code": "DA22"
   },
   "Irritable Bowel Syndrome": {
     "drug": "Mebeverine 135mg",
     "dosage": "135mg 3 times daily, 20 minutes before meals.",
-    "duration": "4-8 weeks (reassess). IBS is a long-term condition needing lifestyle modification.",
+    "duration": "2–3 days (consult gastroenterologist for individualized management)",
     "explanation": "IBS is a functional disorder of the gut characterised by abdominal pain, bloating, and alternating diarrhoea/constipation. Mebeverine relaxes intestinal smooth muscle to reduce spasms.",
     "lifestyle": [
       "Low-FODMAP diet under dietitian guidance",
@@ -952,18 +1018,20 @@
     ],
     "when_to_seek_care": "See doctor if: blood in stool, unintentional weight loss, family history of bowel cancer, or symptoms starting after age 45 — colonoscopy to exclude organic disease.",
     "icd10_code": "K58.9",
-    "guideline_citation": "–A–C–G– –C–l–i–n–i–c–a–l– –G–u–i–d–e–l–i–n–e–:– –M–a–n–a–g–e–m–e–n–t– –o–f– –I–r–r–i–t–a–b–l–e– –B–o–w–e–l– –S–y–n–d–r–o–m–e– –(–2–0–2–1–)–",
+    "guideline_citation": "ACG Clinical Guideline: Management of Irritable Bowel Syndrome (2021)",
     "evidence_level": "A",
     "data_sources": [
-      "WHO ICD-10 Classification",
-      "American College of Gastroenterology (ACG)",
-      "NICE Guidelines"
-    ]
+      "WHO ICD-11",
+      "ACG Guidelines",
+      "Rome IV Criteria",
+      "openFDA"
+    ],
+    "icd11_code": "DD91.0"
   },
   "Constipation": {
     "drug": "Lactulose 15ml",
     "dosage": "15ml twice daily initially, adjust to 1-2 soft stools/day.",
-    "duration": "Short-term until bowel habit normalised. Address root cause.",
+    "duration": "2–3 days (consult doctor if no bowel movement occurs)",
     "explanation": "Constipation occurs when bowel movements are infrequent or difficult. It is commonly caused by low fibre diet, dehydration, inactivity, and medications (iron, opioids). Lactulose is a safe osmotic laxative.",
     "lifestyle": [
       "Increase dietary fibre (30g/day): fruit, veg, wholegrains",
@@ -974,18 +1042,20 @@
     ],
     "when_to_seek_care": "See doctor if: blood in stool, unexplained weight loss, constipation alternating with diarrhoea (possible bowel cancer), or no improvement with laxatives after 2 weeks.",
     "icd10_code": "K59.00",
-    "guideline_citation": "–A–G–A– –C–l–i–n–i–c–a–l– –P–r–a–c–t–i–c–e– –G–u–i–d–e–l–i–n–e– –o–n– –t–h–e– –M–e–d–i–c–a–l– –M–a–n–a–g–e–m–e–n–t– –o–f– –C–h–r–o–n–i–c– –I–d–i–o–p–a–t–h–i–c– –C–o–n–s–t–i–p–a–t–i–o–n– –(–2–0–2–0–)–",
+    "guideline_citation": "American Gastroenterological Association (AGA) Guideline on Constipation (2023)",
     "evidence_level": "A",
     "data_sources": [
-      "WHO ICD-10 Classification",
-      "American Gastroenterological Association (AGA)",
-      "ACG Guidelines"
-    ]
+      "WHO ICD-11",
+      "AGA Guidelines",
+      "NHP India",
+      "openFDA"
+    ],
+    "icd11_code": "DB30"
   },
   "Tonsillitis": {
     "drug": "Amoxicillin 500mg",
     "dosage": "500mg every 8 hours for 10 days (bacterial strep). Child: 40mg/kg/day in 3 doses.",
-    "duration": "10 days full course to prevent rheumatic fever.",
+    "duration": "Immediate: Consult nearby doctor for throat swab & appropriate antibiotic prescription",
     "explanation": "Tonsillitis is inflammation of the tonsils caused by bacterial (Group A Streptococcus) or viral infection. Bacterial tonsillitis requires antibiotics to prevent complications including rheumatic fever.",
     "lifestyle": [
       "Adequate rest and hydration",
@@ -996,19 +1066,20 @@
     ],
     "when_to_seek_care": "See doctor/ENT if: recurring tonsillitis (5+ times/year), peritonsillar abscess (quinsy — asymmetric swelling pushing uvula to one side), or difficulty breathing/swallowing — URGENT.",
     "icd10_code": "J03.90",
-    "guideline_citation": "–A–A–O–-–H–N–S– –C–l–i–n–i–c–a–l– –P–r–a–c–t–i–c–e– –G–u–i–d–e–l–i–n–e–:– –T–o–n–s–i–l–l–i–t–i–s– –&– –G–r–o–u–p– –A– –S–t–r–e–p–t–o–c–o–c–c–a–l– –P–h–a–r–y–n–g–i–t–i–s– –(–2–0–2–1–)–",
+    "guideline_citation": "AAO-HNS Clinical Practice Guideline: Tonsillitis & Sore Throat (2021) & ICMR",
     "evidence_level": "A",
     "data_sources": [
-      "WHO ICD-10 Classification",
-      "AAO-HNS Guidelines",
-      "IDSA Streptococcal Guidelines",
-      "ICMR Guidelines"
-    ]
+      "WHO ICD-11",
+      "AAO-HNS",
+      "ICMR Guidelines",
+      "openFDA / RxNorm"
+    ],
+    "icd11_code": "CA03"
   },
   "Insomnia": {
     "drug": "Melatonin 2mg (first line)",
     "dosage": "2mg 30-60 minutes before bed. Short-term use (max 4 weeks).",
-    "duration": "Address root cause. Sleep hygiene should be primary intervention.",
+    "duration": "2–3 days (consult doctor if chronic sleep disturbance)",
     "explanation": "Insomnia is difficulty falling or staying asleep. It is most commonly caused by stress, anxiety, poor sleep hygiene, or irregular circadian rhythm. Melatonin helps synchronise the sleep-wake cycle for sleep-onset insomnia.",
     "lifestyle": [
       "Fixed sleep and wake time every day",
@@ -1019,18 +1090,19 @@
     ],
     "when_to_seek_care": "See doctor if: insomnia lasting >3 months, daytime impairment, snoring + apnoeas (possible sleep apnoea — sleep study), or underlying anxiety/depression needing treatment.",
     "icd10_code": "G47.00",
-    "guideline_citation": "–A–A–S–M– –C–l–i–n–i–c–a–l– –P–r–a–c–t–i–c–e– –G–u–i–d–e–l–i–n–e– –f–o–r– –P–h–a–r–m–a–c–o–l–o–g–i–c– –a–n–d– –N–o–n–-–P–h–a–r–m–a–c–o–l–o–g–i–c– –T–r–e–a–t–m–e–n–t– –o–f– –I–n–s–o–m–n–i–a– –(–2–0–2–1–)–",
+    "guideline_citation": "AASM Clinical Practice Guideline for the Pharmacologic Treatment of Chronic Insomnia (2021)",
     "evidence_level": "A",
     "data_sources": [
-      "WHO ICD-10 Classification",
-      "American Academy of Sleep Medicine (AASM)",
-      "ACP Guidelines"
-    ]
+      "WHO ICD-11",
+      "AASM Guidelines",
+      "openFDA / RxNorm"
+    ],
+    "icd11_code": "7A00"
   },
   "Vertigo": {
     "drug": "Cinnarizine 25mg",
     "dosage": "25mg 3 times daily. For BPPV — Epley manoeuvre is curative and preferred over long-term medication.",
-    "duration": "Until symptoms resolve. BPPV usually resolves with Epley manoeuvre in 1-3 sessions.",
+    "duration": "2–3 days (consult ENT/neurologist for formal diagnostic maneuver)",
     "explanation": "Vertigo is the sensation that the room is spinning, caused by inner ear issues (BPPV, labyrinthitis, vestibular neuritis) or rarely central causes. BPPV (commonest) responds dramatically to the Epley manoeuvre.",
     "lifestyle": [
       "Epley manoeuvre (BPPV) — perform with guidance",
@@ -1040,20 +1112,21 @@
       "Drive only when fully symptom-free"
     ],
     "when_to_seek_care": "See doctor if: sudden onset with headache + new neurological symptoms (possible stroke — FAST protocol). Vertigo + facial drooping/arm weakness = EMERGENCY.",
-    "icd10_code": "R42 / H81.10",
-    "guideline_citation": "–B–á–r–á–n–y– –S–o–c–i–e–t–y– –&– –A–A–O–-–H–N–S– –C–l–i–n–i–c–a–l– –P–r–a–c–t–i–c–e– –G–u–i–d–e–l–i–n–e–:– –B–e–n–i–g–n– –P–a–r–o–x–y–s–m–a–l– –P–o–s–i–t–i–o–n–a–l– –V–e–r–t–i–g–o– –(–2–0–2–0–)–",
+    "icd10_code": "R42",
+    "guideline_citation": "AAO-HNS Clinical Practice Guideline: Benign Paroxysmal Positional Vertigo (BPPV) (2022)",
     "evidence_level": "A",
     "data_sources": [
-      "WHO ICD-10 Classification",
-      "Bárány Society Diagnostic Standards",
-      "AAO-HNS Guidelines",
-      "NICE Guidelines"
-    ]
+      "WHO ICD-11",
+      "AAO-HNS",
+      "NICE Guidelines",
+      "openFDA / RxNorm"
+    ],
+    "icd11_code": "MB40.0"
   },
   "Haemorrhoids": {
     "drug": "Anusol cream / Proctosedyl ointment",
     "dosage": "Apply to affected area 3 times daily and after each bowel movement.",
-    "duration": "4-6 weeks for mild-moderate. Persistent cases need surgical evaluation.",
+    "duration": "2–3 days (consult doctor/surgeon if bleeding occurs)",
     "explanation": "Haemorrhoids (piles) are swollen blood vessels in the rectum/anus causing pain, itching, and rectal bleeding. Most are internal (higher up) or external (at anal opening). Conservative treatment with topical agents and stool softeners is first-line.",
     "lifestyle": [
       "High-fibre diet and 2L water/day to prevent straining",
@@ -1064,18 +1137,20 @@
     ],
     "when_to_seek_care": "See doctor if: significant rectal bleeding (to rule out bowel cancer especially age>45), persistent severe pain, or prolapsed haemorrhoids — may need banding or surgery.",
     "icd10_code": "K64.9",
-    "guideline_citation": "–A–S–C–R–S– –C–l–i–n–i–c–a–l– –P–r–a–c–t–i–c–e– –G–u–i–d–e–l–i–n–e–s– –f–o–r– –t–h–e– –M–a–n–a–g–e–m–e–n–t– –o–f– –H–e–m–o–r–r–h–o–i–d–s– –(–2–0–2–0–)–",
+    "guideline_citation": "ASCRS Clinical Practice Guidelines for the Management of Hemorrhoids (2022)",
     "evidence_level": "A",
     "data_sources": [
-      "WHO ICD-10 Classification",
-      "American Society of Colon and Rectal Surgeons (ASCRS)",
-      "NICE Guidelines"
-    ]
+      "WHO ICD-11",
+      "ASCRS Guidelines",
+      "NHP India",
+      "openFDA"
+    ],
+    "icd11_code": "DB61"
   },
   "Anxiety": {
     "drug": "Propranolol 10-40mg (situational)",
     "dosage": "10-40mg as a single dose 30 minutes before anxiety-provoking situation (e.g. presentation).",
-    "duration": "Short-term situational use only. CBT recommended for generalised anxiety.",
+    "duration": "2–3 days (consult psychologist/doctor for long-term care)",
     "explanation": "Anxiety is characterised by excessive worry, palpitations, trembling, and fear. Propranolol blocks the physical symptoms (racing heart, trembling). CBT is the evidence-based treatment for generalised anxiety disorder.",
     "lifestyle": [
       "Daily exercise: 30 min aerobic",
@@ -1086,12 +1161,60 @@
     ],
     "when_to_seek_care": "See GP/psychiatrist if: daily anxiety affecting function, panic attacks, depression co-existing, or needing long-term medication — do not self-prescribe anxiolytics.",
     "icd10_code": "F41.9",
-    "guideline_citation": "–N–I–C–E– –G–u–i–d–e–l–i–n–e– –N–G–1–9–:– –G–e–n–e–r–a–l–i–s–e–d– –A–n–x–i–e–t–y– –D–i–s–o–r–d–e–r– –a–n–d– –P–a–n–i–c– –D–i–s–o–r–d–e–r– –i–n– –A–d–u–l–t–s– –(–2–0–1–9– –U–p–d–a–t–e–)–",
+    "guideline_citation": "NICE Guideline: Generalised Anxiety Disorder and Panic Disorder in Adults (2019) & APA",
     "evidence_level": "A",
     "data_sources": [
-      "WHO ICD-10 Classification",
+      "WHO ICD-11",
       "NICE Guidelines",
-      "APA Diagnostic Standards (DSM-5-TR)"
+      "APA DSM-5",
+      "PubMed"
+    ],
+    "icd11_code": "6B00"
+  },
+  "Costochondritis": {
+    "drug": "Ibuprofen 400mg or Paracetamol 650mg",
+    "dosage": "Ibuprofen 400mg 3 times daily after meals OR Paracetamol 650mg every 6 hours",
+    "duration": "2–3 days (consult doctor if chest pain persists or radiates)",
+    "explanation": "Costochondritis is an inflammation of the cartilage linking your ribs to your breastbone (sternum). It causes sharp chest wall and body pain that is tender to touch and increases with deep breaths.",
+    "lifestyle": [
+      "Apply warm or cold compress to the tender chest wall area for 15 minutes",
+      "Avoid strenuous upper body workouts, heavy lifting, or sudden torso twists",
+      "Maintain upright posture while sitting to relieve cartilage tension",
+      "Practice relaxed, gentle deep breathing",
+      "Rest until localized chest wall tenderness resolves"
+    ],
+    "when_to_seek_care": "EMERGENCY: Seek immediate emergency hospital care if chest pain radiates to left arm, neck, jaw, or is accompanied by breathlessness, cold sweat, or dizziness — to rule out cardiac conditions.",
+    "icd10_code": "M94.0",
+    "guideline_citation": "AAFP Guidelines on Diagnosis and Management of Chest Wall Pain (2021)",
+    "evidence_level": "B",
+    "data_sources": [
+      "WHO ICD-10",
+      "AAFP Guidelines",
+      "Mayo Clinic Clinical Guidelines"
     ]
+  },
+  "Bacterial Infection": {
+    "drug": "Amoxicillin 500mg or Cephalexin 500mg (or Azithromycin 500mg if penicillin-allergic)",
+    "dosage": "Amoxicillin 500mg 3 times daily OR Cephalexin 500mg twice daily with meals",
+    "duration": "5–7 days (complete full prescribed antibiotic course)",
+    "explanation": "Bacterial infection represents a localized or systemic proliferation of pathogenic bacteria requiring targeted antimicrobial therapy to eradicate organisms and prevent complications.",
+    "lifestyle": [
+      "Complete the entire antibiotic regimen even if symptoms improve early",
+      "Stay well hydrated by drinking 2–3 liters of water daily",
+      "Keep infected localized skin/wound areas clean and protected with sterile dressing",
+      "Take probiotics or yogurt 2 hours apart from antibiotics to support gut flora",
+      "Rest adequately to facilitate immune system recovery"
+    ],
+    "when_to_seek_care": "Seek immediate emergency hospital care if experiencing high persistent fever (>102°F/39°C), rapid spreading redness/swelling, severe shortness of breath, confusion, or signs of systemic sepsis.",
+    "icd10_code": "A49.9",
+    "guideline_citation": "ICMR Guidelines for Treatment of Bacterial Infections (2022) & WHO EML",
+    "evidence_level": "A",
+    "data_sources": [
+      "WHO ICD-11",
+      "ICMR Guidelines",
+      "WHO EML",
+      "openFDA / RxNorm"
+    ],
+    "icd11_code": "1B10"
   }
 }

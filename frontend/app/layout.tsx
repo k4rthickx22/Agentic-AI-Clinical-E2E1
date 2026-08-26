@@ -1,20 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
-  title: "MedAI Doctor – AI-Powered Personal Medical Assistant",
-  description: "Get instant AI-powered medical diagnosis, medications, treatment plans and lifestyle advice in English, Tamil, or Hindi.",
+  title: "MedAI 2.0 – Multi-Agent Clinical Intelligence System · Evidence-Based 2.0",
+  description: "Next-generation multi-agent clinical diagnostic intelligence system with evidence-based treatment plans aligned with WHO, NICE, and AAFP guidelines.",
 };
 
 // ── THIS IS THE CRITICAL FIX ──────────────────────────────────────────────
@@ -28,6 +17,10 @@ export const viewport: Viewport = {
 };
 // ─────────────────────────────────────────────────────────────────────────
 
+import { ErrorBoundary } from "@/components/ErrorBoundary";
+import { ToastProvider } from "@/components/ToastProvider";
+import { OfflineBanner } from "@/components/OfflineBanner";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -35,11 +28,15 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
+      <body className="antialiased">
+        <ErrorBoundary>
+          <ToastProvider>
+            <OfflineBanner />
+            {children}
+          </ToastProvider>
+        </ErrorBoundary>
       </body>
     </html>
   );
 }
+

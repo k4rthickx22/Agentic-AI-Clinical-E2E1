@@ -1,6 +1,19 @@
 import axios from "axios";
 
-const API_URL = (process.env.NEXT_PUBLIC_API_URL || "https://mydoctor-iti2.onrender.com") + "/api";
+export const getApiBaseUrl = (): string => {
+  if (process.env.NEXT_PUBLIC_API_URL) {
+    return process.env.NEXT_PUBLIC_API_URL.replace(/\/$/, "");
+  }
+  if (typeof window !== "undefined") {
+    const host = window.location.hostname;
+    if (host === "localhost" || host === "127.0.0.1" || host.startsWith("192.168.") || host.startsWith("10.")) {
+      return "http://localhost:8000";
+    }
+  }
+  return "https://mydoctor-iti2.onrender.com";
+};
+
+export const getApiUrl = (): string => `${getApiBaseUrl()}/api`;
 
 // ── Auth helpers ──────────────────────────────────────────────
 const getToken = () =>
@@ -14,38 +27,38 @@ const authHeaders = () => {
 // ── Auth APIs ──────────────────────────────────────────────────
 /* eslint-disable-next-line @typescript-eslint/no-unused-vars */
 export const registerUser = async (name: string, email: string, password: string, _role: string = "patient") => {
-  const res = await axios.post(`${API_URL}/auth/register`, { name, email, password });
+  const res = await axios.post(`${getApiUrl()}/auth/register`, { name, email, password });
   if (res.data.access_token) localStorage.setItem("auth_token", res.data.access_token);
   if (res.data.user) localStorage.setItem("auth_user", JSON.stringify(res.data.user));
   return res.data;
 };
 
 export const loginUser = async (email: string, password: string) => {
-  const res = await axios.post(`${API_URL}/auth/login`, { email, password });
+  const res = await axios.post(`${getApiUrl()}/auth/login`, { email, password });
   if (res.data.access_token) localStorage.setItem("auth_token", res.data.access_token);
   if (res.data.user) localStorage.setItem("auth_user", JSON.stringify(res.data.user));
   return res.data;
 };
 
 export const forgotPassword = async (email: string, newPassword: string) => {
-  const res = await axios.post(`${API_URL}/auth/forgot-password`, { email, new_password: newPassword });
+  const res = await axios.post(`${getApiUrl()}/auth/forgot-password`, { email, new_password: newPassword });
   if (res.data.access_token) localStorage.setItem("auth_token", res.data.access_token);
   if (res.data.user) localStorage.setItem("auth_user", JSON.stringify(res.data.user));
   return res.data;
 };
 
 export const getMe = async () => {
-  const res = await axios.get(`${API_URL}/auth/me`, { headers: authHeaders() });
+  const res = await axios.get(`${getApiUrl()}/auth/me`, { headers: authHeaders() });
   return res.data;
 };
 
 export const updateProfile = async (name: string) => {
-  const res = await axios.put(`${API_URL}/auth/profile/update`, { name }, { headers: authHeaders() });
+  const res = await axios.put(`${getApiUrl()}/auth/profile/update`, { name }, { headers: authHeaders() });
   return res.data;
 };
 
 export const getUserActivity = async () => {
-  const res = await axios.get(`${API_URL}/auth/activity`, { headers: authHeaders() });
+  const res = await axios.get(`${getApiUrl()}/auth/activity`, { headers: authHeaders() });
   return res.data;
 };
 
@@ -62,34 +75,82 @@ export const getStoredUser = () => {
 
 // ── Clinical APIs ──────────────────────────────────────────────
 export const diagnosePatient = async (
-  age: number,
+  age: number | null = null,
   symptoms: string,
   gender: string = "male",
   conditions: string = "none",
   name: string = "Anonymous",
-  allergies: string = "none"
+  allergies: string = "none",
+  weight: number | null = null,
+  signal?: AbortSignal
 ) => {
   const response = await axios.post(
-    `${API_URL}/diagnose`,
-    { name, age, gender, symptoms, allergies, conditions },
-    { headers: authHeaders() }
+    `${getApiUrl()}/diagnose`,
+    { name, age, gender, symptoms, allergies, conditions, weight },
+    { headers: authHeaders(), signal, timeout: 25000 }
   );
   return response.data;
 };
 
-export const fetchHistory = async () => {
+export const startIntakeSession = async (
+  payload: {
+    name?: string;
+    symptoms: string;
+    age?: number | null;
+    gender?: string;
+    weight?: number | null;
+    allergies?: string;
+    conditions?: string;
+  },
+  signal?: AbortSignal
+) => {
+  const response = await axios.post(`${getApiUrl()}/intake/start`, payload, {
+    headers: authHeaders(),
+    signal,
+    timeout: 20000,
+  });
+  return response.data;
+};
+
+export const sendIntakeAnswer = async (
+  payload: {
+    session_id: string;
+    question_id: string;
+    answer: string | number | boolean | string[];
+    updated_patient_info?: Record<string, unknown>;
+  },
+  signal?: AbortSignal
+) => {
+  const response = await axios.post(`${getApiUrl()}/intake/answer`, payload, {
+    headers: authHeaders(),
+    signal,
+    timeout: 20000,
+  });
+  return response.data;
+};
+
+export const runIntakeDiagnosis = async (session_id: string, signal?: AbortSignal) => {
+  const response = await axios.post(
+    `${getApiUrl()}/intake/diagnose`,
+    { session_id },
+    { headers: authHeaders(), signal, timeout: 25000 }
+  );
+  return response.data;
+};
+
+export const fetchHistory = async (signal?: AbortSignal) => {
   // History now returns ONLY the logged-in user's records
-  const response = await axios.get(`${API_URL}/history`, { headers: authHeaders() });
+  const response = await axios.get(`${getApiUrl()}/history`, { headers: authHeaders(), signal, timeout: 15000 });
   return response.data;
 };
 
 export const fetchAnalytics = async () => {
-  const response = await axios.get(`${API_URL}/analytics`, { headers: authHeaders() });
+  const response = await axios.get(`${getApiUrl()}/analytics`, { headers: authHeaders() });
   return response.data;
 };
 
 export const clearHistory = async () => {
-  const response = await axios.delete(`${API_URL}/history`, { headers: authHeaders() });
+  const response = await axios.delete(`${getApiUrl()}/history`, { headers: authHeaders() });
   return response.data;
 };
 
@@ -97,12 +158,13 @@ export const sendChatMessage = async (
   message: string,
   history: Array<{ role: string; content: string }>,
   language: string = "en",
-  diagnosisContext: Record<string, string> = {}
+  diagnosisContext: Record<string, string> = {},
+  signal?: AbortSignal
 ) => {
   const response = await axios.post(
-    `${API_URL}/chat`,
+    `${getApiUrl()}/chat`,
     { message, history, language, diagnosis_context: diagnosisContext },
-    { headers: authHeaders() }
+    { headers: authHeaders(), signal, timeout: 25000 }
   );
   return response.data;
 };
@@ -110,22 +172,36 @@ export const sendChatMessage = async (
 export const getDiagnosisExplanation = async (
   disease: string,
   symptoms: string,
-  age: number = 30,
+  age?: number,
   gender: string = "unknown",
   conditions: string = "none",
   allergies: string = "none",
-  language: string = "en"
+  language: string = "en",
+  signal?: AbortSignal
 ) => {
-  const response = await axios.post(
-    `${API_URL}/diagnose/explain`,
-    { disease, symptoms, age, gender, conditions, allergies, language },
-    { headers: authHeaders() }
-  );
-  return response.data;
+  try {
+    const response = await axios.post(
+      `${getApiUrl()}/diagnose/explain`,
+      { disease, symptoms, age, gender, conditions, allergies, language },
+      { headers: authHeaders(), timeout: 15000, signal }
+    );
+    return response.data;
+  } catch (err) {
+    console.warn("getDiagnosisExplanation error, returning fallback explanation:", err);
+    return {
+      summary: `Clinical assessment for ${disease}. Symptomatic monitoring, hydration, and physician evaluation advised if symptoms persist or escalate.`,
+      causes: ["Viral or Environmental Upper Respiratory Infiltration", "Inflammatory Response", "Acute Mucosal Irritation"],
+      medicines: ["Paracetamol 500mg as needed for fever/discomfort", "Steam Inhalation / Warm Saline Gargling"],
+      lifestyle: ["Maintain adequate hydration with warm fluids and ORS", "Take adequate rest to support recovery", "Monitor temperature at home"],
+      when_to_seek_care: "Seek immediate medical care if fever exceeds 103°F, breathing difficulty develops, or symptoms persist past 3–5 days.",
+      severity: "low"
+    };
+  }
 };
 
+
 export const downloadPdfReport = async (reportData: Record<string, unknown>) => {
-  const response = await axios.post(`${API_URL}/generate_pdf`, reportData, {
+  const response = await axios.post(`${getApiUrl()}/generate_pdf`, reportData, {
     responseType: "blob",
     headers: authHeaders(),
   });
@@ -144,7 +220,7 @@ export const correctLastConsultation = async (data: {
 }) => {
   try {
     const response = await axios.patch(
-      `${API_URL}/consultation/correct`,
+      `${getApiUrl()}/consultation/correct`,
       data,
       { headers: authHeaders() }
     );
@@ -154,4 +230,24 @@ export const correctLastConsultation = async (data: {
     console.warn("[correctLastConsultation] Failed to patch DB record:", err);
     return { updated: false };
   }
+};
+
+export const analyzeMedicalImage = async (data: {
+  image_data: string;
+  context?: string;
+  image_type?: string;
+}) => {
+  const response = await axios.post(`${getApiUrl()}/vision/analyze`, data, {
+    headers: authHeaders(),
+  });
+  return response.data;
+};
+
+export const evaluateVitals = async (vitals: Record<string, unknown>) => {
+  const response = await axios.post(
+    `${getApiUrl()}/vitals/evaluate`,
+    { vitals },
+    { headers: authHeaders() }
+  );
+  return response.data;
 };

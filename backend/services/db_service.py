@@ -3,36 +3,48 @@ from database.models import Consultation
 from sqlalchemy import desc, func
 
 
+import re
+
 def clean_text(s: str) -> str:
-    """Fix Windows-1252 mojibake that can appear in dosage/duration stored in SQLite."""
+    """Fix Windows-1252 mojibake and hyphenation corruption across clinical strings."""
     if not s or not isinstance(s, str):
         return s
-    return (
-        s.replace("\u00e2\u0080\u0093", "\u2013")  # en-dash
-         .replace("\u00e2\u0080\u0094", "\u2014")  # em-dash
-         .replace("\u00e2\u0080\u0099", "\u2019")  # right single quote
-         .replace("\u00e2\u0080\u009c", "\u201c")  # left double quote
-         .replace("\u00e2\u0080\u009d", "\u201d")  # right double quote
-    )
+    cleaned = re.sub(r'[\u00e2\u20ac\u201c\u00e2\u0080\u0093\u2013\u2014\u2022\u00c2\u00a0]', '', s)
+    return re.sub(r' +', ' ', cleaned).strip()
+
 
 def save_consultation(patient_data, result):
-    db = SessionLocal()
+    db = None
     try:
+        db = SessionLocal()
         consultation = Consultation(
             user_id=patient_data.get("user_id"),
             patient_name=patient_data.get("name", "Anonymous"),
-            age=patient_data["age"],
-            gender=patient_data["gender"],
-            symptoms=patient_data["symptoms"],
-            predicted_disease=result["treatment"]["predicted_disease"],
-            treatment=result["treatment"],
-            triage=result["triage"],
-            drug_safety=result["drug_safety"]
+            age=patient_data.get("age"),
+            gender=patient_data.get("gender"),
+            symptoms=patient_data.get("symptoms"),
+            predicted_disease=result.get("treatment", {}).get("predicted_disease", "Unknown"),
+            treatment=result.get("treatment"),
+            triage=result.get("triage"),
+            drug_safety=result.get("drug_safety")
         )
         db.add(consultation)
         db.commit()
+    except Exception as e:
+        # Log the failure but do NOT propagate — a DB write failure must never
+        # crash the clinical response returned to the patient.
+        print(f"[DB] save_consultation failed (non-fatal): {type(e).__name__}: {e}")
+        if db:
+            try:
+                db.rollback()
+            except Exception:
+                pass
     finally:
-        db.close()
+        if db:
+            try:
+                db.close()
+            except Exception:
+                pass
 
 
 def get_user_consultations(user_id: int):

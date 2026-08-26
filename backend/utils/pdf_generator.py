@@ -1,6 +1,6 @@
 from reportlab.platypus import (
     SimpleDocTemplate, Paragraph, Spacer,
-    Table, TableStyle, HRFlowable, Image
+    Table, TableStyle, HRFlowable
 )
 from reportlab.lib import colors
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
@@ -9,215 +9,193 @@ from reportlab.lib import pagesizes
 from datetime import datetime
 import os
 import uuid
+import re
 
+def sanitize_pdf_str(s):
+    if s is None:
+        return "N/A"
+    str_val = str(s)
+    str_val = (
+        str_val.replace("’", "'").replace("‘", "'")
+        .replace("“", '"').replace("”", '"')
+        .replace("–", "-").replace("—", "-")
+        .replace("•", "-")
+        .replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">")
+        .replace("\u00A0", " ")
+    )
+    # Strip non-ascii control noise
+    clean = re.sub(r"[^\x20-\x7E\n\r\t]", " ", str_val)
+    clean = re.sub(r"\s+", " ", clean).strip()
+    return clean or "N/A"
 
-def add_page_number(canvas_obj, doc):
-    page_num_text = f"Page {doc.page}"
-    canvas_obj.setFont("Helvetica", 9)
-    canvas_obj.drawRightString(550, 20, page_num_text)
-
+def add_footer(canvas_obj, doc):
+    canvas_obj.saveState()
+    canvas_obj.setFont("Helvetica-Oblique", 8)
+    canvas_obj.setFillColor(colors.HexColor("#64748b"))
+    canvas_obj.drawString(36, 20, "myDoctor AI Clinical Report — For medical decision support only. Always consult a qualified physician.")
+    canvas_obj.drawRightString(559, 20, f"Page {doc.page}")
+    canvas_obj.setStrokeColor(colors.HexColor("#e2e8f0"))
+    canvas_obj.setLineWidth(0.5)
+    canvas_obj.line(36, 32, 559, 32)
+    canvas_obj.restoreState()
 
 def generate_pdf(file_path, patient_data, decision, severity):
-
     doc = SimpleDocTemplate(
         file_path,
         pagesize=pagesizes.A4,
-        rightMargin=40,
-        leftMargin=40,
-        topMargin=40,
-        bottomMargin=40
+        rightMargin=36,
+        leftMargin=36,
+        topMargin=36,
+        bottomMargin=45
     )
 
     elements = []
     styles = getSampleStyleSheet()
 
-    # ===============================
-    # STYLES
-    # ===============================
-    title_style = styles["Heading1"]
-    title_style.textColor = colors.HexColor("#0b5394")
-    title_style.fontSize = 18
+    # Custom Palette
+    NAVY = colors.HexColor("#0f172a")
+    BLUE = colors.HexColor("#2563eb")
+    SLATE = colors.HexColor("#334155")
+    MUTED = colors.HexColor("#64748b")
+    LIGHT_BG = colors.HexColor("#f8fafc")
 
-    section_style = styles["Heading2"]
-    section_style.textColor = colors.HexColor("#1f4e79")
-    section_style.fontSize = 13
+    section_style = ParagraphStyle(
+        name="SectionHeader",
+        parent=styles["Heading2"],
+        fontName="Helvetica-Bold",
+        fontSize=11,
+        leading=14,
+        textColor=NAVY,
+        spaceAfter=4
+    )
 
-    normal_style = styles["Normal"]
-    normal_style.fontSize = 11
+    label_style = ParagraphStyle(
+        name="LabelStyle",
+        parent=styles["Normal"],
+        fontName="Helvetica-Bold",
+        fontSize=9,
+        leading=12,
+        textColor=SLATE
+    )
+
+    value_style = ParagraphStyle(
+        name="ValueStyle",
+        parent=styles["Normal"],
+        fontName="Helvetica",
+        fontSize=9,
+        leading=12,
+        textColor=NAVY
+    )
 
     small_style = ParagraphStyle(
-        name='SmallText',
-        parent=styles['Normal'],
-        fontSize=9,
-        textColor=colors.grey
+        name="SmallText",
+        parent=styles["Normal"],
+        fontName="Helvetica-Oblique",
+        fontSize=8,
+        leading=11,
+        textColor=MUTED
     )
 
-    # ===============================
-    # HEADER WITH LOGO
-    # ===============================
-    _BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    logo_path = os.path.join(_BASE_DIR, "assets", "medical_logo.png")
+    # ── Header Banner ────────────────────────────────────────────────────────
+    header_title = Paragraph("<b>myDoctor</b><br/><font size=8.5 color='#94a3b8'>AI-POWERED CLINICAL DIAGNOSIS REPORT</font>", label_style)
+    case_id = str(uuid.uuid4())[:8].upper()
+    header_meta = Paragraph(f"<font color='#cbd5e1'>Case ID: {case_id}<br/>Generated: {datetime.now().strftime('%B %d, %Y · %I:%M %p')}</font>", small_style)
 
-    if os.path.exists(logo_path):
-        logo = Image(logo_path, width=1.2 * inch, height=1.2 * inch)
-    else:
-        logo = Paragraph("", normal_style)
-
-    case_id = str(uuid.uuid4())[:8]
-
-    header_text = Paragraph(
-        f"<b>AI Clinical Decision Support System</b><br/>"
-        f"Comprehensive Clinical Evaluation Report<br/>"
-        f"Case ID: {case_id}<br/>"
-        f"Generated: {datetime.now().strftime('%d-%m-%Y %H:%M')}",
-        normal_style
-    )
-
-    header_table = Table([[logo, header_text]], colWidths=[1.5 * inch, 4 * inch])
+    header_table = Table([[header_title, header_meta]], colWidths=[3.5 * inch, 3.5 * inch])
     header_table.setStyle(TableStyle([
         ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
+        ('ALIGN', (1, 0), (1, 0), 'RIGHT'),
+        ('BACKGROUND', (0, 0), (-1, -1), NAVY),
+        ('TOPPADDING', (0, 0), (-1, -1), 10),
+        ('BOTTOMPADDING', (0, 0), (-1, -1), 10),
+        ('LEFTPADDING', (0, 0), (-1, -1), 12),
+        ('RIGHTPADDING', (0, 0), (-1, -1), 12),
     ]))
 
     elements.append(header_table)
-    elements.append(Spacer(1, 0.2 * inch))
-    elements.append(HRFlowable(width="100%", thickness=2, color=colors.HexColor("#0b5394")))
-    elements.append(Spacer(1, 0.4 * inch))
+    elements.append(Spacer(1, 0.15 * inch))
 
-    # ===============================
-    # PATIENT DETAILS
-    # ===============================
-    elements.append(Paragraph("Patient Details", section_style))
-    elements.append(Spacer(1, 0.2 * inch))
+    # ── Section 1: Patient Information ──────────────────────────────────────
+    elements.append(Paragraph("PATIENT INFORMATION", section_style))
+    elements.append(HRFlowable(width="100%", thickness=1, color=BLUE, spaceAfter=8))
 
-    patient_table_data = [
-        ["Age", patient_data["age"]],
-        ["Gender", patient_data["gender"]],
-        ["Predicted Diagnosis", decision.get("predicted_disease", "N/A")],
-        ["ICD-10 Code", decision.get("icd10_code", "R69")],
-        ["Authorised Guideline", decision.get("guideline_citation", "WHO Clinical Practice Guidelines (2022)")],
-        ["Evidence Level", f"Level {decision.get('evidence_level', 'B')} Evidence"],
-        ["Severity Level", severity]
+    p_info_data = [
+        [Paragraph("Patient Name:", label_style), Paragraph(sanitize_pdf_str(patient_data.get("name", "Anonymous")), value_style)],
+        [Paragraph("Age / Gender:", label_style), Paragraph(f"{patient_data.get('age', 'N/A')} yrs / {patient_data.get('gender', 'N/A')}", value_style)],
+        [Paragraph("Reported Symptoms:", label_style), Paragraph(sanitize_pdf_str(decision.get("symptoms_summary", patient_data.get("symptoms", "N/A"))), value_style)],
     ]
 
-    table = Table(patient_table_data, colWidths=[2.2 * inch, 3 * inch])
-    table.setStyle(TableStyle([
-        ('GRID', (0, 0), (-1, -1), 0.5, colors.lightgrey),
-        ('BACKGROUND', (0, 0), (0, -1), colors.HexColor("#e9f2fb")),
+    p_info_table = Table(p_info_data, colWidths=[1.8 * inch, 5.2 * inch])
+    p_info_table.setStyle(TableStyle([
+        ('VALIGN', (0, 0), (-1, -1), 'TOP'),
+        ('BOTTOMPADDING', (0, 0), (-1, -1), 4),
+        ('TOPPADDING', (0, 0), (-1, -1), 4),
+    ]))
+    elements.append(p_info_table)
+    elements.append(Spacer(1, 0.15 * inch))
+
+    # ── Section 2: Clinical Assessment & Diagnosis ─────────────────────────
+    elements.append(Paragraph("PRIMARY DIAGNOSIS & CLINICAL TRIAGE", section_style))
+    elements.append(HRFlowable(width="100%", thickness=1, color=BLUE, spaceAfter=8))
+
+    diag_data = [
+        [Paragraph("Primary Diagnosis:", label_style), Paragraph(sanitize_pdf_str(decision.get("predicted_disease", "N/A")), value_style)],
+        [Paragraph("ICD-10 Code:", label_style), Paragraph(sanitize_pdf_str(decision.get("icd10_code", "R69")), value_style)],
+        [Paragraph("Triage Risk Level:", label_style), Paragraph(sanitize_pdf_str(severity), value_style)],
+        [Paragraph("Clinical Guideline:", label_style), Paragraph(sanitize_pdf_str(decision.get("guideline_citation", "WHO Standard Clinical Guidelines")), value_style)],
+    ]
+
+    diag_table = Table(diag_data, colWidths=[1.8 * inch, 5.2 * inch])
+    diag_table.setStyle(TableStyle([
+        ('VALIGN', (0, 0), (-1, -1), 'TOP'),
+        ('BACKGROUND', (0, 0), (-1, -1), LIGHT_BG),
+        ('BOX', (0, 0), (-1, -1), 0.5, colors.HexColor("#e2e8f0")),
+        ('INNERGRID', (0, 0), (-1, -1), 0.3, colors.HexColor("#f1f5f9")),
         ('LEFTPADDING', (0, 0), (-1, -1), 8),
+        ('RIGHTPADDING', (0, 0), (-1, -1), 8),
+        ('TOPPADDING', (0, 0), (-1, -1), 5),
+        ('BOTTOMPADDING', (0, 0), (-1, -1), 5),
     ]))
+    elements.append(diag_table)
+    elements.append(Spacer(1, 0.15 * inch))
 
-    elements.append(table)
-    elements.append(Spacer(1, 0.4 * inch))
+    # ── Section 3: Medication & Treatment Plan ─────────────────────────────
+    elements.append(Paragraph("RECOMMENDED PRESCRIPTION & TREATMENT PLAN", section_style))
+    elements.append(HRFlowable(width="100%", thickness=1, color=BLUE, spaceAfter=8))
 
-    # ===============================
-    # PRESENTING SYMPTOMS
-    # ===============================
-    elements.append(Paragraph("Presenting Complaints", section_style))
-    elements.append(Spacer(1, 0.2 * inch))
-    elements.append(Paragraph(decision.get("symptoms_summary", "Symptoms analyzed via AI model."), normal_style))
-    elements.append(Spacer(1, 0.4 * inch))
-
-    # ===============================
-    # RISK ASSESSMENT
-    # ===============================
-    elements.append(Paragraph("Risk Assessment Summary", section_style))
-    elements.append(Spacer(1, 0.2 * inch))
-    elements.append(Paragraph(decision.get("risk_summary", "Risk calculated using patient profile and drug compatibility."), normal_style))
-    elements.append(Spacer(1, 0.4 * inch))
-
-    # ===============================
-    # MEDICATION PLAN
-    # ===============================
-    elements.append(Paragraph("Medication Plan", section_style))
-    elements.append(Spacer(1, 0.2 * inch))
-
-    medication_data = [
-        ["Medicine", decision.get("recommended_drug", "N/A")],
-        ["Dosage", decision.get("dosage", "N/A")],
-        ["Duration", decision.get("duration", "N/A")],
+    med_data = [
+        [Paragraph("Medication:", label_style), Paragraph(sanitize_pdf_str(decision.get("recommended_drug", "N/A")), value_style)],
+        [Paragraph("Dosage:", label_style), Paragraph(sanitize_pdf_str(decision.get("dosage", "N/A")), value_style)],
+        [Paragraph("Duration:", label_style), Paragraph(sanitize_pdf_str(decision.get("duration", "N/A")), value_style)],
     ]
 
-    med_table = Table(medication_data, colWidths=[2.2 * inch, 3 * inch])
+    med_table = Table(med_data, colWidths=[1.8 * inch, 5.2 * inch])
     med_table.setStyle(TableStyle([
-        ('GRID', (0, 0), (-1, -1), 0.5, colors.lightgrey),
-        ('BACKGROUND', (0, 0), (0, -1), colors.HexColor("#f5f5f5")),
+        ('VALIGN', (0, 0), (-1, -1), 'TOP'),
+        ('BOTTOMPADDING', (0, 0), (-1, -1), 4),
+        ('TOPPADDING', (0, 0), (-1, -1), 4),
     ]))
-
     elements.append(med_table)
-    elements.append(Spacer(1, 0.4 * inch))
+    elements.append(Spacer(1, 0.15 * inch))
 
-    # ===============================
-    # DIETARY ADVICE
-    # ===============================
-    elements.append(Paragraph("Dietary & Food Intake Recommendations", section_style))
-    elements.append(Spacer(1, 0.2 * inch))
+    # ── Section 4: Lifestyle & Recommendations ─────────────────────────────
+    lifestyle_list = decision.get("lifestyle", [])
+    if lifestyle_list:
+        elements.append(Paragraph("LIFESTYLE & REHABILITATION ADVICE", section_style))
+        elements.append(HRFlowable(width="100%", thickness=1, color=BLUE, spaceAfter=8))
+        for item in lifestyle_list:
+            elements.append(Paragraph(f"- {sanitize_pdf_str(item)}", value_style))
+            elements.append(Spacer(1, 3))
+        elements.append(Spacer(1, 0.12 * inch))
 
-    diet_items = decision.get("diet", [
-        "Maintain adequate hydration.",
-        "Consume balanced meals with sufficient nutrients.",
-        "Avoid excessive processed foods."
-    ])
-
-    for item in diet_items:
-        elements.append(Paragraph(f"• {item}", normal_style))
-
-    elements.append(Spacer(1, 0.4 * inch))
-
-    # ===============================
-    # LIFESTYLE MODIFICATIONS
-    # ===============================
-    elements.append(Paragraph("Lifestyle Modifications", section_style))
-    elements.append(Spacer(1, 0.2 * inch))
-
-    lifestyle_items = decision.get("lifestyle", [
-        "Ensure adequate rest.",
-        "Engage in light physical activity as tolerated.",
-        "Avoid stress triggers."
-    ])
-
-    for item in lifestyle_items:
-        elements.append(Paragraph(f"• {item}", normal_style))
-
-    elements.append(Spacer(1, 0.4 * inch))
-
-    # ===============================
-    # WARNING SIGNS
-    # ===============================
-    elements.append(Paragraph("Warning Signs – Seek Immediate Care If:", section_style))
-    elements.append(Spacer(1, 0.2 * inch))
-
-    warning_items = decision.get("warnings", [
-        "Symptoms worsen significantly.",
-        "High fever persists.",
-        "Breathing difficulty develops."
-    ])
-
-    for warn in warning_items:
-        elements.append(Paragraph(f"• {warn}", normal_style))
-
-    elements.append(Spacer(1, 0.4 * inch))
-
-    # ===============================
-    # FOLLOW-UP PLAN
-    # ===============================
-    elements.append(Paragraph("Follow-Up & Monitoring Plan", section_style))
-    elements.append(Spacer(1, 0.2 * inch))
+    # ── Disclaimer ─────────────────────────────────────────────────────────
+    elements.append(Spacer(1, 0.1 * inch))
+    elements.append(HRFlowable(width="100%", thickness=0.5, color=MUTED, spaceAfter=6))
     elements.append(Paragraph(
-        decision.get("follow_up", "Follow up with a healthcare provider within 3–5 days or earlier if symptoms worsen."),
-        normal_style
-    ))
-    elements.append(Spacer(1, 0.4 * inch))
-
-    # ===============================
-    # DISCLAIMER
-    # ===============================
-    elements.append(HRFlowable(width="100%", thickness=1, color=colors.grey))
-    elements.append(Spacer(1, 0.3 * inch))
-
-    elements.append(Paragraph(
-        "<i>This AI-generated report is intended for clinical decision support purposes only. "
-        "It does not replace a licensed healthcare professional’s diagnosis or treatment plan.</i>",
+        "Notice: This report is generated by an artificial intelligence clinical decision support system. "
+        "It is designed to assist healthcare professionals and patients with evidence-based guidance. "
+        "Always consult a licensed medical doctor for clinical diagnosis and treatment.",
         small_style
     ))
 
-    doc.build(elements, onFirstPage=add_page_number, onLaterPages=add_page_number)
+    doc.build(elements, onFirstPage=add_footer, onLaterPages=add_footer)

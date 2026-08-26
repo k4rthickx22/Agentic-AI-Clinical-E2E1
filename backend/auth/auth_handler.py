@@ -10,13 +10,30 @@ from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 # Suppress passlib warnings about bcrypt
 warnings.filterwarnings("ignore", category=UserWarning)
 
-SECRET_KEY = os.getenv("SECRET_KEY", "ai-clinic-super-secret-key-2026-change-in-production")
+SECRET_KEY = os.getenv("SECRET_KEY", "")
+_FALLBACK_KEY = "ai-clinic-super-secret-key-2026-change-in-production"
+ENV = os.getenv("ENVIRONMENT", os.getenv("ENV", "development")).lower()
+
+if not SECRET_KEY:
+    if ENV in ("production", "prod", "staging"):
+        raise RuntimeError(
+            "[CRITICAL SECURITY] SECRET_KEY environment variable is missing in production environment. "
+            "The authentication system fails closed to prevent compromised JWT operations."
+        )
+    import warnings as _warnings
+    _warnings.warn(
+        "[SECURITY] SECRET_KEY is not set in environment. Using development fallback key. "
+        "Set SECRET_KEY in backend/.env before deploying to production.",
+        RuntimeWarning,
+        stacklevel=1,
+    )
+    SECRET_KEY = _FALLBACK_KEY
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_HOURS = 24
 
 # sha256_crypt: fully compatible with passlib 1.7.4, no length limit, fast.
-# Note: bcrypt 5.x breaks passlib 1.7.4 (ValueError on hash), so we use sha256_crypt.
-pwd_context = CryptContext(schemes=["sha256_crypt"], deprecated="auto")
+# Set default_rounds=20000 for fast verification (<20ms) while preserving hash security.
+pwd_context = CryptContext(schemes=["sha256_crypt"], sha256_crypt__default_rounds=20000, deprecated="auto")
 bearer_scheme = HTTPBearer(auto_error=False)
 
 

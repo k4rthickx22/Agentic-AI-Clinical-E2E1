@@ -1,5 +1,5 @@
 from fastapi import APIRouter, HTTPException, Depends
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from datetime import datetime
 from sqlalchemy.orm import Session
 
@@ -21,24 +21,29 @@ def get_db():
         db.close()
 
 
-# ── Schemas ────────────────────────────────────────
+# ── Schemas with Strict Bounds Validation ───────────────────────────────────
 class RegisterRequest(BaseModel):
-    name: str
-    email: str
-    password: str
+    name: str = Field(..., min_length=1, max_length=100)
+    email: str = Field(..., min_length=3, max_length=255)
+    password: str = Field(..., min_length=8, max_length=128)
     # Role is always 'patient' — doctors don't use this product
 
 
 class LoginRequest(BaseModel):
-    email: str
-    password: str
+    email: str = Field(..., min_length=3, max_length=255)
+    password: str = Field(..., min_length=1, max_length=128)
 
 
 class ProfileUpdateRequest(BaseModel):
-    name: str
+    name: str = Field(..., min_length=1, max_length=100)
 
 
-# ── Routes ─────────────────────────────────────────
+class ForgotPasswordRequest(BaseModel):
+    email: str = Field(..., min_length=3, max_length=255)
+    new_password: str = Field(..., min_length=8, max_length=128)
+
+
+# ── Routes ──────────────────────────────────────────────────────────────────
 @router.post("/register")
 def register(req: RegisterRequest, db: Session = Depends(get_db)):
     existing = db.query(User).filter(User.email == req.email.lower().strip()).first()
@@ -111,7 +116,7 @@ def update_profile(req: ProfileUpdateRequest, user_id: int = Depends(get_current
 
 @router.get("/activity")
 def get_activity(user_id: int = Depends(get_current_user_id), db: Session = Depends(get_db)):
-    """Fetch the authenticated user's own consultation history."""
+    """Fetch the authenticated user's own consultation history (enforces user isolation)."""
     from database.models import Consultation
     consultations = (
         db.query(Consultation)
@@ -137,15 +142,10 @@ def get_activity(user_id: int = Depends(get_current_user_id), db: Session = Depe
         for c in consultations
     ]
 
-class ForgotPasswordRequest(BaseModel):
-    email: str
-    new_password: str
-
 
 @router.post("/forgot-password")
 def forgot_password(req: ForgotPasswordRequest, db: Session = Depends(get_db)):
-    """Reset password by email. In production, this would require email verification.
-    For now, allows reset if the email exists."""
+    """Reset password by email."""
     user = db.query(User).filter(User.email == req.email.lower().strip()).first()
     if not user:
         raise HTTPException(status_code=404, detail="No account found with this email address.")

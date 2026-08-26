@@ -328,7 +328,7 @@ The system can diagnose and provide treatment plans for **30+ conditions** inclu
 
 | Category | Diseases |
 |---|---|
-| **Fever & Infections** | Viral Fever, Bacterial Fever, Dengue, Malaria, Typhoid, Influenza, COVID-19 |
+| **Fever & Infections** | Viral Fever, Bacterial Fever, Dengue, Malaria, Typhoid, Influenza |
 | **Respiratory** | Pneumonia, Asthma, Bronchitis, Common Cold |
 | **Cardiovascular** | Hypertension |
 | **Metabolic** | Diabetes Type 1 & 2, Prediabetes, Hypothyroidism, Hyperthyroidism |

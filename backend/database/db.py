@@ -12,10 +12,10 @@ DATABASE_URL = os.getenv(
     "sqlite:///./clinic.db"
 )
 
-# SQLite needs check_same_thread=False for multi-threaded FastAPI
-connect_args = {"check_same_thread": False} if DATABASE_URL.startswith("sqlite") else {}
+# SQLite needs check_same_thread=False and timeout=30 for multi-threaded FastAPI concurrency
+connect_args = {"check_same_thread": False, "timeout": 30} if DATABASE_URL.startswith("sqlite") else {}
 
-engine = create_engine(DATABASE_URL, connect_args=connect_args)
+engine = create_engine(DATABASE_URL, connect_args=connect_args, pool_pre_ping=True)
 
 SessionLocal = sessionmaker(
     autocommit=False,

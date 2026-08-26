@@ -1,10 +1,10 @@
 class SeverityAgent:
 
     def detect_severity(self, patient_profile):
-        structured = patient_profile["structured_symptoms"]
-        predicted_disease = patient_profile["predicted_disease"]
-        probabilities = patient_profile["disease_probabilities"]
-        age = patient_profile["age"]
+        structured = patient_profile.get("structured_symptoms", {})
+        predicted_disease = patient_profile.get("predicted_disease", "Unknown")
+        probabilities = patient_profile.get("disease_probabilities", [])
+        age = patient_profile.get("age")
         conditions = str(patient_profile.get("conditions", "")).lower()
         symptoms_text = str(patient_profile.get("symptoms", "")).lower()
 
@@ -23,20 +23,65 @@ class SeverityAgent:
             reasons.append("Moderate symptom intensity reported (increasing/more pain)")
 
         # ----------------------------------
-        # 2️⃣ Specific Clinical Signals
+        # 2️⃣ Specific Clinical Signals & Home Measurements
         # ----------------------------------
-        # Chest pain detection (including localized/left chest pain)
-        if structured.get("chest_pain") or any(kw in symptoms_text for kw in ("chest", "rib pain", "costochondritis", "நெஞ்சு", "छाती")):
-            emergency_score += 35
-            reasons.append("Chest discomfort/chest wall pain detected — cardiac/musculoskeletal evaluation required")
+        measurements = structured.get("home_measurements", {})
 
-        if structured.get("breathing_difficulty"):
+        # Low SpO2 Hypoxia check (<93%) or severe acute gasping
+        if measurements.get("spo2_percent") and measurements["spo2_percent"] < 93:
+            emergency_score += 50
+            reasons.append(f"🚨 Critical Hypoxia: SpO2 reading {measurements['spo2_percent']}% indicates acute respiratory compromise")
+        elif any(kw in symptoms_text for kw in ("gasping", "cannot speak", "cannot breathe", "suffocating", "breathless at rest")):
+            emergency_score += 45
+            reasons.append("🚨 Severe acute respiratory compromise / gasping detected")
+        elif structured.get("breathing_difficulty"):
             emergency_score += 30
             reasons.append("Breathing difficulty/dyspnea detected")
 
-        if structured.get("bleeding"):
-            emergency_score += 40
-            reasons.append("Active bleeding symptom detected")
+
+        # Hypertensive crisis (BP >180/110)
+        if (measurements.get("bp_systolic") and measurements["bp_systolic"] >= 180) or (measurements.get("bp_diastolic") and measurements["bp_diastolic"] >= 110):
+            emergency_score += 50
+            reasons.append(f"🚨 Hypertensive Crisis: Blood pressure {measurements.get('bp_systolic')}/{measurements.get('bp_diastolic')} mmHg requires emergency clinical evaluation")
+
+        # Hyperpyrexia (>39.5 C or >103 F)
+        if (measurements.get("temperature_c") and measurements["temperature_c"] >= 39.5) or (measurements.get("temperature_f") and measurements["temperature_f"] >= 103.0):
+            emergency_score += 30
+            reasons.append("High-grade fever / hyperpyrexia detected")
+
+        # Severe Neurological & Thunderclap Headache
+        if any(kw in symptoms_text for kw in ("worst headache", "thunderclap", "neck stiffness", "stiff neck with headache", "slurred speech", "drooping", "weakness on one side")):
+            emergency_score += 45
+            reasons.append("🚨 Acute neurological emergency signal (thunderclap headache, meningismus, or stroke sign)")
+
+        # Chest pain detection — use specific clinical phrases to avoid false positives
+        # NOTE: bare 'chest' is too broad and causes score inflation
+        CHEST_PAIN_PHRASES = (
+            "chest pain", "chest tightness", "chest pressure", "chest discomfort",
+            "rib pain", "costochondritis", "pain in my chest", "pain in chest",
+            "left chest", "chest ache", "heart pain", "sternum pain",
+            "crushing tightness", "\u0ba8\u0bc6\u0b9e\u0bcd\u0b9a\u0bc1",  # Tamil: chest
+            "\u091b\u093e\u0924\u0940"   # Hindi: chest
+        )
+        is_chest_negated = "chest_pain" in structured.get("negative_symptoms", [])
+        if structured.get("chest_pain") or (not is_chest_negated and any(kw in symptoms_text for kw in CHEST_PAIN_PHRASES)):
+            emergency_score += 35
+            reasons.append("Chest discomfort/chest wall pain detected — cardiac/musculoskeletal evaluation required")
+
+        if structured.get("bleeding") or any(kw in symptoms_text for kw in ("blood in vomit", "vomiting blood", "dark blood", "black stool", "melena", "bloody stool", "black tarry", "tarry stool", "vomiting significant amounts of dark blood")):
+            emergency_score += 45
+            reasons.append("🚨 Active bleeding / GI hemorrhage detected")
+
+        # Anaphylaxis / Acute airway compromise
+        if any(kw in symptoms_text for kw in ("lip and tongue", "swelling of lip", "tongue swelling", "throat closing", "anaphylaxis", "bee sting")):
+            emergency_score += 50
+            reasons.append("🚨 Acute allergic airway compromise / suspected anaphylaxis — Immediate Emergency Evaluation Required")
+
+        # Cauda Equina Syndrome Red Flag (back pain + bladder/bowel incontinence or perineal/groin numbness)
+        if any(kw in symptoms_text for kw in ("bladder bowel", "bowel control", "bladder control", "loss of bladder", "loss of bowel", "saddle anesthesia", "groin numbness", "numbness in groin")):
+            emergency_score += 50
+            reasons.append("🚨 Acute Cauda Equina Syndrome signal (back pain with loss of bladder/bowel control or saddle anesthesia) — Emergency Surgical Evaluation Required")
+
 
         if structured.get("confusion"):
             emergency_score += 40
@@ -66,6 +111,7 @@ class SeverityAgent:
             emergency_score += 15
             reasons.append("Abdominal pain with vomiting — acute GI risk")
 
+
         # ----------------------------------
         # 3️⃣ Duration & Disease Risk
         # ----------------------------------
@@ -91,9 +137,14 @@ class SeverityAgent:
         # ----------------------------------
         # 4️⃣ Age & Comorbidity Risk
         # ----------------------------------
-        if age >= 65 or age <= 5:
-            emergency_score += 15
-            reasons.append("Age-related clinical risk factor (<5 or >=65 years)")
+        if age is not None:
+            try:
+                numeric_age = int(age)
+                if numeric_age >= 65 or numeric_age <= 5:
+                    emergency_score += 15
+                    reasons.append("Age-related clinical risk factor (<5 or >=65 years)")
+            except (ValueError, TypeError):
+                pass
 
         high_risk_conditions = ["diabetes", "hypertension", "heart disease", "kidney disease", "asthma", "copd"]
         for condition in high_risk_conditions:

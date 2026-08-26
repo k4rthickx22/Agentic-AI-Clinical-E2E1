@@ -2518,8 +2518,863 @@ gnawing upper abdominal pain worse on empty stomach,Gastritis,K29.70,WHO ICD-10 
 gastritis nausea bloating after spicy food,Gastritis,K29.70,WHO ICD-10 | ACG guidelines | FDA Approved PPI Labels
 H pylori stomach lining inflammation pain,Gastritis,K29.70,WHO ICD-10 | ACG guidelines | FDA Approved PPI Labels
 indigestion upper abdomen pain gastritis,Gastritis,K29.70,WHO ICD-10 | ACG guidelines | FDA Approved PPI Labels
-mild fever no other symptoms feeling okay,Normal Fever,R50.9,WHO ICD-10 | AAP Guidelines | CDC
-slightly raised temperature otherwise well,Normal Fever,R50.9,WHO ICD-10 | AAP Guidelines | CDC
-low grade temperature no body ache no cough,Normal Fever,R50.9,WHO ICD-10 | AAP Guidelines | CDC
-normal fever resolves on its own,Normal Fever,R50.9,WHO ICD-10 | AAP Guidelines | CDC
-mild warm body temperature no other complaints,Normal Fever,R50.9,WHO ICD-10 | AAP Guidelines | CDC
+mild fever no other symptoms feeling okay,Normal Fever,R50.9,WHO ICD-10 | AAP Guidelines
+slightly raised temperature otherwise well,Normal Fever,R50.9,WHO ICD-10 | AAP Guidelines
+low grade temperature no body ache no cough,Normal Fever,R50.9,WHO ICD-10 | AAP Guidelines
+normal fever resolves on its own,Normal Fever,R50.9,WHO ICD-10 | AAP Guidelines
+mild warm body temperature no other complaints,Normal Fever,R50.9,WHO ICD-10 | AAP Guidelines
+I have fever,Viral Fever,R69,Clinical Reference
+I have a mild fever,Viral Fever,R69,Clinical Reference
+I have a high fever,Bacterial Fever,R69,Clinical Reference
+I have fever since morning,Viral Fever,R69,Clinical Reference
+I have fever since yesterday,Viral Fever,R69,Clinical Reference
+I feel feverish,Viral Fever,R69,Clinical Reference
+I have chills,Bacterial Fever,R69,Clinical Reference
+I have shivering,Influenza,R69,Clinical Reference
+persistent fever,Bacterial Fever,R69,Clinical Reference
+fever for three days,Viral Fever,R69,Clinical Reference
+I have cold,Common Cold,R69,Clinical Reference
+I have a runny nose,Common Cold,R69,Clinical Reference
+I have a blocked nose,Common Cold,R69,Clinical Reference
+My nose is stuffy,Common Cold,R69,Clinical Reference
+I keep sneezing,Common Cold,R69,Clinical Reference
+I have cough,Bronchitis,R69,Clinical Reference
+I have a dry cough,Common Cold,R69,Clinical Reference
+I have a wet cough,Bronchitis,R69,Clinical Reference
+I have cough with mucus,Bronchitis,R69,Clinical Reference
+I have cough with phlegm,Bronchitis,R69,Clinical Reference
+I have a severe cough,Bronchitis,R69,Clinical Reference
+I have cough since morning,Bronchitis,R69,Clinical Reference
+I have cough at night,Bronchitis,R69,Clinical Reference
+cough for one week,Bronchitis,R69,Clinical Reference
+cough for several weeks,Bronchitis,R69,Clinical Reference
+I have cold and cough,Common Cold,R69,Clinical Reference
+I have cold and headache,Common Cold,R69,Clinical Reference
+I have cold and sore throat,Common Cold,R69,Clinical Reference
+I have cold and sneezing,Common Cold,R69,Clinical Reference
+I have cough and sore throat,Common Cold,R69,Clinical Reference
+I have cough and chest pain,Bronchitis,R69,Clinical Reference
+I have cough and difficulty breathing,Bronchitis,R69,Clinical Reference
+I have cough and mucus,Bronchitis,R69,Clinical Reference
+I have cough and fever,Influenza,R69,Clinical Reference
+I have cough and headache,Common Cold,R69,Clinical Reference
+I have cough and body pain,Influenza,R69,Clinical Reference
+"I have fever, cold and cough",Influenza,R69,Clinical Reference
+I have sore throat,Tonsillitis,R69,Clinical Reference
+My throat hurts,Tonsillitis,R69,Clinical Reference
+My throat is itchy,Common Cold,R69,Clinical Reference
+My throat is dry,Common Cold,R69,Clinical Reference
+I have difficulty swallowing,Tonsillitis,R69,Clinical Reference
+It hurts when I swallow,Tonsillitis,R69,Clinical Reference
+I have white patches in my throat,Tonsillitis,R69,Clinical Reference
+I have swollen tonsils,Tonsillitis,R69,Clinical Reference
+I have sore throat and difficulty swallowing,Tonsillitis,R69,Clinical Reference
+I have sore throat and fever,Tonsillitis,R69,Clinical Reference
+"I have sore throat, fever, cough and swollen tonsils",Tonsillitis,R69,Clinical Reference
+I have headache,Tension Headache,R69,Clinical Reference
+I have severe headache,Migraine,R69,Clinical Reference
+I have mild headache,Tension Headache,R69,Clinical Reference
+My head hurts,Tension Headache,R69,Clinical Reference
+I have headache since morning,Tension Headache,R69,Clinical Reference
+I have pain on one side of my head,Migraine,R69,Clinical Reference
+I have throbbing headache,Migraine,R69,Clinical Reference
+I have pain behind my eyes,Migraine,R69,Clinical Reference
+I have frequent headaches,Tension Headache,R69,Clinical Reference
+I have headaches every morning,Sinus Headache,R69,Clinical Reference
+I have headache with nausea,Migraine,R69,Clinical Reference
+I have headache with vomiting,Migraine,R69,Clinical Reference
+I have headache with fever,Bacterial Fever,R69,Clinical Reference
+I have headache with dizziness,Tension Headache,R69,Clinical Reference
+I have headache with blurred vision,Migraine,R69,Clinical Reference
+I have headache with sensitivity to light,Migraine,R69,Clinical Reference
+I have severe headache and vomiting,Migraine,R69,Clinical Reference
+I have migraine,Migraine,R69,Clinical Reference
+I have one-sided headache,Migraine,R69,Clinical Reference
+I have headache and nausea,Migraine,R69,Clinical Reference
+I have headache and vomiting,Migraine,R69,Clinical Reference
+I have headache and dizziness,Tension Headache,R69,Clinical Reference
+I have headache and fever,Viral Fever,R69,Clinical Reference
+"I have severe headache, vomiting and sensitivity to light",Migraine,R69,Clinical Reference
+I feel dizzy,Vertigo,R69,Clinical Reference
+I feel lightheaded,Vertigo,R69,Clinical Reference
+I feel like the room is spinning,Vertigo,R69,Clinical Reference
+I feel like fainting,Vertigo,R69,Clinical Reference
+I have dizziness and weakness,Vertigo,R69,Clinical Reference
+I have dizziness and nausea,Vertigo,R69,Clinical Reference
+I have dizziness and headache,Vertigo,R69,Clinical Reference
+"I have dizziness, weakness and headache",Vertigo,R69,Clinical Reference
+I feel weak,Anemia,R69,Clinical Reference
+I feel very tired,Anemia,R69,Clinical Reference
+I feel exhausted,Anemia,R69,Clinical Reference
+I have no energy,Anemia,R69,Clinical Reference
+I have body pain,Influenza,R69,Clinical Reference
+My whole body hurts,Influenza,R69,Clinical Reference
+I have muscle pain,Muscle Strain,R69,Clinical Reference
+I have joint pain,Osteoarthritis,R69,Clinical Reference
+My joints hurt,Osteoarthritis,R69,Clinical Reference
+My muscles hurt,Muscle Strain,R69,Clinical Reference
+I have stiffness,Osteoarthritis,R69,Clinical Reference
+I have back pain,Lower Back Pain,R69,Clinical Reference
+My lower back hurts,Lower Back Pain,R69,Clinical Reference
+My upper back hurts,Lower Back Pain,R69,Clinical Reference
+I have neck pain,Neck Pain,R69,Clinical Reference
+My neck is stiff,Neck Pain,R69,Clinical Reference
+I have fever and body pain,Influenza,R69,Clinical Reference
+"I have fever, chills and weakness",Influenza,R69,Clinical Reference
+"I have fever, headache and body pain",Influenza,R69,Clinical Reference
+I have tiredness and dizziness,Anemia,R69,Clinical Reference
+I have tiredness and headache,Anemia,R69,Clinical Reference
+I have tiredness and body pain,Influenza,R69,Clinical Reference
+I have chills and body pain,Influenza,R69,Clinical Reference
+I have chills and cough,Influenza,R69,Clinical Reference
+I have chills and headache,Influenza,R69,Clinical Reference
+I have chills and nausea,Influenza,R69,Clinical Reference
+I have chest pain,Acid Reflux,R69,Clinical Reference
+My chest hurts,Acid Reflux,R69,Clinical Reference
+I have chest tightness,Asthma,R69,Clinical Reference
+My chest feels heavy,Asthma,R69,Clinical Reference
+I have chest discomfort,Acid Reflux,R69,Clinical Reference
+I have difficulty breathing,Asthma,R69,Clinical Reference
+I have trouble breathing,Asthma,R69,Clinical Reference
+I feel short of breath,Asthma,R69,Clinical Reference
+I feel breathless,Asthma,R69,Clinical Reference
+I cannot breathe properly,Asthma,R69,Clinical Reference
+I am wheezing,Asthma,R69,Clinical Reference
+I hear a whistling sound when breathing,Asthma,R69,Clinical Reference
+I have palpitations,Anxiety,R69,Clinical Reference
+My heart is beating fast,Anxiety,R69,Clinical Reference
+My heart is racing,Anxiety,R69,Clinical Reference
+I can feel my heartbeat,Anxiety,R69,Clinical Reference
+I have chest pain and shortness of breath,Asthma,R69,Clinical Reference
+I have chest pain and sweating,Acid Reflux,R69,Clinical Reference
+I have chest pain and nausea,Acid Reflux,R69,Clinical Reference
+I have chest pain and dizziness,Acid Reflux,R69,Clinical Reference
+I have difficulty breathing and chest tightness,Asthma,R69,Clinical Reference
+I have difficulty breathing and wheezing,Asthma,R69,Clinical Reference
+I have difficulty breathing and fever,Pneumonia,R69,Clinical Reference
+I have difficulty breathing and cough,Asthma,R69,Clinical Reference
+I have stomach pain,Gastritis,R69,Clinical Reference
+My stomach hurts,Gastritis,R69,Clinical Reference
+I have abdominal pain,Gastritis,R69,Clinical Reference
+I have severe stomach pain,Gastritis,R69,Clinical Reference
+I have stomach cramps,Gastroenteritis,R69,Clinical Reference
+I have bloating,Acid Reflux,R69,Clinical Reference
+My stomach is bloated,Acid Reflux,R69,Clinical Reference
+I have gas,Acid Reflux,R69,Clinical Reference
+I have indigestion,Acid Reflux,R69,Clinical Reference
+I have acidity,Acid Reflux,R69,Clinical Reference
+I have heartburn,Acid Reflux,R69,Clinical Reference
+I feel nauseous,Gastroenteritis,R69,Clinical Reference
+I feel like vomiting,Gastroenteritis,R69,Clinical Reference
+I am vomiting,Gastroenteritis,R69,Clinical Reference
+I have been vomiting since morning,Gastroenteritis,R69,Clinical Reference
+I have diarrhea,Gastroenteritis,R69,Clinical Reference
+I have loose motion,Gastroenteritis,R69,Clinical Reference
+I have loose stools,Gastroenteritis,R69,Clinical Reference
+I have watery stools,Gastroenteritis,R69,Clinical Reference
+I have frequent bowel movements,Gastroenteritis,R69,Clinical Reference
+I have constipation,Constipation,R69,Clinical Reference
+I have difficulty passing stool,Constipation,R69,Clinical Reference
+I have hard stools,Constipation,R69,Clinical Reference
+I have not passed stool properly,Constipation,R69,Clinical Reference
+I have blood in my stool,Haemorrhoids,R69,Clinical Reference
+My stool is very dark,Gastritis,R69,Clinical Reference
+I have stomach pain for two days,Gastritis,R69,Clinical Reference
+I have diarrhea since yesterday,Gastroenteritis,R69,Clinical Reference
+I have vomiting since last night,Gastroenteritis,R69,Clinical Reference
+I have stomach pain and vomiting,Gastroenteritis,R69,Clinical Reference
+I have stomach pain and diarrhea,Gastroenteritis,R69,Clinical Reference
+I have stomach pain and constipation,Constipation,R69,Clinical Reference
+I have stomach pain and bloating,Irritable Bowel Syndrome,R69,Clinical Reference
+I have stomach pain and gas,Acid Reflux,R69,Clinical Reference
+I have nausea and vomiting,Gastroenteritis,R69,Clinical Reference
+I have vomiting and diarrhea,Gastroenteritis,R69,Clinical Reference
+I have diarrhea and fever,Gastroenteritis,R69,Clinical Reference
+I have diarrhea and stomach cramps,Gastroenteritis,R69,Clinical Reference
+I have constipation and bloating,Constipation,R69,Clinical Reference
+I have constipation and stomach pain,Constipation,R69,Clinical Reference
+"I have fever, vomiting and diarrhea",Gastroenteritis,R69,Clinical Reference
+"I have fever, stomach pain and vomiting",Gastroenteritis,R69,Clinical Reference
+"I have stomach pain, bloating, gas and indigestion",Acid Reflux,R69,Clinical Reference
+"I have vomiting, diarrhea and stomach cramps",Gastroenteritis,R69,Clinical Reference
+"I have abdominal pain, fever, vomiting and diarrhea",Gastroenteritis,R69,Clinical Reference
+I feel dehydrated,Gastroenteritis,R69,Clinical Reference
+My mouth is dry,Diabetes Type 2,R69,Clinical Reference
+I have excessive thirst,Diabetes Type 2,R69,Clinical Reference
+I am thirsty all the time,Diabetes Type 2,R69,Clinical Reference
+I am urinating frequently,UTI,R69,Clinical Reference
+I have frequent urination,UTI,R69,Clinical Reference
+I am urinating more than usual,UTI,R69,Clinical Reference
+It burns when I urinate,UTI,R69,Clinical Reference
+I have pain while urinating,UTI,R69,Clinical Reference
+I have difficulty urinating,UTI,R69,Clinical Reference
+I have blood in my urine,UTI,R69,Clinical Reference
+My urine is cloudy,UTI,R69,Clinical Reference
+My urine smells unusual,UTI,R69,Clinical Reference
+I feel like urinating even after I just went,UTI,R69,Clinical Reference
+I have lower abdominal pain,UTI,R69,Clinical Reference
+I have pain in my side,UTI,R69,Clinical Reference
+I have pain near my kidney,UTI,R69,Clinical Reference
+I have burning urination and frequent urination,UTI,R69,Clinical Reference
+I have painful urination and fever,UTI,R69,Clinical Reference
+I have frequent urination and excessive thirst,Diabetes Type 2,R69,Clinical Reference
+I have back pain and painful urination,UTI,R69,Clinical Reference
+I have blood in urine and side pain,UTI,R69,Clinical Reference
+"I have burning urination, frequent urination and lower abdominal pain",UTI,R69,Clinical Reference
+"I have excessive thirst, frequent urination and weakness",Diabetes Type 2,R69,Clinical Reference
+I have skin rash,Skin Allergy,R69,Clinical Reference
+I have a rash,Skin Allergy,R69,Clinical Reference
+My skin is itchy,Skin Allergy,R69,Clinical Reference
+I have itching all over my body,Skin Allergy,R69,Clinical Reference
+I have red spots on my skin,Skin Allergy,R69,Clinical Reference
+I have red patches on my skin,Skin Allergy,R69,Clinical Reference
+I have small red bumps,Skin Allergy,R69,Clinical Reference
+I have hives,Skin Allergy,R69,Clinical Reference
+My skin is dry,Skin Allergy,R69,Clinical Reference
+My skin is irritated,Skin Allergy,R69,Clinical Reference
+I have blisters,Skin Allergy,R69,Clinical Reference
+My skin is peeling,Skin Allergy,R69,Clinical Reference
+I have swelling on my skin,Skin Allergy,R69,Clinical Reference
+I have rash and fever,Skin Allergy,R69,Clinical Reference
+I have rash and itching,Skin Allergy,R69,Clinical Reference
+I have itchy skin and red rash,Skin Allergy,R69,Clinical Reference
+"I have rash, itching and fever",Skin Allergy,R69,Clinical Reference
+I have watery eyes,Conjunctivitis,R69,Clinical Reference
+My eyes are itchy,Conjunctivitis,R69,Clinical Reference
+My eyes are red,Conjunctivitis,R69,Clinical Reference
+My eyes are swollen,Conjunctivitis,R69,Clinical Reference
+My eyes are dry,Conjunctivitis,R69,Clinical Reference
+I have pain in my eyes,Conjunctivitis,R69,Clinical Reference
+I have blurred vision,Conjunctivitis,R69,Clinical Reference
+My vision is blurry,Conjunctivitis,R69,Clinical Reference
+I have difficulty seeing,Conjunctivitis,R69,Clinical Reference
+I am sensitive to light,Migraine,R69,Clinical Reference
+I have discharge from my eyes,Conjunctivitis,R69,Clinical Reference
+My ear hurts,Ear Infection,R69,Clinical Reference
+I have ear pain,Ear Infection,R69,Clinical Reference
+My ear feels blocked,Ear Infection,R69,Clinical Reference
+I have difficulty hearing,Ear Infection,R69,Clinical Reference
+I have ringing in my ears,Ear Infection,R69,Clinical Reference
+I hear ringing in one ear,Ear Infection,R69,Clinical Reference
+My ear is itchy,Ear Infection,R69,Clinical Reference
+I have fluid coming from my ear,Ear Infection,R69,Clinical Reference
+I have swollen glands,Tonsillitis,R69,Clinical Reference
+My neck glands are swollen,Tonsillitis,R69,Clinical Reference
+I have nasal congestion,Sinusitis,R69,Clinical Reference
+I have sinus pain,Sinusitis,R69,Clinical Reference
+I have pain around my nose,Sinusitis,R69,Clinical Reference
+I have pain around my forehead,Sinus Headache,R69,Clinical Reference
+I have facial pain,Sinusitis,R69,Clinical Reference
+I have postnasal drip,Sinusitis,R69,Clinical Reference
+I have mucus in my throat,Bronchitis,R69,Clinical Reference
+I have excessive mucus,Bronchitis,R69,Clinical Reference
+I have red eyes and watery eyes,Conjunctivitis,R69,Clinical Reference
+I have itchy eyes and sneezing,Common Cold,R69,Clinical Reference
+I have runny nose and sneezing,Common Cold,R69,Clinical Reference
+I have blocked nose and headache,Common Cold,R69,Clinical Reference
+I have sinus pain and headache,Sinus Headache,R69,Clinical Reference
+My knees hurt,Knee Pain,R69,Clinical Reference
+My shoulder hurts,Shoulder Pain,R69,Clinical Reference
+My elbow hurts,Tennis Elbow,R69,Clinical Reference
+My wrist hurts,Carpal Tunnel Syndrome,R69,Clinical Reference
+My fingers hurt,Carpal Tunnel Syndrome,R69,Clinical Reference
+My hips hurt,Osteoarthritis,R69,Clinical Reference
+My ankle hurts,Ankle Sprain,R69,Clinical Reference
+My feet hurt,Plantar Fasciitis,R69,Clinical Reference
+My hands hurt,Carpal Tunnel Syndrome,R69,Clinical Reference
+My joints are swollen,Osteoarthritis,R69,Clinical Reference
+My joints feel stiff,Osteoarthritis,R69,Clinical Reference
+I have morning stiffness,Osteoarthritis,R69,Clinical Reference
+I have muscle cramps,Muscle Strain,R69,Clinical Reference
+My muscles feel weak,Muscle Strain,R69,Clinical Reference
+I have leg cramps,Muscle Strain,R69,Clinical Reference
+"I have joint pain, stiffness and swelling",Osteoarthritis,R69,Clinical Reference
+"I have back pain, leg pain and numbness",Sciatica,R69,Clinical Reference
+severe chest pain and body pain,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+sharp chest pain and body ache,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+chest pain tender to touch and rib pain,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+sharp pain in chest wall when breathing deeply,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+chest bone pain and body pain,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+pain in chest and sternum tender to palpation,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+costochondritis rib cartilage pain,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+chest tightness and muscle soreness across chest,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+anterior chest pain localized to rib joints,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+stabbing chest pain worsened by movement or pressing,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+chest discomfort and body ache without cough,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+chest pain and generalized body pain,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+severe chest discomfort and tenderness on sternum,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+pain in chest wall and aching rib joints,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+chest ache and body pain after physical exertion,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+tender chest wall and upper torso body pain,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+sharp localized chest pain worse with deep inspiration,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+rib cage pain and chest soreness,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+chest wall tenderness and body aching,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+pain between ribs and sternum costochondral junction,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+patient presents with severe chest pain and body pain,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+complains of sharp chest pain and body ache,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+reports tenderness in chest wall and body pain,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+chest pain localized to breastbone and ribs,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+stabbing pain in chest wall when coughing or twisting,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+chest wall pain reproduced by pressing on ribs,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+substernal chest ache and muscle soreness,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+chest pain and shoulder body ache without fever,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+sharp chest pain on left side tender to pressure,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+intercostal muscle pain and chest discomfort,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+mild cough,Common Cold,J00,WHO ICD-10 | NICE Guidelines
+dry cough for two days,Common Cold,J00,WHO ICD-10 | NICE Guidelines
+cough and runny nose,Common Cold,J00,WHO ICD-10 | NICE Guidelines
+sneezing and runny nose,Common Cold,J00,WHO ICD-10 | NICE Guidelines
+cold and runny nose,Common Cold,J00,WHO ICD-10 | NICE Guidelines
+sore throat and mild cough,Common Cold,J00,WHO ICD-10 | NICE Guidelines
+mild cough and throat irritation,Common Cold,J00,WHO ICD-10 | NICE Guidelines
+dry cough and blocked nose,Common Cold,J00,WHO ICD-10 | NICE Guidelines
+sneezing and mild headache,Common Cold,J00,WHO ICD-10 | NICE Guidelines
+nasal congestion and runny nose,Common Cold,J00,WHO ICD-10 | NICE Guidelines
+mild cough without breathlessness,Common Cold,J00,WHO ICD-10 | NICE Guidelines
+scratchy throat and coughing,Common Cold,J00,WHO ICD-10 | NICE Guidelines
+runny nose and sneezing for 2 days,Common Cold,J00,WHO ICD-10 | NICE Guidelines
+dry cough without fever or shortness of breath,Common Cold,J00,WHO ICD-10 | NICE Guidelines
+acid regurgitation and retrosternal burning after heavy meal,Acid Reflux,K21.9,WHO ICD-11 | ACG Guidelines | openFDA / RxNorm | NHP India
+burning sensation in chest after eating worse lying flat,Acid Reflux,K21.9,WHO ICD-11 | ACG Guidelines | openFDA / RxNorm | NHP India
+sour fluid rising in throat persistent heartburn,Acid Reflux,K21.9,WHO ICD-11 | ACG Guidelines | openFDA / RxNorm | NHP India
+acid reflux heartburn epigastric burning water brash,Acid Reflux,K21.9,WHO ICD-11 | ACG Guidelines | openFDA / RxNorm | NHP India
+chest burning without radiation to arm worse after spicy food,Acid Reflux,K21.9,WHO ICD-11 | ACG Guidelines | openFDA / RxNorm | NHP India
+dyspepsia acid reflux belching throat irritation,Acid Reflux,K21.9,WHO ICD-11 | ACG Guidelines | openFDA / RxNorm | NHP India
+postprandial heartburn sour taste globus sensation,Acid Reflux,K21.9,WHO ICD-11 | ACG Guidelines | openFDA / RxNorm | NHP India
+substernal burning relieved by antacids nocturnal reflux,Acid Reflux,K21.9,WHO ICD-11 | ACG Guidelines | openFDA / RxNorm | NHP India
+regurgitation of stomach acid heartburn chronic cough,Acid Reflux,K21.9,WHO ICD-11 | ACG Guidelines | openFDA / RxNorm | NHP India
+acid taste in mouth retrosternal burning chest discomfort,Acid Reflux,K21.9,WHO ICD-11 | ACG Guidelines | openFDA / RxNorm | NHP India
+chronic fatigue extreme pallor weakness lightheadedness,Anemia,D64.9,WHO ICD-11 | WHO EML | ICMR Guidelines | NHP India
+pale conjunctiva shortness of breath on exertion easy fatigability,Anemia,D64.9,WHO ICD-11 | WHO EML | ICMR Guidelines | NHP India
+low hemoglobin lethargy brittle nails cold extremities,Anemia,D64.9,WHO ICD-11 | WHO EML | ICMR Guidelines | NHP India
+dizziness on standing pale skin weakness chronic tiredness,Anemia,D64.9,WHO ICD-11 | WHO EML | ICMR Guidelines | NHP India
+unexplained fatigue spoon nails koilonychia exertional dyspnea,Anemia,D64.9,WHO ICD-11 | WHO EML | ICMR Guidelines | NHP India
+pallor of tongue and palms generalized weakness malaise,Anemia,D64.9,WHO ICD-11 | WHO EML | ICMR Guidelines | NHP India
+feeling constantly exhausted breathless climbing stairs pale skin,Anemia,D64.9,WHO ICD-11 | WHO EML | ICMR Guidelines | NHP India
+iron deficiency symptoms fatigue pale face tachycardia,Anemia,D64.9,WHO ICD-11 | WHO EML | ICMR Guidelines | NHP India
+severe lethargy dizziness pale mucous membranes,Anemia,D64.9,WHO ICD-11 | WHO EML | ICMR Guidelines | NHP India
+fatigability low energy pale skin cold hands,Anemia,D64.9,WHO ICD-11 | WHO EML | ICMR Guidelines | NHP India
+twisted ankle sudden swelling acute pain inability to walk,Ankle Sprain,S93.40,WHO ICD-11 | NICE Guidelines | AAOS | UCI Sports Medicine
+lateral ankle pain swelling bruising after stepping awkwardly,Ankle Sprain,S93.40,WHO ICD-11 | NICE Guidelines | AAOS | UCI Sports Medicine
+painful swollen ankle following inversion injury tenderness over lateral ligament,Ankle Sprain,S93.40,WHO ICD-11 | NICE Guidelines | AAOS | UCI Sports Medicine
+ankle edema ecchymosis severe pain with weight bearing,Ankle Sprain,S93.40,WHO ICD-11 | NICE Guidelines | AAOS | UCI Sports Medicine
+acute ankle sprain tenderness over anterior talofibular ligament,Ankle Sprain,S93.40,WHO ICD-11 | NICE Guidelines | AAOS | UCI Sports Medicine
+rolling ankle sudden sharp pain immediate swelling bruising,Ankle Sprain,S93.40,WHO ICD-11 | NICE Guidelines | AAOS | UCI Sports Medicine
+inability to bear weight on twisted ankle swelling tenderness,Ankle Sprain,S93.40,WHO ICD-11 | NICE Guidelines | AAOS | UCI Sports Medicine
+soft tissue injury ankle swelling localized tenderness,Ankle Sprain,S93.40,WHO ICD-11 | NICE Guidelines | AAOS | UCI Sports Medicine
+ankle pain after running sudden twist swelling,Ankle Sprain,S93.40,WHO ICD-11 | NICE Guidelines | AAOS | UCI Sports Medicine
+severe ankle tenderness bruising limited range of motion,Ankle Sprain,S93.40,WHO ICD-11 | NICE Guidelines | AAOS | UCI Sports Medicine
+excessive worry palpitations restlessness trembling feeling on edge,Anxiety,F41.9,WHO ICD-11 | NICE Guidelines | APA DSM-5 | PubMed
+constant nervousness muscle tension insomnia racing heartbeat,Anxiety,F41.9,WHO ICD-11 | NICE Guidelines | APA DSM-5 | PubMed
+generalized anxiety panic sensations rapid breathing diaphoresis,Anxiety,F41.9,WHO ICD-11 | NICE Guidelines | APA DSM-5 | PubMed
+fearful apprehension difficulty concentrating irritability tremors,Anxiety,F41.9,WHO ICD-11 | NICE Guidelines | APA DSM-5 | PubMed
+chronic restlessness sleep disturbances sweating rapid pulse,Anxiety,F41.9,WHO ICD-11 | NICE Guidelines | APA DSM-5 | PubMed
+sense of dread tachycardia shortness of breath non-cardiac panic,Anxiety,F41.9,WHO ICD-11 | NICE Guidelines | APA DSM-5 | PubMed
+uncontrollable anxious thoughts chest tightness sweating shaking,Anxiety,F41.9,WHO ICD-11 | NICE Guidelines | APA DSM-5 | PubMed
+somatic anxiety symptoms muscle stiffness tension headaches insomnia,Anxiety,F41.9,WHO ICD-11 | NICE Guidelines | APA DSM-5 | PubMed
+palpitations during stress trembling hands overwhelming nervousness,Anxiety,F41.9,WHO ICD-11 | NICE Guidelines | APA DSM-5 | PubMed
+inability to relax constant worry fatigue sleep disturbance,Anxiety,F41.9,WHO ICD-11 | NICE Guidelines | APA DSM-5 | PubMed
+expiratory wheezing shortness of breath nocturnal cough chest tightness,Asthma,J45.909,WHO ICD-11 | GINA Guidelines | openFDA / RxNorm | ICMR Guidelines
+acute bronchospasm wheeze difficulty exhaling dry cough,Asthma,J45.909,WHO ICD-11 | GINA Guidelines | openFDA / RxNorm | ICMR Guidelines
+dyspnea on exertion high pitched wheezing allergic triggers,Asthma,J45.909,WHO ICD-11 | GINA Guidelines | openFDA / RxNorm | ICMR Guidelines
+recurrent episodes of wheezing breathlessness tight chest,Asthma,J45.909,WHO ICD-11 | GINA Guidelines | openFDA / RxNorm | ICMR Guidelines
+nocturnal dyspnea coughing attacks whistling sound when breathing,Asthma,J45.909,WHO ICD-11 | GINA Guidelines | openFDA / RxNorm | ICMR Guidelines
+exercise induced wheezing shortness of breath chest restriction,Asthma,J45.909,WHO ICD-11 | GINA Guidelines | openFDA / RxNorm | ICMR Guidelines
+allergic asthma wheeze cold air trigger respiratory distress,Asthma,J45.909,WHO ICD-11 | GINA Guidelines | openFDA / RxNorm | ICMR Guidelines
+episodic breathlessness chest tightness dry cough at night,Asthma,J45.909,WHO ICD-11 | GINA Guidelines | openFDA / RxNorm | ICMR Guidelines
+bronchial hyperreactivity wheezing dyspnea relief with bronchodilator,Asthma,J45.909,WHO ICD-11 | GINA Guidelines | openFDA / RxNorm | ICMR Guidelines
+audible wheeze labored breathing night-time coughing fits,Asthma,J45.909,WHO ICD-11 | GINA Guidelines | openFDA / RxNorm | ICMR Guidelines
+sustained high grade fever with chills rigors toxic look,Bacterial Fever,A49.9 / R50.9,WHO ICD-11 | ICMR Guidelines | NHP India | openFDA
+high fever purulent cough productive yellow sputum severe fatigue,Bacterial Fever,A49.9 / R50.9,WHO ICD-11 | ICMR Guidelines | NHP India | openFDA
+persistent bacterial fever elevated white count body chills,Bacterial Fever,A49.9 / R50.9,WHO ICD-11 | ICMR Guidelines | NHP India | openFDA
+high spike temperature rigors localized infection pain,Bacterial Fever,A49.9 / R50.9,WHO ICD-11 | ICMR Guidelines | NHP India | openFDA
+fever with thick greenish phlegm chills body weakness,Bacterial Fever,A49.9 / R50.9,WHO ICD-11 | ICMR Guidelines | NHP India | openFDA
+fever not responding to paracetamol severe malaise chills,Bacterial Fever,A49.9 / R50.9,WHO ICD-11 | ICMR Guidelines | NHP India | openFDA
+acute bacterial infection high fever shivering sweating,Bacterial Fever,A49.9 / R50.9,WHO ICD-11 | ICMR Guidelines | NHP India | openFDA
+fever localized tissue tenderness inflammatory swelling,Bacterial Fever,A49.9 / R50.9,WHO ICD-11 | ICMR Guidelines | NHP India | openFDA
+high continuous fever chills throat pain with purulent exudate,Bacterial Fever,A49.9 / R50.9,WHO ICD-11 | ICMR Guidelines | NHP India | openFDA
+fever with burning micturition chills rigor systemic toxicity,Bacterial Fever,A49.9 / R50.9,WHO ICD-11 | ICMR Guidelines | NHP India | openFDA
+localized skin redness warmth swelling purulent drainage fever,Bacterial Infection,A49.9,WHO ICD-11 | ICMR Guidelines | WHO EML | openFDA / RxNorm
+acute bacterial tissue infection tenderness warmth pus discharge,Bacterial Infection,A49.9,WHO ICD-11 | ICMR Guidelines | WHO EML | openFDA / RxNorm
+folliculitis or cellulitis erythema throbbing pain localized heat,Bacterial Infection,A49.9,WHO ICD-11 | ICMR Guidelines | WHO EML | openFDA / RxNorm
+bacterial wound infection spreading redness edema tenderness,Bacterial Infection,A49.9,WHO ICD-11 | ICMR Guidelines | WHO EML | openFDA / RxNorm
+streptococcal or staphylococcal skin lesion painful pustules warmth,Bacterial Infection,A49.9,WHO ICD-11 | ICMR Guidelines | WHO EML | openFDA / RxNorm
+erythematous swollen lesion with purulent discharge systemic fever,Bacterial Infection,A49.9,WHO ICD-11 | ICMR Guidelines | WHO EML | openFDA / RxNorm
+infected skin ulcer tenderness local erythema pus,Bacterial Infection,A49.9,WHO ICD-11 | ICMR Guidelines | WHO EML | openFDA / RxNorm
+bacterial soft tissue infection heat swelling induration,Bacterial Infection,A49.9,WHO ICD-11 | ICMR Guidelines | WHO EML | openFDA / RxNorm
+painful erythematous tender area with yellowish discharge,Bacterial Infection,A49.9,WHO ICD-11 | ICMR Guidelines | WHO EML | openFDA / RxNorm
+cutaneous bacterial infection warmth edema purulent exudate,Bacterial Infection,A49.9,WHO ICD-11 | ICMR Guidelines | WHO EML | openFDA / RxNorm
+persistent productive cough thick mucus chest soreness mild fever,Bronchitis,J40,WHO ICD-11 | NICE Guidelines | CDC | openFDA
+acute bronchitis deep chesty cough yellow phlegm fatigue,Bronchitis,J40,WHO ICD-11 | NICE Guidelines | CDC | openFDA
+cough with sputum production substernal soreness low grade fever,Bronchitis,J40,WHO ICD-11 | NICE Guidelines | CDC | openFDA
+bronchial irritation coughing up green mucus shortness of breath,Bronchitis,J40,WHO ICD-11 | NICE Guidelines | CDC | openFDA
+hacking cough with phlegm chest tightness fatigue post-viral,Bronchitis,J40,WHO ICD-11 | NICE Guidelines | CDC | openFDA
+deep chest cough mucus production wheezing chest wall ache,Bronchitis,J40,WHO ICD-11 | NICE Guidelines | CDC | openFDA
+chesty cough lasting two weeks clear to yellow sputum fatigue,Bronchitis,J40,WHO ICD-11 | NICE Guidelines | CDC | openFDA
+productive cough rhonchi on breathing mild exertional dyspnea,Bronchitis,J40,WHO ICD-11 | NICE Guidelines | CDC | openFDA
+cough with colored mucus chest discomfort hoarseness,Bronchitis,J40,WHO ICD-11 | NICE Guidelines | CDC | openFDA
+acute cough bronchial congestion mucus fatigue,Bronchitis,J40,WHO ICD-11 | NICE Guidelines | CDC | openFDA
+numbness and tingling in thumb index and middle fingers nocturnal pain,Carpal Tunnel Syndrome,G56.00,WHO ICD-11 | AAOS | NICE Guidelines
+median nerve compression hand paresthesia dropping objects weak grip,Carpal Tunnel Syndrome,G56.00,WHO ICD-11 | AAOS | NICE Guidelines
+pins and needles in hand worse at night shaking hand for relief,Carpal Tunnel Syndrome,G56.00,WHO ICD-11 | AAOS | NICE Guidelines
+carpal tunnel pain tingling radial three digits morning stiffness,Carpal Tunnel Syndrome,G56.00,WHO ICD-11 | AAOS | NICE Guidelines
+wrist pain radiating to hand numbness in palmar aspect of digits 1-3,Carpal Tunnel Syndrome,G56.00,WHO ICD-11 | AAOS | NICE Guidelines
+hand numbness clumsiness with buttoning shirt nighttime tingling,Carpal Tunnel Syndrome,G56.00,WHO ICD-11 | AAOS | NICE Guidelines
+burning pain and numbness in median nerve distribution positive Phalen sign,Carpal Tunnel Syndrome,G56.00,WHO ICD-11 | AAOS | NICE Guidelines
+wrist aching numbness in fingers when driving or typing,Carpal Tunnel Syndrome,G56.00,WHO ICD-11 | AAOS | NICE Guidelines
+hand paresthesia thenar atrophy weakness grasping objects,Carpal Tunnel Syndrome,G56.00,WHO ICD-11 | AAOS | NICE Guidelines
+wrist pain tingling in fingers worse during computer work,Carpal Tunnel Syndrome,G56.00,WHO ICD-11 | AAOS | NICE Guidelines
+excruciating sharp pain around one eye tearing rhinorrhea restlessness,Cluster Headache,G44.009,WHO ICD-11 | ICHD-3 | AHS Guidelines
+severe unilateral periorbital piercing pain red watery eye drooping eyelid,Cluster Headache,G44.009,WHO ICD-11 | ICHD-3 | AHS Guidelines
+cluster headache attack strictly one-sided boring eye pain nasal blockage,Cluster Headache,G44.009,WHO ICD-11 | ICHD-3 | AHS Guidelines
+intense stabbing headache behind right eye facial sweating pacing floor,Cluster Headache,G44.009,WHO ICD-11 | ICHD-3 | AHS Guidelines
+unilateral orbital pain autonomic features conjunctival injection lacrimation,Cluster Headache,G44.009,WHO ICD-11 | ICHD-3 | AHS Guidelines
+knife-like headache in eye socket lasting 45 minutes agitation,Cluster Headache,G44.009,WHO ICD-11 | ICHD-3 | AHS Guidelines
+severe one-sided ocular pain rhinorrhea eyelid edema cluster periodicity,Cluster Headache,G44.009,WHO ICD-11 | ICHD-3 | AHS Guidelines
+extreme retro-orbital pain nocturnal awakening cannot stay still,Cluster Headache,G44.009,WHO ICD-11 | ICHD-3 | AHS Guidelines
+stabbing unilateral eye headache conjunctival redness nasal drip,Cluster Headache,G44.009,WHO ICD-11 | ICHD-3 | AHS Guidelines
+drilling pain around one eye lacrimation nasal congestion,Cluster Headache,G44.009,WHO ICD-11 | ICHD-3 | AHS Guidelines
+runny nose frequent sneezing scratchy sore throat mild congestion,Common Cold,J00,WHO ICD-11 | CDC | NICE Guidelines | NHP India
+rhinorrhea nasal stuffiness mild tiredness sneezing clear discharge,Common Cold,J00,WHO ICD-11 | CDC | NICE Guidelines | NHP India
+upper respiratory cold symptoms sore throat sniffling low fever,Common Cold,J00,WHO ICD-11 | CDC | NICE Guidelines | NHP India
+nasal obstruction runny nose mild headache sneezing watery eyes,Common Cold,J00,WHO ICD-11 | CDC | NICE Guidelines | NHP India
+scratchy throat clear nasal discharge sneezing malaise,Common Cold,J00,WHO ICD-11 | CDC | NICE Guidelines | NHP India
+head cold blocked nose sneezing mild dry cough fatigue,Common Cold,J00,WHO ICD-11 | CDC | NICE Guidelines | NHP India
+runny nose congested sinuses sneezing mild throat irritation,Common Cold,J00,WHO ICD-11 | CDC | NICE Guidelines | NHP India
+acute viral rhinitis sneezing runny nose mild body aches,Common Cold,J00,WHO ICD-11 | CDC | NICE Guidelines | NHP India
+nasal dripping sneezing itchy throat mild lethargy,Common Cold,J00,WHO ICD-11 | CDC | NICE Guidelines | NHP India
+congested nostrils runny nose occasional sneeze scratchy throat,Common Cold,J00,WHO ICD-11 | CDC | NICE Guidelines | NHP India
+red irritated eye yellowish discharge eyelids stuck together morning,Conjunctivitis,H10.9,WHO ICD-11 | AAO Guidelines | openFDA / RxNorm
+pink eye conjunctival injection gritty foreign body sensation tearing,Conjunctivitis,H10.9,WHO ICD-11 | AAO Guidelines | openFDA / RxNorm
+itching burning red eyes watery to purulent discharge crusting,Conjunctivitis,H10.9,WHO ICD-11 | AAO Guidelines | openFDA / RxNorm
+unilateral or bilateral conjunctivitis red sclera swollen lids,Conjunctivitis,H10.9,WHO ICD-11 | AAO Guidelines | openFDA / RxNorm
+eye redness crusty eyelashes on waking mild stinging photophobia,Conjunctivitis,H10.9,WHO ICD-11 | AAO Guidelines | openFDA / RxNorm
+pink eye symptoms burning itching eye discharge tearing,Conjunctivitis,H10.9,WHO ICD-11 | AAO Guidelines | openFDA / RxNorm
+bloodshot eyes crusting morning mucus discharge gritty sensation,Conjunctivitis,H10.9,WHO ICD-11 | AAO Guidelines | openFDA / RxNorm
+allergic or bacterial conjunctivitis redness swelling itching,Conjunctivitis,H10.9,WHO ICD-11 | AAO Guidelines | openFDA / RxNorm
+red eye with yellowish gooey discharge matting of lashes,Conjunctivitis,H10.9,WHO ICD-11 | AAO Guidelines | openFDA / RxNorm
+inflamed red conjunctiva watery eyes crusting lid irritation,Conjunctivitis,H10.9,WHO ICD-11 | AAO Guidelines | openFDA / RxNorm
+hard dry stools straining during defecation bowel movement every 4 days,Constipation,K59.00,WHO ICD-11 | AGA Guidelines | NHP India | openFDA
+chronic constipation abdominal bloating difficulty passing stool,Constipation,K59.00,WHO ICD-11 | AGA Guidelines | NHP India | openFDA
+infrequent bowel movements painful defecation sensation of blockage,Constipation,K59.00,WHO ICD-11 | AGA Guidelines | NHP India | openFDA
+straining at stool lumpy hard bowel movements lower abdominal discomfort,Constipation,K59.00,WHO ICD-11 | AGA Guidelines | NHP India | openFDA
+less than three bowel movements per week fullness bloating,Constipation,K59.00,WHO ICD-11 | AGA Guidelines | NHP India | openFDA
+hard pellet-like stools tenesmus abdominal distension,Constipation,K59.00,WHO ICD-11 | AGA Guidelines | NHP India | openFDA
+severe straining hard stool incomplete evacuation bloating,Constipation,K59.00,WHO ICD-11 | AGA Guidelines | NHP India | openFDA
+constipation sensation of rectal fullness sluggish bowels,Constipation,K59.00,WHO ICD-11 | AGA Guidelines | NHP India | openFDA
+infrequent hard stools cramps abdominal heaviness,Constipation,K59.00,WHO ICD-11 | AGA Guidelines | NHP India | openFDA
+difficulty emptying bowels hard dry stool abdominal tightness,Constipation,K59.00,WHO ICD-11 | AGA Guidelines | NHP India | openFDA
+localized sharp chest wall pain tender when pressing on rib cartilage,Costochondritis,M94.0,WHO ICD-11 | AAFP Guidelines | Mayo Clinic Guidelines
+anterior chest pain worsened by deep inhalation and torso twisting tenderness to touch,Costochondritis,M94.0,WHO ICD-11 | AAFP Guidelines | Mayo Clinic Guidelines
+sharp aching pain at sternum rib junction reproducible on palpation,Costochondritis,M94.0,WHO ICD-11 | AAFP Guidelines | Mayo Clinic Guidelines
+costochondral tenderness sharp chest discomfort worse on coughing,Costochondritis,M94.0,WHO ICD-11 | AAFP Guidelines | Mayo Clinic Guidelines
+chest wall pain tenderness over costosternal joints no arm radiation,Costochondritis,M94.0,WHO ICD-11 | AAFP Guidelines | Mayo Clinic Guidelines
+stabbing chest pain localized over left ribs tender to direct pressure,Costochondritis,M94.0,WHO ICD-11 | AAFP Guidelines | Mayo Clinic Guidelines
+rib cage soreness sharp pain when taking deep breaths tender chest bone,Costochondritis,M94.0,WHO ICD-11 | AAFP Guidelines | Mayo Clinic Guidelines
+musculoskeletal chest wall pain reproducible on cartilage palpation,Costochondritis,M94.0,WHO ICD-11 | AAFP Guidelines | Mayo Clinic Guidelines
+sharp focal chest pain exacerbated by arm movement and pressure on sternum,Costochondritis,M94.0,WHO ICD-11 | AAFP Guidelines | Mayo Clinic Guidelines
+anterior chest tenderness rib cartilage inflammation sharp pain,Costochondritis,M94.0,WHO ICD-11 | AAFP Guidelines | Mayo Clinic Guidelines
+high sudden fever severe eye socket retro-orbital pain intense joint ache rash,Dengue Fever,A90,WHO ICD-11 | WHO GHO | ICMR Guidelines | NHP India
+breakbone fever severe myalgia high temperature petechial rash thrombocytopenia,Dengue Fever,A90,WHO ICD-11 | WHO GHO | ICMR Guidelines | NHP India
+sudden high fever retro-orbital headache generalized bone pain maculopapular rash,Dengue Fever,A90,WHO ICD-11 | WHO GHO | ICMR Guidelines | NHP India
+dengue symptoms high fever severe arthralgia gum bleeding tendencies rash,Dengue Fever,A90,WHO ICD-11 | WHO GHO | ICMR Guidelines | NHP India
+acute high grade fever backache retro-ocular pain widespread skin flush,Dengue Fever,A90,WHO ICD-11 | WHO GHO | ICMR Guidelines | NHP India
+severe body aches breakbone fever vomiting skin petechiae high temperature,Dengue Fever,A90,WHO ICD-11 | WHO GHO | ICMR Guidelines | NHP India
+high fever retro-orbital pain platelet drop skin rash fatigue,Dengue Fever,A90,WHO ICD-11 | WHO GHO | ICMR Guidelines | NHP India
+dengue fever classical presentation intense joint pain high fever rash,Dengue Fever,A90,WHO ICD-11 | WHO GHO | ICMR Guidelines | NHP India
+sudden onset high fever retro-orbital pain severe myalgia skin redness,Dengue Fever,A90,WHO ICD-11 | WHO GHO | ICMR Guidelines | NHP India
+breakbone pain high fever vomiting petechial spots extreme fatigue,Dengue Fever,A90,WHO ICD-11 | WHO GHO | ICMR Guidelines | NHP India
+excessive thirst frequent urination rapid unexplained weight loss extreme fatigue,Diabetes Type 1,E10.9,WHO ICD-11 | ADA Standards of Care | ISPAD | ICMR
+polyuria polydipsia high blood sugar ketone breath young patient,Diabetes Type 1,E10.9,WHO ICD-11 | ADA Standards of Care | ISPAD | ICMR
+insulin deficiency severe thirst bedwetting rapid weight loss weakness,Diabetes Type 1,E10.9,WHO ICD-11 | ADA Standards of Care | ISPAD | ICMR
+type 1 diabetes high ketones constant thirst urination fatigue,Diabetes Type 1,E10.9,WHO ICD-11 | ADA Standards of Care | ISPAD | ICMR
+rapid weight loss extreme hunger insatiable thirst frequent urination,Diabetes Type 1,E10.9,WHO ICD-11 | ADA Standards of Care | ISPAD | ICMR
+high blood glucose polyuria polydipsia lethargy vomiting tendency,Diabetes Type 1,E10.9,WHO ICD-11 | ADA Standards of Care | ISPAD | ICMR
+excessive thirst frequent night urination fatigue unexplained weight loss,Diabetes Type 1,E10.9,WHO ICD-11 | ADA Standards of Care | ISPAD | ICMR
+juvenile diabetes onset extreme thirst polyuria weight drop weakness,Diabetes Type 1,E10.9,WHO ICD-11 | ADA Standards of Care | ISPAD | ICMR
+polyuria polydipsia polyphagia weight loss high fasting glucose,Diabetes Type 1,E10.9,WHO ICD-11 | ADA Standards of Care | ISPAD | ICMR
+severe hyperglycemia unquenchable thirst frequent urination tiredness,Diabetes Type 1,E10.9,WHO ICD-11 | ADA Standards of Care | ISPAD | ICMR
+hyperglycemia frequent urination excessive thirst chronic fatigue blurred vision,Diabetes Type 2,E11.9,WHO ICD-11 | ADA Guidelines | ICMR Guidelines | openFDA / RxNorm
+polyuria polydipsia elevated HbA1c slow healing cuts tingling feet,Diabetes Type 2,E11.9,WHO ICD-11 | ADA Guidelines | ICMR Guidelines | openFDA / RxNorm
+insulin resistance high fasting glucose increased hunger tired all the time,Diabetes Type 2,E11.9,WHO ICD-11 | ADA Guidelines | ICMR Guidelines | openFDA / RxNorm
+high blood sugar frequent night urination thirst sluggishness,Diabetes Type 2,E11.9,WHO ICD-11 | ADA Guidelines | ICMR Guidelines | openFDA / RxNorm
+type 2 diabetes symptoms high random glucose blurred vision fatigue,Diabetes Type 2,E11.9,WHO ICD-11 | ADA Guidelines | ICMR Guidelines | openFDA / RxNorm
+persistent thirst frequent urination tiredness elevated blood sugar levels,Diabetes Type 2,E11.9,WHO ICD-11 | ADA Guidelines | ICMR Guidelines | openFDA / RxNorm
+hyperglycemia polyuria polydipsia weight fluctuations fatigue,Diabetes Type 2,E11.9,WHO ICD-11 | ADA Guidelines | ICMR Guidelines | openFDA / RxNorm
+metabolic disorder elevated glucose chronic thirst lethargy,Diabetes Type 2,E11.9,WHO ICD-11 | ADA Guidelines | ICMR Guidelines | openFDA / RxNorm
+high fasting blood sugar frequent urination blurred eyesight,Diabetes Type 2,E11.9,WHO ICD-11 | ADA Guidelines | ICMR Guidelines | openFDA / RxNorm
+elevated HbA1c excessive thirst fatigue slow wound healing,Diabetes Type 2,E11.9,WHO ICD-11 | ADA Guidelines | ICMR Guidelines | openFDA / RxNorm
+sharp ear pain feeling of fullness muffled hearing fever irritability,Ear Infection,H66.90,WHO ICD-11 | AAP Guidelines | NICE Guidelines | openFDA
+acute otitis media throbbing otalgia fluid draining from ear canal,Ear Infection,H66.90,WHO ICD-11 | AAP Guidelines | NICE Guidelines | openFDA
+earache hearing difficulty fever tugging at ear post upper respiratory infection,Ear Infection,H66.90,WHO ICD-11 | AAP Guidelines | NICE Guidelines | openFDA
+middle ear infection severe ear pain hearing loss yellow discharge,Ear Infection,H66.90,WHO ICD-11 | AAP Guidelines | NICE Guidelines | openFDA
+otalgia ear canal tenderness muffled sound sensation fever,Ear Infection,H66.90,WHO ICD-11 | AAP Guidelines | NICE Guidelines | openFDA
+painful ear pressure reduced auditory acuity fever fluid in ear,Ear Infection,H66.90,WHO ICD-11 | AAP Guidelines | NICE Guidelines | openFDA
+severe earache bulging eardrum tenderness fever drainage,Ear Infection,H66.90,WHO ICD-11 | AAP Guidelines | NICE Guidelines | openFDA
+ear infection throbbing ear pain muffled hearing ear fullness,Ear Infection,H66.90,WHO ICD-11 | AAP Guidelines | NICE Guidelines | openFDA
+acute ear pain fever yellowish fluid drainage ear discomfort,Ear Infection,H66.90,WHO ICD-11 | AAP Guidelines | NICE Guidelines | openFDA
+pain in ear canal hearing reduction fullness fever,Ear Infection,H66.90,WHO ICD-11 | AAP Guidelines | NICE Guidelines | openFDA
+burning pain in upper stomach nausea bloating early satiety after eating,Gastritis,K29.70,WHO ICD-11 | ACG Guidelines | NHP India | openFDA
+epigastric burning sensation stomach ache after spicy food nausea,Gastritis,K29.70,WHO ICD-11 | ACG Guidelines | NHP India | openFDA
+acute gastritis stomach inflammation upper abdominal ache belching,Gastritis,K29.70,WHO ICD-11 | ACG Guidelines | NHP India | openFDA
+gnawing stomach pain vomiting tendency bloating loss of appetite,Gastritis,K29.70,WHO ICD-11 | ACG Guidelines | NHP India | openFDA
+burning epigastric discomfort nausea acid irritation,Gastritis,K29.70,WHO ICD-11 | ACG Guidelines | NHP India | openFDA
+upper abdominal burning feeling full quickly stomach ache nausea,Gastritis,K29.70,WHO ICD-11 | ACG Guidelines | NHP India | openFDA
+gastric irritation burning sensation upper abdomen indigestion,Gastritis,K29.70,WHO ICD-11 | ACG Guidelines | NHP India | openFDA
+stomach ache burning sensation nausea fullness after small meal,Gastritis,K29.70,WHO ICD-11 | ACG Guidelines | NHP India | openFDA
+epigastric tenderness burning stomach pain sour belching,Gastritis,K29.70,WHO ICD-11 | ACG Guidelines | NHP India | openFDA
+gastritis symptoms upper stomach burning nausea abdominal discomfort,Gastritis,K29.70,WHO ICD-11 | ACG Guidelines | NHP India | openFDA
+watery diarrhea multiple loose stools vomiting abdominal cramping fever,Gastroenteritis,A09,WHO ICD-11 | IDSA Guidelines | ICMR Guidelines | WHO EML
+stomach flu frequent loose stools nausea vomiting dehydration signs,Gastroenteritis,A09,WHO ICD-11 | IDSA Guidelines | ICMR Guidelines | WHO EML
+acute gastroenteritis severe stomach cramps watery stools fever weakness,Gastroenteritis,A09,WHO ICD-11 | IDSA Guidelines | ICMR Guidelines | WHO EML
+food poisoning symptoms repeated vomiting watery diarrhea abdominal pain,Gastroenteritis,A09,WHO ICD-11 | IDSA Guidelines | ICMR Guidelines | WHO EML
+loose watery bowel movements persistent vomiting cramps dry mouth,Gastroenteritis,A09,WHO ICD-11 | IDSA Guidelines | ICMR Guidelines | WHO EML
+infectious diarrhea vomiting low grade fever generalized stomach cramps,Gastroenteritis,A09,WHO ICD-11 | IDSA Guidelines | ICMR Guidelines | WHO EML
+frequent watery stools dehydration abdominal spasms nausea,Gastroenteritis,A09,WHO ICD-11 | IDSA Guidelines | ICMR Guidelines | WHO EML
+acute diarrhea vomiting thirst weakness stomach cramping,Gastroenteritis,A09,WHO ICD-11 | IDSA Guidelines | ICMR Guidelines | WHO EML
+gastroenteritis multiple episodes of vomiting and loose motions,Gastroenteritis,A09,WHO ICD-11 | IDSA Guidelines | ICMR Guidelines | WHO EML
+watery stools vomiting abdominal pain fatigue dehydration,Gastroenteritis,A09,WHO ICD-11 | IDSA Guidelines | ICMR Guidelines | WHO EML
+bright red blood on toilet paper anal itching painful swelling during defecation,Haemorrhoids,K64.9,WHO ICD-11 | ASCRS Guidelines | NHP India | openFDA
+piles symptoms painless bright rectal bleeding perianal discomfort,Haemorrhoids,K64.9,WHO ICD-11 | ASCRS Guidelines | NHP India | openFDA
+swollen painful lump near anus itching bleeding with hard stools,Haemorrhoids,K64.9,WHO ICD-11 | ASCRS Guidelines | NHP India | openFDA
+internal external hemorrhoids anal pain irritation blood streaks in stool,Haemorrhoids,K64.9,WHO ICD-11 | ASCRS Guidelines | NHP India | openFDA
+bleeding per rectum during bowel movement perianal lump itchiness,Haemorrhoids,K64.9,WHO ICD-11 | ASCRS Guidelines | NHP India | openFDA
+painful defecation bright red bleeding anal lump discomfort sitting,Haemorrhoids,K64.9,WHO ICD-11 | ASCRS Guidelines | NHP India | openFDA
+haemorrhoids anal itchiness bright blood in stool swelling,Haemorrhoids,K64.9,WHO ICD-11 | ASCRS Guidelines | NHP India | openFDA
+piles discomfort bleeding after passing hard stool anal lump,Haemorrhoids,K64.9,WHO ICD-11 | ASCRS Guidelines | NHP India | openFDA
+perianal pain itching bright red rectal bleeding swelling,Haemorrhoids,K64.9,WHO ICD-11 | ASCRS Guidelines | NHP India | openFDA
+rectal bleeding bright red blood drops anal burning sensation,Haemorrhoids,K64.9,WHO ICD-11 | ASCRS Guidelines | NHP India | openFDA
+elevated blood pressure readings occipital morning headache dizziness palpitations,Hypertension,I10,WHO ICD-11 | ACC/AHA Guidelines | ICMR Guidelines | openFDA / RxNorm
+high systolic diastolic pressure readings lightheadedness throbbing headache,Hypertension,I10,WHO ICD-11 | ACC/AHA Guidelines | ICMR Guidelines | openFDA / RxNorm
+hypertension symptoms elevated blood pressure blurred vision buzzing in ears,Hypertension,I10,WHO ICD-11 | ACC/AHA Guidelines | ICMR Guidelines | openFDA / RxNorm
+persistently high blood pressure morning head ache dizziness,Hypertension,I10,WHO ICD-11 | ACC/AHA Guidelines | ICMR Guidelines | openFDA / RxNorm
+essential hypertension blood pressure above normal range headache neck stiffness,Hypertension,I10,WHO ICD-11 | ACC/AHA Guidelines | ICMR Guidelines | openFDA / RxNorm
+high blood pressure numbers dizziness pounding in chest morning headache,Hypertension,I10,WHO ICD-11 | ACC/AHA Guidelines | ICMR Guidelines | openFDA / RxNorm
+hypertensive readings elevated BP lightheadedness fatigue palpitations,Hypertension,I10,WHO ICD-11 | ACC/AHA Guidelines | ICMR Guidelines | openFDA / RxNorm
+blood pressure spike throbbing headache dizziness blurred vision,Hypertension,I10,WHO ICD-11 | ACC/AHA Guidelines | ICMR Guidelines | openFDA / RxNorm
+high blood pressure recorded at clinic dizziness occipital ache,Hypertension,I10,WHO ICD-11 | ACC/AHA Guidelines | ICMR Guidelines | openFDA / RxNorm
+hypertension elevated readings headache tinnitus mild chest pounding,Hypertension,I10,WHO ICD-11 | ACC/AHA Guidelines | ICMR Guidelines | openFDA / RxNorm
+rapid weight loss despite good appetite heat intolerance hand tremors palpitations,Hyperthyroidism,E05.90,WHO ICD-11 | ATA Guidelines | openFDA / RxNorm
+overactive thyroid tachycardia excessive sweating nervousness insomnia diarrhea,Hyperthyroidism,E05.90,WHO ICD-11 | ATA Guidelines | openFDA / RxNorm
+hyperthyroid symptoms fine tremors rapid pulse heat sensitivity weight drop,Hyperthyroidism,E05.90,WHO ICD-11 | ATA Guidelines | openFDA / RxNorm
+palpitations resting tachycardia sweating trembling hands anxiety,Hyperthyroidism,E05.90,WHO ICD-11 | ATA Guidelines | openFDA / RxNorm
+unintentional weight loss heat intolerance jitteriness heart racing,Hyperthyroidism,E05.90,WHO ICD-11 | ATA Guidelines | openFDA / RxNorm
+thyrotoxicosis symptoms rapid heartbeat fine hand tremors nervousness,Hyperthyroidism,E05.90,WHO ICD-11 | ATA Guidelines | openFDA / RxNorm
+high thyroid levels heart pounding heat intolerance weight loss,Hyperthyroidism,E05.90,WHO ICD-11 | ATA Guidelines | openFDA / RxNorm
+excessive sweating fast heart rate trembling fingers weight loss,Hyperthyroidism,E05.90,WHO ICD-11 | ATA Guidelines | openFDA / RxNorm
+heat sensitivity nervousness tachycardia hand tremor sleep issues,Hyperthyroidism,E05.90,WHO ICD-11 | ATA Guidelines | openFDA / RxNorm
+rapid pulse heat intolerance weight drop palpitations anxious feeling,Hyperthyroidism,E05.90,WHO ICD-11 | ATA Guidelines | openFDA / RxNorm
+unexplained weight gain extreme cold intolerance chronic fatigue dry skin constipation,Hypothyroidism,E03.9,WHO ICD-11 | ATA Guidelines | ICMR Guidelines | openFDA / RxNorm
+underactive thyroid sluggishness puffy face hair loss muscle weakness,Hypothyroidism,E03.9,WHO ICD-11 | ATA Guidelines | ICMR Guidelines | openFDA / RxNorm
+hypothyroid symptoms high TSH cold sensitivity slow heart rate lethargy,Hypothyroidism,E03.9,WHO ICD-11 | ATA Guidelines | ICMR Guidelines | openFDA / RxNorm
+weight gain despite low appetite severe fatigue dry coarse skin brittle nails,Hypothyroidism,E03.9,WHO ICD-11 | ATA Guidelines | ICMR Guidelines | openFDA / RxNorm
+feeling constantly cold fatigue constipation facial puffiness hair thinning,Hypothyroidism,E03.9,WHO ICD-11 | ATA Guidelines | ICMR Guidelines | openFDA / RxNorm
+low thyroid levels weight gain sluggish feeling heavy periods dry skin,Hypothyroidism,E03.9,WHO ICD-11 | ATA Guidelines | ICMR Guidelines | openFDA / RxNorm
+cold intolerance extreme tiredness constipation puffy eyes weight gain,Hypothyroidism,E03.9,WHO ICD-11 | ATA Guidelines | ICMR Guidelines | openFDA / RxNorm
+sluggish metabolism dry skin chronic fatigue cold hands and feet,Hypothyroidism,E03.9,WHO ICD-11 | ATA Guidelines | ICMR Guidelines | openFDA / RxNorm
+fatigue weight gain cold intolerance hoarse voice dry brittle hair,Hypothyroidism,E03.9,WHO ICD-11 | ATA Guidelines | ICMR Guidelines | openFDA / RxNorm
+underactive thyroid chronic tiredness constipation cold intolerance,Hypothyroidism,E03.9,WHO ICD-11 | ATA Guidelines | ICMR Guidelines | openFDA / RxNorm
+sudden onset high fever severe body aches chills exhaustion dry cough,Influenza,J11.1,WHO ICD-11 | CDC | WHO EML | ICMR Guidelines
+flu symptoms high temperature generalized muscle pain sore throat weakness,Influenza,J11.1,WHO ICD-11 | CDC | WHO EML | ICMR Guidelines
+influenza abrupt fever severe myalgia headache dry cough shivers,Influenza,J11.1,WHO ICD-11 | CDC | WHO EML | ICMR Guidelines
+sudden high fever body ache fatigue headache nasal congestion sore throat,Influenza,J11.1,WHO ICD-11 | CDC | WHO EML | ICMR Guidelines
+flu-like illness intense muscle ache fever chills prostration cough,Influenza,J11.1,WHO ICD-11 | CDC | WHO EML | ICMR Guidelines
+acute viral flu high fever severe generalized myalgia dry hacking cough,Influenza,J11.1,WHO ICD-11 | CDC | WHO EML | ICMR Guidelines
+fever spiking quickly deep muscle aches weakness dry cough shivering,Influenza,J11.1,WHO ICD-11 | CDC | WHO EML | ICMR Guidelines
+influenza presentation abrupt fever chills severe joint and muscle ache,Influenza,J11.1,WHO ICD-11 | CDC | WHO EML | ICMR Guidelines
+high fever body aches extreme exhaustion headache throat irritation,Influenza,J11.1,WHO ICD-11 | CDC | WHO EML | ICMR Guidelines
+sudden fever chills whole body hurting severe fatigue dry cough,Influenza,J11.1,WHO ICD-11 | CDC | WHO EML | ICMR Guidelines
+difficulty falling asleep frequent awakenings during night non-restorative sleep,Insomnia,G47.00,WHO ICD-11 | AASM Guidelines | openFDA / RxNorm
+chronic sleeplessness lying awake for hours daytime fatigue irritability,Insomnia,G47.00,WHO ICD-11 | AASM Guidelines | openFDA / RxNorm
+insomnia unable to stay asleep early morning waking daytime drowsiness,Insomnia,G47.00,WHO ICD-11 | AASM Guidelines | openFDA / RxNorm
+sleep onset insomnia racing thoughts at bedtime daytime exhaustion,Insomnia,G47.00,WHO ICD-11 | AASM Guidelines | openFDA / RxNorm
+disturbed sleep pattern taking hours to sleep fatigue poor concentration,Insomnia,G47.00,WHO ICD-11 | AASM Guidelines | openFDA / RxNorm
+inability to sleep tossing and turning feeling tired on waking morning headache,Insomnia,G47.00,WHO ICD-11 | AASM Guidelines | openFDA / RxNorm
+chronic sleep disturbance nocturnal waking unrefreshing sleep fatigue,Insomnia,G47.00,WHO ICD-11 | AASM Guidelines | openFDA / RxNorm
+insomnia symptoms trouble falling asleep daytime fatigue mood changes,Insomnia,G47.00,WHO ICD-11 | AASM Guidelines | openFDA / RxNorm
+severe sleep deprivation difficulty initiating sleep waking exhausted,Insomnia,G47.00,WHO ICD-11 | AASM Guidelines | openFDA / RxNorm
+poor sleep quality frequent awakenings daytime sluggishness,Insomnia,G47.00,WHO ICD-11 | AASM Guidelines | openFDA / RxNorm
+abdominal cramps relieved by bowel movements alternating diarrhea constipation bloating,Irritable Bowel Syndrome,K58.9,WHO ICD-11 | ACG Guidelines | Rome IV Criteria | openFDA
+IBS symptoms recurrent abdominal pain distension changes in stool consistency,Irritable Bowel Syndrome,K58.9,WHO ICD-11 | ACG Guidelines | Rome IV Criteria | openFDA
+cramping lower abdominal pain gas bloating alternating loose stools hard stools,Irritable Bowel Syndrome,K58.9,WHO ICD-11 | ACG Guidelines | Rome IV Criteria | openFDA
+irritable bowel abdominal discomfort relieved after defecation excess flatulence,Irritable Bowel Syndrome,K58.9,WHO ICD-11 | ACG Guidelines | Rome IV Criteria | openFDA
+chronic abdominal bloating cramps erratic bowel habits diarrhea and constipation,Irritable Bowel Syndrome,K58.9,WHO ICD-11 | ACG Guidelines | Rome IV Criteria | openFDA
+spasmodic abdominal pain bloating mucus in stool irregular bowel movements,Irritable Bowel Syndrome,K58.9,WHO ICD-11 | ACG Guidelines | Rome IV Criteria | openFDA
+stomach cramps bloating stool frequency changes stress trigger,Irritable Bowel Syndrome,K58.9,WHO ICD-11 | ACG Guidelines | Rome IV Criteria | openFDA
+functional bowel symptoms lower belly pain alternating loose and hard stools,Irritable Bowel Syndrome,K58.9,WHO ICD-11 | ACG Guidelines | Rome IV Criteria | openFDA
+abdominal discomfort gas distension relief with defecation,Irritable Bowel Syndrome,K58.9,WHO ICD-11 | ACG Guidelines | Rome IV Criteria | openFDA
+IBS flare up cramping bloating irregular bowel movements,Irritable Bowel Syndrome,K58.9,WHO ICD-11 | ACG Guidelines | Rome IV Criteria | openFDA
+aching knee pain joint stiffness worse climbing stairs crepitus clicking,Knee Pain,M25.569,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+knee joint pain swelling difficulty bending knee stiffness after resting,Knee Pain,M25.569,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+patellofemoral pain knee soreness walking downhill stiffness localized swelling,Knee Pain,M25.569,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+painful knee joint crackling sound when bending stiffness on standing,Knee Pain,M25.569,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+chronic knee ache stiffness limited flexibility pain with weight bearing,Knee Pain,M25.569,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+anterior knee pain swelling difficulty kneeling tenderness around joint line,Knee Pain,M25.569,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+knee stiffness on waking aching joint pain aggravated by long walking,Knee Pain,M25.569,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+knee discomfort swelling clicking sensation stiffness stairs difficulty,Knee Pain,M25.569,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+bilateral or unilateral knee pain joint effusion stiffness crepitus,Knee Pain,M25.569,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+aching knee joint tenderness swelling discomfort bending leg,Knee Pain,M25.569,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+dull aching lower back pain muscle spasms stiffness aggravated by bending,Lower Back Pain,M54.50,WHO ICD-11 | NICE Guidelines | ACP Guidelines | NHP India
+lumbar strain stiffness difficulty standing up straight after heavy lifting,Lower Back Pain,M54.50,WHO ICD-11 | NICE Guidelines | ACP Guidelines | NHP India
+acute lower back ache muscle tightness localized lumbosacral discomfort,Lower Back Pain,M54.50,WHO ICD-11 | NICE Guidelines | ACP Guidelines | NHP India
+lumbago pain worsening with prolonged sitting or forward flexion stiffness,Lower Back Pain,M54.50,WHO ICD-11 | NICE Guidelines | ACP Guidelines | NHP India
+lower back soreness muscle tension restricted movement no leg weakness,Lower Back Pain,M54.50,WHO ICD-11 | NICE Guidelines | ACP Guidelines | NHP India
+lumbar muscle spasm aching lower spine stiffness upon waking,Lower Back Pain,M54.50,WHO ICD-11 | NICE Guidelines | ACP Guidelines | NHP India
+back pain in lumbar region worse with heavy lifting muscle stiffness,Lower Back Pain,M54.50,WHO ICD-11 | NICE Guidelines | ACP Guidelines | NHP India
+mechanical lower back pain aching stiffness eased by lying down,Lower Back Pain,M54.50,WHO ICD-11 | NICE Guidelines | ACP Guidelines | NHP India
+lumbosacral pain muscular tightness difficulty bending forward,Lower Back Pain,M54.50,WHO ICD-11 | NICE Guidelines | ACP Guidelines | NHP India
+lower back ache tightness in lumbar muscles restricted movement,Lower Back Pain,M54.50,WHO ICD-11 | NICE Guidelines | ACP Guidelines | NHP India
+cyclical fever shivering with severe chills profuse sweating headache body aches,Malaria,B54,WHO ICD-11 | WHO GHO | ICMR Guidelines | NHP India
+paroxysmal fever rigors cold stage followed by hot stage and heavy sweating,Malaria,B54,WHO ICD-11 | WHO GHO | ICMR Guidelines | NHP India
+malaria symptoms high spiking temperature shaking chills vomiting profuse sweat,Malaria,B54,WHO ICD-11 | WHO GHO | ICMR Guidelines | NHP India
+cyclical high fever every other day shivering sweating fatigue headache,Malaria,B54,WHO ICD-11 | WHO GHO | ICMR Guidelines | NHP India
+intermittent fever severe chills teeth chattering profuse diaphoresis malaise,Malaria,B54,WHO ICD-11 | WHO GHO | ICMR Guidelines | NHP India
+plasmodium infection high fever chills sweating stage exhaustion,Malaria,B54,WHO ICD-11 | WHO GHO | ICMR Guidelines | NHP India
+cyclical temperature spikes rigors sweating headache muscle aches,Malaria,B54,WHO ICD-11 | WHO GHO | ICMR Guidelines | NHP India
+fever with intense shivering followed by burning heat and drenched in sweat,Malaria,B54,WHO ICD-11 | WHO GHO | ICMR Guidelines | NHP India
+malaria presentation high fever shaking chills drenching sweats,Malaria,B54,WHO ICD-11 | WHO GHO | ICMR Guidelines | NHP India
+cyclical fever chills profuse perspiration body aches nausea,Malaria,B54,WHO ICD-11 | WHO GHO | ICMR Guidelines | NHP India
+throbbing one-sided pulsating headache nausea light sensitivity sound sensitivity,Migraine,G43.909,WHO ICD-11 | AHS Guidelines | ICHD-3 | openFDA / RxNorm
+severe unilateral pulsating head pain photophobia vomiting visual aura,Migraine,G43.909,WHO ICD-11 | AHS Guidelines | ICHD-3 | openFDA / RxNorm
+migraine attack pounding headache behind one eye aggravated by movement,Migraine,G43.909,WHO ICD-11 | AHS Guidelines | ICHD-3 | openFDA / RxNorm
+throbbing temple pain sensitivity to bright light and noise nausea,Migraine,G43.909,WHO ICD-11 | AHS Guidelines | ICHD-3 | openFDA / RxNorm
+unilateral pulsating head pain zig-zag visual aura nausea needing dark room,Migraine,G43.909,WHO ICD-11 | AHS Guidelines | ICHD-3 | openFDA / RxNorm
+severe throbbing headache one side of head photophobia phonophobia nausea,Migraine,G43.909,WHO ICD-11 | AHS Guidelines | ICHD-3 | openFDA / RxNorm
+migraine headache pounding temple pain vomiting light intolerance,Migraine,G43.909,WHO ICD-11 | AHS Guidelines | ICHD-3 | openFDA / RxNorm
+pulsatile unilateral headache visual disturbance aura nausea,Migraine,G43.909,WHO ICD-11 | AHS Guidelines | ICHD-3 | openFDA / RxNorm
+intense throbbing head pain sensitive to sound and light nausea,Migraine,G43.909,WHO ICD-11 | AHS Guidelines | ICHD-3 | openFDA / RxNorm
+one-sided pulsating headache photophobia nausea movement worsens pain,Migraine,G43.909,WHO ICD-11 | AHS Guidelines | ICHD-3 | openFDA / RxNorm
+sharp muscle soreness following heavy workout localized pain on movement stiffness,Muscle Strain,M62.838,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+pulled muscle tenderness swelling pain when contracting muscle overexertion,Muscle Strain,M62.838,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+acute muscle strain stiffness cramp localized ache after lifting weights,Muscle Strain,M62.838,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+muscle tear sensation localized tenderness stiffness reduced mobility,Muscle Strain,M62.838,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+strained muscle acute pain with movement localized soreness fatigue,Muscle Strain,M62.838,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+post-workout muscle strain soreness tenderness stiffness spasm,Muscle Strain,M62.838,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+muscle pull sharp localized ache swelling discomfort with contraction,Muscle Strain,M62.838,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+painful muscle stiffness tender to touch following strenuous activity,Muscle Strain,M62.838,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+acute muscular pain soreness swelling after sudden physical exertion,Muscle Strain,M62.838,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+muscle strain tenderness localized stiffness pain with movement,Muscle Strain,M62.838,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+stiff neck pain difficulty turning head cervical muscle spasm trapezius tightness,Neck Pain,M54.2,WHO ICD-11 | NICE Guidelines | AAOS
+cervical spine pain stiffness after sleeping awkwardly limited rotation,Neck Pain,M54.2,WHO ICD-11 | NICE Guidelines | AAOS
+neck muscle stiffness aching radiating to upper shoulders tension headache,Neck Pain,M54.2,WHO ICD-11 | NICE Guidelines | AAOS
+acute torticollis stiff painful neck restricted cervical range of motion,Neck Pain,M54.2,WHO ICD-11 | NICE Guidelines | AAOS
+neck soreness muscle tightness pain looking down or turning head,Neck Pain,M54.2,WHO ICD-11 | NICE Guidelines | AAOS
+cervical muscle ache stiffness poor posture computer work neck pain,Neck Pain,M54.2,WHO ICD-11 | NICE Guidelines | AAOS
+stiff painful neck limited movement trapezius soreness muscle knot,Neck Pain,M54.2,WHO ICD-11 | NICE Guidelines | AAOS
+neck pain cervical tension restricted rotation headache base of skull,Neck Pain,M54.2,WHO ICD-11 | NICE Guidelines | AAOS
+aching neck stiffness pain moving head tenderness in cervical muscles,Neck Pain,M54.2,WHO ICD-11 | NICE Guidelines | AAOS
+neck muscle spasm stiffness difficulty rotating neck shoulder ache,Neck Pain,M54.2,WHO ICD-11 | NICE Guidelines | AAOS
+mild elevated body temperature feeling warm slight fatigue mild headache,Normal Fever,R50.9,WHO ICD-11 | NICE Guidelines | NHP India | openFDA
+low grade fever body warmth mild malaise responding to paracetamol,Normal Fever,R50.9,WHO ICD-11 | NICE Guidelines | NHP India | openFDA
+isolated mild fever feeling hot tiredness without rash or breathing issue,Normal Fever,R50.9,WHO ICD-11 | NICE Guidelines | NHP India | openFDA
+slight temperature elevation feeling warm mild weakness no severe pain,Normal Fever,R50.9,WHO ICD-11 | NICE Guidelines | NHP India | openFDA
+mild feverish feeling warmth slight headache generalized tiredness,Normal Fever,R50.9,WHO ICD-11 | NICE Guidelines | NHP India | openFDA
+simple mild fever warm forehead tiredness relieved by rest,Normal Fever,R50.9,WHO ICD-11 | NICE Guidelines | NHP India | openFDA
+mild temperature spike feeling slightly feverish mild body warmth,Normal Fever,R50.9,WHO ICD-11 | NICE Guidelines | NHP India | openFDA
+mild isolated fever warmth tiredness good appetite no red flags,Normal Fever,R50.9,WHO ICD-11 | NICE Guidelines | NHP India | openFDA
+low grade temperature feeling warm fatigue no localizing signs,Normal Fever,R50.9,WHO ICD-11 | NICE Guidelines | NHP India | openFDA
+mild fever body warmth minor headache fatigue,Normal Fever,R50.9,WHO ICD-11 | NICE Guidelines | NHP India | openFDA
+chronic aching joint pain morning stiffness lasting under 30 minutes crepitus,Osteoarthritis,M19.90,WHO ICD-11 | OARSI Guidelines | NICE Guidelines | openFDA / RxNorm
+degenerative joint disease knee hip pain stiffness worse with activity,Osteoarthritis,M19.90,WHO ICD-11 | OARSI Guidelines | NICE Guidelines | openFDA / RxNorm
+osteoarthritis joint soreness bony swelling crepitation reduced flexibility,Osteoarthritis,M19.90,WHO ICD-11 | OARSI Guidelines | NICE Guidelines | openFDA / RxNorm
+gradual onset joint aching morning stiffness grating sensation with movement,Osteoarthritis,M19.90,WHO ICD-11 | OARSI Guidelines | NICE Guidelines | openFDA / RxNorm
+wear and tear arthritis pain stiffness on weight bearing crepitus in joints,Osteoarthritis,M19.90,WHO ICD-11 | OARSI Guidelines | NICE Guidelines | openFDA / RxNorm
+chronic joint pain bony enlargement limited joint motion stiffness,Osteoarthritis,M19.90,WHO ICD-11 | OARSI Guidelines | NICE Guidelines | openFDA / RxNorm
+osteoarthritis stiffness aching in weight-bearing joints elderly patient,Osteoarthritis,M19.90,WHO ICD-11 | OARSI Guidelines | NICE Guidelines | openFDA / RxNorm
+joint pain worse at end of day stiffness on rising crepitus,Osteoarthritis,M19.90,WHO ICD-11 | OARSI Guidelines | NICE Guidelines | openFDA / RxNorm
+chronic joint degeneration pain stiffness clicking sensations in joints,Osteoarthritis,M19.90,WHO ICD-11 | OARSI Guidelines | NICE Guidelines | openFDA / RxNorm
+aching stiffness in knees and hips worse after exertion joint crepitus,Osteoarthritis,M19.90,WHO ICD-11 | OARSI Guidelines | NICE Guidelines | openFDA / RxNorm
+sharp stabbing heel pain with first morning steps tenderness bottom of foot,Plantar Fasciitis,M72.2,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+inferior heel pain severe with first few steps out of bed easing with movement,Plantar Fasciitis,M72.2,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+plantar fasciitis heel tenderness arch pain after prolonged standing or running,Plantar Fasciitis,M72.2,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+stabbing pain in heel on waking stiffness bottom of foot arch soreness,Plantar Fasciitis,M72.2,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+heel pain upon taking first steps in morning focal tenderness at medial calcaneal tuberosity,Plantar Fasciitis,M72.2,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+sharp pain in sole of foot near heel worse in morning after rest,Plantar Fasciitis,M72.2,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+plantar heel pain throbbing after standing for hours morning stiffness,Plantar Fasciitis,M72.2,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+first step morning heel pain sharp tenderness under calcaneus,Plantar Fasciitis,M72.2,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+stabbing heel discomfort arch tension pain easing after walking,Plantar Fasciitis,M72.2,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+plantar fasciitis symptoms sharp heel pain morning stiffness,Plantar Fasciitis,M72.2,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+high fever productive cough with purulent rust-colored sputum shortness of breath pleuritic chest pain,Pneumonia,J18.9,WHO ICD-11 | ATS/IDSA Guidelines | WHO EML | ICMR Guidelines
+community acquired pneumonia high fever chills dyspnea sharp chest pain on breathing,Pneumonia,J18.9,WHO ICD-11 | ATS/IDSA Guidelines | WHO EML | ICMR Guidelines
+fever chest congestion crackles on breathing productive cough low oxygen,Pneumonia,J18.9,WHO ICD-11 | ATS/IDSA Guidelines | WHO EML | ICMR Guidelines
+lower respiratory infection high temperature breathlessness yellow green phlegm chest ache,Pneumonia,J18.9,WHO ICD-11 | ATS/IDSA Guidelines | WHO EML | ICMR Guidelines
+high fever tachypnea chest pain worsening with deep inhalation cough with thick mucus,Pneumonia,J18.9,WHO ICD-11 | ATS/IDSA Guidelines | WHO EML | ICMR Guidelines
+pneumonia symptoms high fever severe cough chest pain breathlessness fatigue,Pneumonia,J18.9,WHO ICD-11 | ATS/IDSA Guidelines | WHO EML | ICMR Guidelines
+productive cough with colored phlegm fever rapid breathing sharp pleuritic pain,Pneumonia,J18.9,WHO ICD-11 | ATS/IDSA Guidelines | WHO EML | ICMR Guidelines
+bacterial pneumonia high fever shivering chills productive cough dyspnea,Pneumonia,J18.9,WHO ICD-11 | ATS/IDSA Guidelines | WHO EML | ICMR Guidelines
+fever difficulty breathing chest tightness productive cough fatigue,Pneumonia,J18.9,WHO ICD-11 | ATS/IDSA Guidelines | WHO EML | ICMR Guidelines
+high grade fever cough with thick sputum pleuritic chest pain breathlessness,Pneumonia,J18.9,WHO ICD-11 | ATS/IDSA Guidelines | WHO EML | ICMR Guidelines
+borderline high fasting glucose impaired glucose tolerance mild fatigue central obesity,Prediabetes,R73.03,WHO ICD-11 | ADA Guidelines | ICMR Guidelines
+HbA1c between 5.7 and 6.4 prediabetic glucose readings slight tiredness,Prediabetes,R73.03,WHO ICD-11 | ADA Guidelines | ICMR Guidelines
+impaired fasting glycemia metabolic risk factors mild lethargy sugar cravings,Prediabetes,R73.03,WHO ICD-11 | ADA Guidelines | ICMR Guidelines
+borderline blood sugar readings slightly elevated glucose fatigue after meals,Prediabetes,R73.03,WHO ICD-11 | ADA Guidelines | ICMR Guidelines
+prediabetes screening high normal blood sugar elevated waist circumference,Prediabetes,R73.03,WHO ICD-11 | ADA Guidelines | ICMR Guidelines
+slightly high fasting blood glucose mild fatigue insulin resistance tendency,Prediabetes,R73.03,WHO ICD-11 | ADA Guidelines | ICMR Guidelines
+borderline HbA1c glucose levels above optimal mild sluggishness,Prediabetes,R73.03,WHO ICD-11 | ADA Guidelines | ICMR Guidelines
+impaired glucose tolerance test borderline sugar readings fatigue,Prediabetes,R73.03,WHO ICD-11 | ADA Guidelines | ICMR Guidelines
+prediabetic range glucose test mild tiredness sugar spikes,Prediabetes,R73.03,WHO ICD-11 | ADA Guidelines | ICMR Guidelines
+borderline blood sugar elevated fasting glucose fatigue,Prediabetes,R73.03,WHO ICD-11 | ADA Guidelines | ICMR Guidelines
+sharp shooting pain radiating from lower back down buttock and back of leg to foot,Sciatica,M54.30,WHO ICD-11 | NICE Guidelines | NASS Guidelines
+sciatic nerve compression burning electric shock pain down one leg numbness in toes,Sciatica,M54.30,WHO ICD-11 | NICE Guidelines | NASS Guidelines
+radicular pain from lumbar spine radiating below knee tingling in calf,Sciatica,M54.30,WHO ICD-11 | NICE Guidelines | NASS Guidelines
+sciatica symptoms sharp leg pain aggravated by coughing sitting numbness in foot,Sciatica,M54.30,WHO ICD-11 | NICE Guidelines | NASS Guidelines
+electric shock sensation running down back of thigh and calf positive straight leg raise,Sciatica,M54.30,WHO ICD-11 | NICE Guidelines | NASS Guidelines
+radiating nerve pain from lower back to heel numbness and pins and needles in leg,Sciatica,M54.30,WHO ICD-11 | NICE Guidelines | NASS Guidelines
+shooting sciatic pain down leg numbness tingling foot weakness,Sciatica,M54.30,WHO ICD-11 | NICE Guidelines | NASS Guidelines
+severe burning pain along sciatic nerve pathway lower back to calf,Sciatica,M54.30,WHO ICD-11 | NICE Guidelines | NASS Guidelines
+radiculopathy shooting leg pain buttock ache numbness in foot,Sciatica,M54.30,WHO ICD-11 | NICE Guidelines | NASS Guidelines
+sharp pain down one leg from lower back tingling numbness in toes,Sciatica,M54.30,WHO ICD-11 | NICE Guidelines | NASS Guidelines
+aching shoulder pain difficulty raising arm overhead weakness lifting objects nocturnal pain,Shoulder Pain,M25.519,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+rotator cuff tendinitis subacromial impingement pain sleeping on affected side,Shoulder Pain,M25.519,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+shoulder joint soreness painful arc between 60 and 120 degrees abduction,Shoulder Pain,M25.519,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+sharp pain in shoulder when reaching behind back or overhead stiffness,Shoulder Pain,M25.519,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+shoulder impingement pain tenderness over anterior shoulder limited overhead movement,Shoulder Pain,M25.519,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+aching shoulder joint difficulty lifting arm pain during sleep weakness,Shoulder Pain,M25.519,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+rotator cuff strain shoulder pain on abduction tenderness weakness,Shoulder Pain,M25.519,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+shoulder discomfort stiffness inability to raise arm overhead comfortably,Shoulder Pain,M25.519,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+anterior and lateral shoulder pain worse with overhead activity nocturnal ache,Shoulder Pain,M25.519,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+shoulder joint aching tenderness reduced mobility overhead lifting pain,Shoulder Pain,M25.519,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+dull throbbing headache over forehead and cheekbones worse when bending forward nasal congestion,Sinus Headache,G44.841,WHO ICD-11 | AAO-HNS | ICHD-3 | openFDA
+facial sinus pressure ache behind eyes and bridge of nose congested nasal passages,Sinus Headache,G44.841,WHO ICD-11 | AAO-HNS | ICHD-3 | openFDA
+sinus headache frontal fullness facial tenderness thick nasal mucus,Sinus Headache,G44.841,WHO ICD-11 | AAO-HNS | ICHD-3 | openFDA
+pressure sensation across cheeks and forehead headache worsened by bending down,Sinus Headache,G44.841,WHO ICD-11 | AAO-HNS | ICHD-3 | openFDA
+frontal sinus pain facial heaviness nasal blockage throbbing pressure,Sinus Headache,G44.841,WHO ICD-11 | AAO-HNS | ICHD-3 | openFDA
+sinus pressure headache tender cheekbones nasal stuffiness pain over eyebrows,Sinus Headache,G44.841,WHO ICD-11 | AAO-HNS | ICHD-3 | openFDA
+facial pain pressure forehead ache congested sinuses bending forward hurts,Sinus Headache,G44.841,WHO ICD-11 | AAO-HNS | ICHD-3 | openFDA
+sinus related headache tenderness over maxillary frontal sinuses nasal drip,Sinus Headache,G44.841,WHO ICD-11 | AAO-HNS | ICHD-3 | openFDA
+headache in forehead and under eyes facial pressure congestion,Sinus Headache,G44.841,WHO ICD-11 | AAO-HNS | ICHD-3 | openFDA
+throbbing sinus pressure across cheeks forehead blockage,Sinus Headache,G44.841,WHO ICD-11 | AAO-HNS | ICHD-3 | openFDA
+thick yellow-green nasal discharge facial pain over sinuses nasal congestion reduced smell,Sinusitis,J01.90,WHO ICD-11 | AAO-HNS | ICMR Guidelines | openFDA / RxNorm
+acute rhinosinusitis facial pressure post-nasal drip cough fever toothache over upper jaw,Sinusitis,J01.90,WHO ICD-11 | AAO-HNS | ICMR Guidelines | openFDA / RxNorm
+sinus infection blocked nose discolored discharge throbbing facial tenderness,Sinusitis,J01.90,WHO ICD-11 | AAO-HNS | ICMR Guidelines | openFDA / RxNorm
+purulent rhinorrhea facial fullness congestion headache post-nasal mucus,Sinusitis,J01.90,WHO ICD-11 | AAO-HNS | ICMR Guidelines | openFDA / RxNorm
+sinusitis symptoms thick discolored mucus facial aching pressure behind eyes,Sinusitis,J01.90,WHO ICD-11 | AAO-HNS | ICMR Guidelines | openFDA / RxNorm
+blocked nasal passages greenish discharge facial pressure maxillary sinus tenderness,Sinusitis,J01.90,WHO ICD-11 | AAO-HNS | ICMR Guidelines | openFDA / RxNorm
+acute sinusitis throbbing facial pain yellow nasal mucus impaired smell,Sinusitis,J01.90,WHO ICD-11 | AAO-HNS | ICMR Guidelines | openFDA / RxNorm
+sinus congestion discolored nasal drainage facial heaviness fever,Sinusitis,J01.90,WHO ICD-11 | AAO-HNS | ICMR Guidelines | openFDA / RxNorm
+nasal obstruction thick purulent mucus tenderness over cheekbones,Sinusitis,J01.90,WHO ICD-11 | AAO-HNS | ICMR Guidelines | openFDA / RxNorm
+sinus infection post-nasal drip facial pain greenish nasal discharge,Sinusitis,J01.90,WHO ICD-11 | AAO-HNS | ICMR Guidelines | openFDA / RxNorm
+intense itching raised red wheals hives allergic skin rash swelling,Skin Allergy,L27.2 / L50.9,WHO ICD-11 | EAACI Guidelines | openFDA / RxNorm | NHP India
+urticaria erythematous itchy welts spreading across body allergic reaction,Skin Allergy,L27.2 / L50.9,WHO ICD-11 | EAACI Guidelines | openFDA / RxNorm | NHP India
+allergic dermatitis itchy red patches skin irritation wheals hives,Skin Allergy,L27.2 / L50.9,WHO ICD-11 | EAACI Guidelines | openFDA / RxNorm | NHP India
+pruritic rash red hives burning sensation sudden onset after allergen contact,Skin Allergy,L27.2 / L50.9,WHO ICD-11 | EAACI Guidelines | openFDA / RxNorm | NHP India
+skin allergy erythematous papules intense itching raised wheals,Skin Allergy,L27.2 / L50.9,WHO ICD-11 | EAACI Guidelines | openFDA / RxNorm | NHP India
+acute urticaria itchy hives red skin welts swelling on contact,Skin Allergy,L27.2 / L50.9,WHO ICD-11 | EAACI Guidelines | openFDA / RxNorm | NHP India
+itchy red rash raised welts allergic reaction across arms and torso,Skin Allergy,L27.2 / L50.9,WHO ICD-11 | EAACI Guidelines | openFDA / RxNorm | NHP India
+allergic skin reaction pruritus widespread erythema raised wheals,Skin Allergy,L27.2 / L50.9,WHO ICD-11 | EAACI Guidelines | openFDA / RxNorm | NHP India
+intense skin itching red blotches hives swelling burning sensation,Skin Allergy,L27.2 / L50.9,WHO ICD-11 | EAACI Guidelines | openFDA / RxNorm | NHP India
+allergic dermatitis pruritic wheals red patches itchy skin,Skin Allergy,L27.2 / L50.9,WHO ICD-11 | EAACI Guidelines | openFDA / RxNorm | NHP India
+sharp pain on outside of elbow tenderness over lateral epicondyle weak grip gripping hurts,Tennis Elbow,M77.10,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+lateral epicondylitis elbow pain with wrist extension and holding coffee cup,Tennis Elbow,M77.10,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+tennis elbow outer elbow aching tenderness weak forearm strength,Tennis Elbow,M77.10,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+painful lateral elbow joint pain when shaking hands or turning door knob,Tennis Elbow,M77.10,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+tenderness over lateral humerus epicondyle pain with resisted wrist extension,Tennis Elbow,M77.10,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+elbow pain on outer side forearm muscle ache weak grip tenderness,Tennis Elbow,M77.10,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+lateral epicondyle soreness pain with gripping objects stiffness,Tennis Elbow,M77.10,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+tennis elbow symptoms burning ache outside elbow weak wrist extension,Tennis Elbow,M77.10,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+outer elbow pain tenderness when pressing bone pain lifting objects,Tennis Elbow,M77.10,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+elbow joint soreness on lateral side gripping pain weakness,Tennis Elbow,M77.10,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+dull steady band-like tightness around forehead and scalp bilateral head pressure mild neck stiffness,Tension Headache,G44.209,WHO ICD-11 | ICHD-3 | openFDA / RxNorm
+tension headache pressing tight sensation around temples no nausea no vomiting,Tension Headache,G44.209,WHO ICD-11 | ICHD-3 | openFDA / RxNorm
+bilateral non-pulsating head ache constant vice-like pressure across forehead,Tension Headache,G44.209,WHO ICD-11 | ICHD-3 | openFDA / RxNorm
+mild to moderate dull head pressure tightening sensation across forehead and neck,Tension Headache,G44.209,WHO ICD-11 | ICHD-3 | openFDA / RxNorm
+band around head sensation scalp tenderness neck and shoulder tension,Tension Headache,G44.209,WHO ICD-11 | ICHD-3 | openFDA / RxNorm
+tension-type headache bilateral pressing pain stress-induced head fullness,Tension Headache,G44.209,WHO ICD-11 | ICHD-3 | openFDA / RxNorm
+dull constant head pressure tightness across eyebrows and occiput,Tension Headache,G44.209,WHO ICD-11 | ICHD-3 | openFDA / RxNorm
+pressing bilateral headache band-like tightening mild scalp soreness,Tension Headache,G44.209,WHO ICD-11 | ICHD-3 | openFDA / RxNorm
+tension headache dull non-throbbing pressure forehead tightness,Tension Headache,G44.209,WHO ICD-11 | ICHD-3 | openFDA / RxNorm
+tight band around head aching temples and neck muscle tension,Tension Headache,G44.209,WHO ICD-11 | ICHD-3 | openFDA / RxNorm
+severe sore throat enlarged red tonsils white exudate painful swallowing fever tender neck glands,Tonsillitis,J03.90,WHO ICD-11 | AAO-HNS | ICMR Guidelines | openFDA / RxNorm
+acute tonsillitis intense throat pain difficulty swallowing swollen tonsils chills,Tonsillitis,J03.90,WHO ICD-11 | AAO-HNS | ICMR Guidelines | openFDA / RxNorm
+inflamed red tonsils with white pus spots painful swallowing high fever neck lymphadenopathy,Tonsillitis,J03.90,WHO ICD-11 | AAO-HNS | ICMR Guidelines | openFDA / RxNorm
+tonsillar hypertrophy erythema exudate odynophagia fever malaise,Tonsillitis,J03.90,WHO ICD-11 | AAO-HNS | ICMR Guidelines | openFDA / RxNorm
+strep throat or tonsillitis severe pain on swallowing red swollen tonsillar pillars,Tonsillitis,J03.90,WHO ICD-11 | AAO-HNS | ICMR Guidelines | openFDA / RxNorm
+throbbing sore throat difficulty swallowing food swollen red tonsils fever,Tonsillitis,J03.90,WHO ICD-11 | AAO-HNS | ICMR Guidelines | openFDA / RxNorm
+tonsillitis symptoms white patches on swollen tonsils painful swallowing fever,Tonsillitis,J03.90,WHO ICD-11 | AAO-HNS | ICMR Guidelines | openFDA / RxNorm
+red enlarged tonsils purulent exudate tender submandibular nodes high temperature,Tonsillitis,J03.90,WHO ICD-11 | AAO-HNS | ICMR Guidelines | openFDA / RxNorm
+severe throat pain when swallowing red inflamed tonsils fever chills,Tonsillitis,J03.90,WHO ICD-11 | AAO-HNS | ICMR Guidelines | openFDA / RxNorm
+acute tonsillitis swollen tonsils with white spots throat burning fever,Tonsillitis,J03.90,WHO ICD-11 | AAO-HNS | ICMR Guidelines | openFDA / RxNorm
+step-ladder rising high fever severe headache abdominal pain constipation or diarrhea coated tongue,Typhoid Fever,A01.00,WHO ICD-11 | WHO GHO | ICMR Guidelines | openFDA / RxNorm
+enteric fever persistent high temperature delirium coated tongue rose spots on abdomen,Typhoid Fever,A01.00,WHO ICD-11 | WHO GHO | ICMR Guidelines | openFDA / RxNorm
+typhoid fever stepladder fever progression severe malaise stomach cramps relative bradycardia,Typhoid Fever,A01.00,WHO ICD-11 | WHO GHO | ICMR Guidelines | openFDA / RxNorm
+salmonella enteric fever prolonged high fever headache abdominal tenderness weakness,Typhoid Fever,A01.00,WHO ICD-11 | WHO GHO | ICMR Guidelines | openFDA / RxNorm
+continuous high grade fever abdominal discomfort loss of appetite hepatosplenomegaly,Typhoid Fever,A01.00,WHO ICD-11 | WHO GHO | ICMR Guidelines | openFDA / RxNorm
+typhoid symptoms prolonged fever step-ladder pattern severe headache gastrointestinal disturbance,Typhoid Fever,A01.00,WHO ICD-11 | WHO GHO | ICMR Guidelines | openFDA / RxNorm
+stepladder fever persistent high temperature abdominal bloating coated tongue fatigue,Typhoid Fever,A01.00,WHO ICD-11 | WHO GHO | ICMR Guidelines | openFDA / RxNorm
+enteric fever high continuous temperature severe headache constipation weakness,Typhoid Fever,A01.00,WHO ICD-11 | WHO GHO | ICMR Guidelines | openFDA / RxNorm
+prolonged high fever rose spots on trunk abdominal tenderness extreme malaise,Typhoid Fever,A01.00,WHO ICD-11 | WHO GHO | ICMR Guidelines | openFDA / RxNorm
+step ladder pattern high fever severe headache abdominal pain typhoid,Typhoid Fever,A01.00,WHO ICD-11 | WHO GHO | ICMR Guidelines | openFDA / RxNorm
+burning sensation during urination urinary frequency urgency suprapubic discomfort cloudy urine,UTI,N39.0,WHO ICD-11 | EAU Guidelines | ICMR Guidelines | openFDA / RxNorm
+acute cystitis dysuria painful micturition frequent urge to pee lower pelvic ache,UTI,N39.0,WHO ICD-11 | EAU Guidelines | ICMR Guidelines | openFDA / RxNorm
+urinary tract infection burning urination frequent small amounts of urine lower belly pressure,UTI,N39.0,WHO ICD-11 | EAU Guidelines | ICMR Guidelines | openFDA / RxNorm
+dysuria urinary frequency malodorous cloudy urine lower abdominal cramps,UTI,N39.0,WHO ICD-11 | EAU Guidelines | ICMR Guidelines | openFDA / RxNorm
+painful burning sensation when peeing constant urge suprapubic tenderness,UTI,N39.0,WHO ICD-11 | EAU Guidelines | ICMR Guidelines | openFDA / RxNorm
+UTI symptoms burning micturition frequent urination pelvic discomfort cloudy urine,UTI,N39.0,WHO ICD-11 | EAU Guidelines | ICMR Guidelines | openFDA / RxNorm
+sharp burning pain during urination frequent trips to bathroom lower pelvic ache,UTI,N39.0,WHO ICD-11 | EAU Guidelines | ICMR Guidelines | openFDA / RxNorm
+cystitis symptoms dysuria urgency frequency foul smelling urine,UTI,N39.0,WHO ICD-11 | EAU Guidelines | ICMR Guidelines | openFDA / RxNorm
+pain and stinging when urinating constant feeling of needing to pee suprapubic pressure,UTI,N39.0,WHO ICD-11 | EAU Guidelines | ICMR Guidelines | openFDA / RxNorm
+urinary burning frequency urgency lower abdominal ache,UTI,N39.0,WHO ICD-11 | EAU Guidelines | ICMR Guidelines | openFDA / RxNorm
+room spinning sensation vertigo triggered by turning head in bed dizziness nausea unsteadiness,Vertigo,R42,WHO ICD-11 | AAO-HNS | NICE Guidelines | openFDA / RxNorm
+BPPV positional vertigo violent spinning dizziness off balance feeling nausea,Vertigo,R42,WHO ICD-11 | AAO-HNS | NICE Guidelines | openFDA / RxNorm
+spinning sensation loss of equilibrium dizziness when rolling over in bed unsteady gait,Vertigo,R42,WHO ICD-11 | AAO-HNS | NICE Guidelines | openFDA / RxNorm
+acute vertigo spinning room illusion nausea motion sensitivity balance loss,Vertigo,R42,WHO ICD-11 | AAO-HNS | NICE Guidelines | openFDA / RxNorm
+vestibular dizziness spinning sensation lightheadedness off balance nausea,Vertigo,R42,WHO ICD-11 | AAO-HNS | NICE Guidelines | openFDA / RxNorm
+room rotating around me dizzy spells when changing head posture nausea,Vertigo,R42,WHO ICD-11 | AAO-HNS | NICE Guidelines | openFDA / RxNorm
+vertigo episodes spinning feeling balance difficulty nausea with head movement,Vertigo,R42,WHO ICD-11 | AAO-HNS | NICE Guidelines | openFDA / RxNorm
+positional dizziness room spinning unsteady walking motion sickness,Vertigo,R42,WHO ICD-11 | AAO-HNS | NICE Guidelines | openFDA / RxNorm
+spinning sensation vestibular vertigo loss of balance nausea,Vertigo,R42,WHO ICD-11 | AAO-HNS | NICE Guidelines | openFDA / RxNorm
+room spinning illusion dizziness triggered by head tilt nausea,Vertigo,R42,WHO ICD-11 | AAO-HNS | NICE Guidelines | openFDA / RxNorm
+moderate high fever generalized body aches malaise mild sore throat headache runny nose,Viral Fever,B34.9,WHO ICD-11 | ICMR Guidelines | NHP India | openFDA
+acute viral fever joint and muscle aches feeling cold exhaustion mild cough,Viral Fever,B34.9,WHO ICD-11 | ICMR Guidelines | NHP India | openFDA
+viral syndrome fever generalized myalgia fatigue loss of appetite headache,Viral Fever,B34.9,WHO ICD-11 | ICMR Guidelines | NHP India | openFDA
+fever with body aches weakness mild throat irritation and nasal congestion,Viral Fever,B34.9,WHO ICD-11 | ICMR Guidelines | NHP India | openFDA
+acute viral illness temperature elevation fatigue diffuse body ache mild chills,Viral Fever,B34.9,WHO ICD-11 | ICMR Guidelines | NHP India | openFDA
+viral fever symptoms body pain headache fever fatigue mild upper respiratory congestion,Viral Fever,B34.9,WHO ICD-11 | ICMR Guidelines | NHP India | openFDA
+fever aching muscles tiredness mild headache scratchy throat,Viral Fever,B34.9,WHO ICD-11 | ICMR Guidelines | NHP India | openFDA
+moderate fever whole body ache weakness mild chills sore throat,Viral Fever,B34.9,WHO ICD-11 | ICMR Guidelines | NHP India | openFDA
+viral syndrome high temperature tiredness body pain loss of energy,Viral Fever,B34.9,WHO ICD-11 | ICMR Guidelines | NHP India | openFDA
+acute fever diffuse muscle ache weakness mild headache chills,Viral Fever,B34.9,WHO ICD-11 | ICMR Guidelines | NHP India | openFDA
+severe chest pain and body pain,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+sharp chest pain and body ache,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+chest pain tender to touch and rib pain,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+sharp pain in chest wall when breathing deeply,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+chest bone pain and body pain,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+pain in chest and sternum tender to palpation,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+costochondritis rib cartilage pain,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+chest tightness and muscle soreness across chest,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+anterior chest pain localized to rib joints,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+stabbing chest pain worsened by movement or pressing,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+chest discomfort and body ache without cough,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+chest pain and generalized body pain,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+severe chest discomfort and tenderness on sternum,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+pain in chest wall and aching rib joints,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+chest ache and body pain after physical exertion,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+tender chest wall and upper torso body pain,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+sharp localized chest pain worse with deep inspiration,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+rib cage pain and chest soreness,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+chest wall tenderness and body aching,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+pain between ribs and sternum costochondral junction,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+patient presents with severe chest pain and body pain,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+complains of sharp chest pain and body ache,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+reports tenderness in chest wall and body pain,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+chest pain localized to breastbone and ribs,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+stabbing pain in chest wall when coughing or twisting,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+chest wall pain reproduced by pressing on ribs,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+substernal chest ache and muscle soreness,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+chest pain and shoulder body ache without fever,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+sharp chest pain on left side tender to pressure,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+intercostal muscle pain and chest discomfort,Costochondritis,M94.0,WHO ICD-10 | AAFP Guidelines
+mild cough,Common Cold,J00,WHO ICD-10 | NICE Guidelines
+dry cough for two days,Common Cold,J00,WHO ICD-10 | NICE Guidelines
+cough and runny nose,Common Cold,J00,WHO ICD-10 | NICE Guidelines
+sneezing and runny nose,Common Cold,J00,WHO ICD-10 | NICE Guidelines
+cold and runny nose,Common Cold,J00,WHO ICD-10 | NICE Guidelines
+sore throat and mild cough,Common Cold,J00,WHO ICD-10 | NICE Guidelines
+mild cough and throat irritation,Common Cold,J00,WHO ICD-10 | NICE Guidelines
+dry cough and blocked nose,Common Cold,J00,WHO ICD-10 | NICE Guidelines
+sneezing and mild headache,Common Cold,J00,WHO ICD-10 | NICE Guidelines
+nasal congestion and runny nose,Common Cold,J00,WHO ICD-10 | NICE Guidelines
+mild cough without breathlessness,Common Cold,J00,WHO ICD-10 | NICE Guidelines
+scratchy throat and coughing,Common Cold,J00,WHO ICD-10 | NICE Guidelines
+runny nose and sneezing for 2 days,Common Cold,J00,WHO ICD-10 | NICE Guidelines
+dry cough without fever or shortness of breath,Common Cold,J00,WHO ICD-10 | NICE Guidelines

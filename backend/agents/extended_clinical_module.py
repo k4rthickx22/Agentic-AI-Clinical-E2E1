@@ -110,21 +110,17 @@ def get_extended_category(symptoms_text: str) -> list[str]:
 
 # ─── Pediatric Dosing Helpers ────────────────────────────────────────────────
 
-def get_pediatric_dose(drug: str, weight_kg: float | None = None, age: int = 8) -> str:
+def get_pediatric_dose(drug: str, weight_kg: float | None = None, age: int | None = None) -> str:
     """Return weight-based pediatric dose for common OTC drugs."""
-    weight = weight_kg or (age * 3 + 6)  # Rough estimate if not provided
-    paracetamol_dose = min(round(15 * weight), 500)
-    ibuprofen_dose = min(round(10 * weight), 400)
-
-    drug_lower = drug.lower()
-    if "paracetamol" in drug_lower or "acetaminophen" in drug_lower:
-        return f"{paracetamol_dose}mg every 6 hours (15mg/kg) [PEDIATRIC DOSE APPLIED]"
-    if "ibuprofen" in drug_lower:
-        return f"{ibuprofen_dose}mg every 8 hours (10mg/kg) — only if age > 3 months [PEDIATRIC DOSE APPLIED]"
-    if "cetirizine" in drug_lower:
-        dose = "2.5mg" if age < 6 else "5mg"
-        return f"{dose} once daily [PEDIATRIC DOSE APPLIED]"
-    return f"Consult pediatrician for weight-based dosing of {drug} [PEDIATRIC DOSE APPLIED]"
+    from agents.clinical_reference import calculate_pediatric_dose
+    calc = calculate_pediatric_dose(drug, weight_kg, age)
+    if calc.get("dose"):
+        freq = calc.get("frequency", "")
+        notes = calc.get("notes", "")
+        return f"{calc['dose']} {freq} ({notes}) [PEDIATRIC DOSE APPLIED]"
+    elif calc.get("weight_required"):
+        return f"⚠️ Weight required for pediatric dosing of {drug} (recommended formula: {calc.get('dose_formula', 'weight-based')})"
+    return calc.get("notes", f"Consult pediatrician for weight-based dosing of {drug} [PEDIATRIC DOSE APPLIED]")
 
 
 def get_geriatric_warning(drug: str) -> str | None:
@@ -146,14 +142,19 @@ def get_geriatric_warning(drug: str) -> str | None:
 # ─── Escalation Safety Checker ───────────────────────────────────────────────
 
 IMMEDIATE_ER_PATTERNS = [
-    (r"chest pain.*(arm|jaw|shoulder|radiation|radiat)", "Possible cardiac event — chest pain with radiation"),
-    (r"(arm|face).*(weak|droop|numb).*(speech|slur|sudden)", "Possible stroke — FAST protocol"),
-    (r"sudden.*(severe|worst).*(headache)", "Possible subarachnoid haemorrhage"),
-    (r"(throat|lip|tongue).*(swell).*(breath|difficult|allergen)", "Possible anaphylaxis"),
-    (r"calf.*(pain|swell).*(short.*breath|breath.*short)", "Possible DVT/PE"),
-    (r"sudden.*vision.*loss", "Retinal emergency"),
-    (r"fever.*(stiff neck|neck stiff|photophobia).*(high|39|40|104)", "Possible meningitis"),
-    (r"(cannot|can.t|unable).*(walk|bear weight|stand).*(injury|fall|fracture|break)", "Possible fracture — non-weight-bearing"),
+    (r"chest pain.*(arm|jaw|shoulder|radiation|radiat|sweat)", "Possible acute cardiac event — chest pain with radiation or sweating"),
+    (r"severe chest pain", "Severe chest pain — urgent cardiac evaluation required"),
+    (r"(arm|face|hand|leg).*(weak|droop|numb).*(speech|slur|sudden)", "Possible stroke — FAST protocol emergency"),
+    (r"sudden.*(severe|worst).*(headache)", "Possible subarachnoid hemorrhage or acute intracranial event"),
+    (r"sudden.*(weakness|numbness|faint|dizzy|blur)", "Acute neurological event — sudden weakness, numbness, or fainting"),
+    (r"(cannot|can't).*speak", "Acute speech impairment — potential stroke flag"),
+    (r"(throat|lip|tongue).*(swell).*(breath|difficult|allergen)", "Possible severe anaphylactic allergic reaction"),
+    (r"blood in (vomit|stool|urine)", "Internal bleeding red flag — immediate medical evaluation required"),
+    (r"black stool", "Possible upper gastrointestinal bleeding (melena)"),
+    (r"calf.*(pain|swell).*(short.*breath|breath.*short)", "Possible DVT / Pulmonary Embolism"),
+    (r"sudden.*vision.*loss", "Acute ocular/retinal emergency"),
+    (r"fever.*(stiff neck|neck stiff|photophobia).*(high|39|40|104)", "Possible acute meningitis"),
+    (r"(cannot|can.t|unable).*(walk|bear weight|stand).*(injury|fall|fracture|break)", "Possible acute bone fracture — non-weight-bearing"),
     (r"infant.*(fever|temperature).*(3 month|newborn|baby)", "Infant under 3 months with fever — ER immediately"),
 ]
 
@@ -245,7 +246,7 @@ NEVER DO:
 """
 
 
-def build_extended_prompt(symptoms: str, age: int, gender: str,
+def build_extended_prompt(symptoms: str, age: int | None, gender: str,
                            conditions: str, allergies: str, language: str,
                            categories: list[str], emergency_flag: str | None) -> str:
     """Build the user message for the extended module Groq call."""
@@ -256,7 +257,18 @@ def build_extended_prompt(symptoms: str, age: int, gender: str,
     }
     lang_hint = lang_hints.get(language, "")
 
-    age_group = "PEDIATRIC (age < 12)" if age < 12 else "GERIATRIC (age > 65)" if age > 65 else "ADULT"
+    if age is None:
+        age_group = "AGE NOT SPECIFIED"
+        age_str = "Not provided"
+    elif age < 12:
+        age_group = "PEDIATRIC (age < 12)"
+        age_str = f"{age} years"
+    elif age > 65:
+        age_group = "GERIATRIC (age > 65)"
+        age_str = f"{age} years"
+    else:
+        age_group = "ADULT"
+        age_str = f"{age} years"
 
     emergency_note = ""
     if emergency_flag:
@@ -266,7 +278,7 @@ def build_extended_prompt(symptoms: str, age: int, gender: str,
 
 Patient Details:
 - Symptoms: {symptoms}
-- Age: {age} years ({age_group})
+- Age: {age_str} ({age_group})
 - Gender: {gender}
 - Pre-existing Conditions: {conditions}
 - Known Allergies: {allergies}

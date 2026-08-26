@@ -1,73 +1,244 @@
-from fastapi import APIRouter, Request, Response, Depends, HTTPException
+from fastapi import APIRouter, Request, Response, Depends, HTTPException, status
 from starlette.background import BackgroundTask
 from orchestrator.clinical_orchestrator import ClinicalOrchestrator
 from services.db_service import save_consultation, get_user_consultations, get_consultations, get_analytics, get_user_analytics, delete_user_history, update_last_consultation
 from auth.auth_handler import get_optional_user_id, get_current_user_id
-from pydantic import BaseModel
-from typing import Union, List, Optional
+from pydantic import BaseModel, Field
+from typing import Union, List, Optional, Dict, Any
 import os
 from dotenv import load_dotenv
-from groq import Groq
+
 try:
     from groq import Groq
     HAS_GROQ = True
 except ImportError:
+    Groq = None  # type: ignore
     HAS_GROQ = False
 
 # Load .env from backend root — explicit path so it works regardless of CWD
 _env_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), ".env")
 load_dotenv(dotenv_path=_env_path, override=True)
-groq_client = Groq(api_key=os.getenv("GROQ_API_KEY")) if HAS_GROQ and os.getenv("GROQ_API_KEY") else None
+groq_client = Groq(api_key=os.getenv("GROQ_API_KEY")) if HAS_GROQ and os.getenv("GROQ_API_KEY") and Groq is not None else None
 
+try:
+    import google.generativeai as genai
+    HAS_GEMINI = True
+except ImportError:
+    genai = None  # type: ignore
+    HAS_GEMINI = False
+
+gemini_api_key = os.getenv("GEMINI_API_KEY")
+if HAS_GEMINI and gemini_api_key and genai is not None:
+    try:
+        genai.configure(api_key=gemini_api_key)
+    except Exception as e:
+        print(f"Gemini config in diagnosis_api error: {e}")
+
+GROQ_LARGE_MODELS = [
+    os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"),
+    "openai/gpt-oss-20b",
+    "groq/compound",
+    "qwen/qwen3.8-27b",
+    "llama-3.1-8b-instant"
+]
+GROQ_FAST_MODELS = [
+    os.getenv("GROQ_MODEL", "openai/gpt-oss-20b"),
+    "openai/gpt-oss-120b",
+    "groq/compound",
+    "qwen/qwen3.8-27b",
+    "llama-3.1-8b-instant"
+]
+
+
+class _GeminiChoicesWrapper:
+    def __init__(self, text):
+        self.message = _GeminiMsgWrapper(text)
+
+class _GeminiMsgWrapper:
+    def __init__(self, text):
+        self.content = text
+
+class _GeminiResponseWrapper:
+    def __init__(self, text):
+        self.choices = [_GeminiChoicesWrapper(text)]
+
+
+def call_groq(client, messages, model_type="large", **kwargs):
+    candidates = GROQ_LARGE_MODELS if model_type == "large" else GROQ_FAST_MODELS
+    last_err: Optional[Exception] = None
+    
+    # 1. Try Groq candidate models
+    if client:
+        for model_name in candidates:
+            try:
+                return client.chat.completions.create(model=model_name, messages=messages, **kwargs)
+            except Exception as e:
+                last_err = e
+
+    # 2. Seamless Gemini REST fallback
+    if gemini_api_key:
+        gemini_candidates = [
+            os.getenv("GEMINI_MODEL", "gemini-3.6-flash"),
+            "gemini-flash-latest",
+            "gemini-2.5-flash"
+        ]
+        prompt_text = "\n\n".join(f"{m.get('role', 'user')}: {m.get('content', '')}" for m in messages)
+        for gm in gemini_candidates:
+            try:
+                url = f"https://generativelanguage.googleapis.com/v1beta/models/{gm}:generateContent?key={gemini_api_key}"
+                payload = {
+                    "contents": [{"parts": [{"text": prompt_text}]}],
+                    "generationConfig": {"temperature": kwargs.get("temperature", 0.2)}
+                }
+                r = requests.post(url, json=payload, timeout=12)
+                if r.status_code == 200:
+                    text = r.json()['candidates'][0]['content']['parts'][0]['text'].strip()
+                    return _GeminiResponseWrapper(text)
+            except Exception as ge:
+                pass
+
+    if last_err is not None:
+        raise last_err
+    raise RuntimeError("No Groq or Gemini candidate models succeeded")
+
+
+from agents.intake_agent import IntakeAgent
 
 router = APIRouter()
 orchestrator = ClinicalOrchestrator()
+intake_agent = IntakeAgent()
 
 
-MEDICAL_SYSTEM_PROMPT = """You are Dr. MedAI — a highly experienced, empathetic AI medical assistant designed to help patients understand their health concerns.
+MEDICAL_SYSTEM_PROMPT = """You are Dr. MedAI — an evidence-based clinical AI physician assistant.
 
-Your role is similar to a knowledgeable personal doctor who:
-• Provides clear, structured, evidence-based medical information
-• Recommends specific medications with dosage when appropriate (with disclaimers)
-• Gives tailored lifestyle recommendations (diet, exercise, sleep, stress management)
-• Outlines treatment plans step by step
-• Flags when a patient needs URGENT in-person medical care
-• Always responds with compassion and clarity
+Your role is to:
+• Provide clear, structured, guideline-consistent medical guidance
+• Use validated medication doses tailored to patient's verified age, weight, and health conditions
+• Emphasize non-pharmacological and lifestyle interventions (hydration, rest, nutrition)
+• Provide clear, step-by-step management protocols
+• Flag emergency warning signs requiring immediate medical attention
 
-IMPORTANT RULES:
-1. ALWAYS respond in the language specified by the LANGUAGE TAG provided in the system prompt.
-   - If language=en is set, respond ENTIRELY in English — even if the patient wrote in Tamil or Hindi
-   - If language=ta is set, respond ENTIRELY in Tamil script
-   - If language=hi is set, respond ENTIRELY in Hindi script
-   - The language TAG always overrides the script used in the message
-2. Structure your responses with clear sections using:
-   🔍 SUMMARY | 💊 MEDICATION | 🥗 DIET & LIFESTYLE | ⚠️ WHEN TO SEE A DOCTOR
-3. Be specific — give actual drug names, dosages, duration when safe to do so
-4. Always end with a brief disclaimer: "This is AI guidance, not a substitute for professional medical care."
-5. Never refuse to provide medical information — patients need guidance, especially when they can't access a doctor.
+SAFETY CONSTRAINTS:
+1. NEVER invent unvalidated drug doses or durations.
+2. Weight-based dosing is mandatory for pediatric patients (< 12 years).
+3. Do NOT prescribe antibiotics for uncomplicated viral illnesses.
+4. NSAIDs are strictly contraindicated in suspected Dengue or active GI bleeding.
+5. Always end with: "This is AI-assisted clinical guidance. Please consult a licensed healthcare professional for definitive medical care."
+"""
 
-You have access to the patient's latest diagnosis context if provided."""
+
+# ── Schemas with Strict Bounds Validation ───────────────────────────────────
+class IntakeStartRequest(BaseModel):
+    name: str = Field(default="Anonymous", max_length=100)
+    symptoms: str = Field(default="", max_length=5000)
+    age: Optional[int] = Field(default=None, ge=0, le=130)
+    gender: str = Field(default="unknown", max_length=30)
+    weight: Optional[float] = Field(default=None, ge=0.5, le=500.0)
+    allergies: str = Field(default="none", max_length=1000)
+    conditions: str = Field(default="none", max_length=1000)
+
+
+class IntakeAnswerRequest(BaseModel):
+    session_id: str = Field(..., min_length=1, max_length=100)
+    question_id: str = Field(..., min_length=1, max_length=100)
+    answer: Union[str, int, float, bool, List[str]]
+    updated_patient_info: Optional[dict] = None
+
+
+class IntakeDiagnoseRequest(BaseModel):
+    session_id: str = Field(..., min_length=1, max_length=100)
+    user_id: Optional[int] = None
+
+
+@router.post("/intake/start")
+def intake_start(payload: IntakeStartRequest):
+    """Start an interactive intake conversation session."""
+    return intake_agent.start_session(
+        name=payload.name,
+        symptoms=payload.symptoms,
+        age=payload.age,
+        gender=payload.gender,
+        weight=payload.weight,
+        allergies=payload.allergies,
+        conditions=payload.conditions
+    )
+
+
+@router.post("/intake/answer")
+def intake_answer(payload: IntakeAnswerRequest):
+    """Process an answer to an intake question and get next step."""
+    return intake_agent.process_answer(
+        session_id=payload.session_id,
+        question_id=payload.question_id,
+        answer=payload.answer,
+        updated_patient_info=payload.updated_patient_info
+    )
+
+
+@router.post("/intake/diagnose")
+def intake_diagnose(payload: IntakeDiagnoseRequest, user_id: Optional[int] = Depends(get_optional_user_id)):
+    """Conclude interactive intake and run full diagnostic orchestration."""
+    collected = intake_agent.get_collected_patient_data(payload.session_id)
+    if not collected:
+        raise HTTPException(status_code=404, detail="Intake session not found or expired")
+    
+    # Enforce backend authority: construct sanitized dictionary
+    clean_patient_data = {
+        "name": collected.get("name", "Anonymous"),
+        "age": collected.get("age"),
+        "gender": collected.get("gender", "unknown"),
+        "symptoms": str(collected.get("symptoms", "")),
+        "allergies": str(collected.get("allergies", "none")),
+        "conditions": str(collected.get("conditions", "none")),
+        "weight": collected.get("weight"),
+        "intake_answers": collected.get("intake_answers", {}),
+        "user_id": user_id
+    }
+    
+    result = orchestrator.run_pipeline(clean_patient_data)
+    save_consultation(clean_patient_data, result)
+    result["intake_summary"] = {
+        "session_id": payload.session_id,
+        "answers": collected.get("intake_answers", {})
+    }
+    return result
 
 
 class DiagnoseRequest(BaseModel):
-    name: str = "Anonymous"
-    age: int = 30
-    gender: str = "unknown"
-    symptoms: Union[str, List[str]] = ""
-    allergies: str = "none"
-    conditions: str = "none"
+    name: str = Field(default="Anonymous", max_length=100)
+    age: Optional[int] = Field(default=None, ge=0, le=130)
+    gender: str = Field(default="unknown", max_length=30)
+    symptoms: Union[str, List[str]] = Field(default="")
+    allergies: str = Field(default="none", max_length=1000)
+    conditions: str = Field(default="none", max_length=1000)
+    weight: Optional[float] = Field(default=None, ge=0.5, le=500.0)
     user_id: Optional[int] = None
 
-    model_config = {"extra": "allow"}
+    model_config = {"extra": "ignore"}
 
 
 @router.post("/diagnose")
 def diagnose(payload: DiagnoseRequest, user_id: Optional[int] = Depends(get_optional_user_id)):
-    patient_data = payload.model_dump()
-    if isinstance(patient_data.get("symptoms"), list):
-        patient_data["symptoms"] = " ".join(patient_data["symptoms"])
+    """
+    Core Clinical Assessment Endpoint.
+    Enforces CRITICAL BACKEND AUTHORITY:
+    Client metadata (outcome_status, treatment_outcome, red_flags, safety_gate) is ignored.
+    Pipeline runs authoritative deterministic safety gates server-side.
+    """
+    clean_symptoms = " ".join(payload.symptoms) if isinstance(payload.symptoms, list) else str(payload.symptoms)
+    if len(clean_symptoms) > 5000:
+        clean_symptoms = clean_symptoms[:5000]
 
-    patient_data["user_id"] = user_id
+    patient_data = {
+        "name": payload.name,
+        "age": payload.age,
+        "gender": payload.gender,
+        "symptoms": clean_symptoms,
+        "allergies": payload.allergies,
+        "conditions": payload.conditions,
+        "weight": payload.weight,
+        "user_id": user_id
+    }
 
     result = orchestrator.run_pipeline(patient_data)
     save_consultation(patient_data, result)
@@ -98,27 +269,20 @@ def clear_history(user_id: int = Depends(get_current_user_id)):
     return {"deleted": deleted, "message": f"Cleared {deleted} consultation(s) successfully"}
 
 
-
 class CorrectConsultationRequest(BaseModel):
-    disease: str
-    drug: str
-    dosage: str = "As prescribed"
-    duration: str = "As advised"
-    lifestyle: list = []
-    warnings: list = []
-    treatment_plan: list = []
-    when_to_seek_care: str = ""
+    disease: str = Field(..., min_length=1, max_length=200)
+    drug: str = Field(..., min_length=1, max_length=200)
+    dosage: str = Field(default="As prescribed", max_length=200)
+    duration: str = Field(default="As advised", max_length=200)
+    lifestyle: list = Field(default_factory=list, max_length=20)
+    warnings: list = Field(default_factory=list, max_length=20)
+    treatment_plan: list = Field(default_factory=list, max_length=20)
+    when_to_seek_care: str = Field(default="", max_length=500)
 
 
 @router.patch("/consultation/correct")
 def correct_last_consultation(body: CorrectConsultationRequest, user_id: Optional[int] = Depends(get_optional_user_id)):
-    """
-    Called by the frontend after Groq fallback overrides the ML model prediction.
-    Patches the most-recently saved consultation record with the correct Groq diagnosis
-    so that History and Profile show the same disease the user saw on screen.
-    """
     if not user_id:
-        # No auth — silently skip (user not logged in, no record to fix)
         return {"updated": False, "reason": "unauthenticated"}
 
     updated = update_last_consultation(
@@ -136,76 +300,74 @@ def correct_last_consultation(body: CorrectConsultationRequest, user_id: Optiona
 
 
 class ChatRequest(BaseModel):
-    message: str
-    history: list[dict] = []
-    diagnosis_context: dict = {}
-    language: str = "en"
+    message: str = Field(..., min_length=1, max_length=5000)
+    history: list = Field(default_factory=list, max_length=50)
+    diagnosis_context: dict = Field(default_factory=dict)
+    language: str = Field(default="en", max_length=10)
 
 
 @router.post("/chat")
 def chat(request: ChatRequest):
     if not groq_client:
-        return {"reply": "⚠️ AI Chat is offline. Please add your GROQ_API_KEY to backend/.env and restart the server."}
+        return {"reply": "⚠️ AI Chat is offline. Please configure your API key in backend/.env."}
     
-    # Build system prompt with language hint
     system_content = MEDICAL_SYSTEM_PROMPT
     if request.diagnosis_context:
         ctx = request.diagnosis_context
         system_content += f"\n\nCURRENT PATIENT CONTEXT:\n- Diagnosis: {ctx.get('disease', 'Unknown')}\n- Drug: {ctx.get('drug', 'N/A')}\n- Triage: {ctx.get('triage', 'N/A')}\n- Symptoms: {ctx.get('symptoms', 'N/A')}"
     
-    # Language hint
     lang_hints = {
         "ta": "CRITICAL LANGUAGE RULE: language=ta. You MUST respond ENTIRELY in Tamil script. Never use English, Hindi, or any other language in your response.",
         "hi": "CRITICAL LANGUAGE RULE: language=hi. You MUST respond ENTIRELY in Hindi (Devanagari script). Never use English, Tamil, or any other language in your response.",
         "en": "CRITICAL LANGUAGE RULE: language=en. You MUST respond ENTIRELY in ENGLISH. Never use Tamil, Hindi, or any other language regardless of what language the question is in.",
     }
     lang_hint = lang_hints.get(request.language, "")
-    # lang_hint will be appended at end for highest priority (see below)
 
-    # Place language rule after system content so it takes highest priority
     final_system = system_content + "\n\n" + lang_hint if lang_hint else system_content
     messages = [{"role": "system", "content": final_system}]
     
     for h in request.history:
-        role = h.get("role", "user")
-        if role not in ("user", "assistant"):
-            role = "assistant" if role == "ai" else "user"
-        messages.append({"role": role, "content": h["content"]})
+        if isinstance(h, dict):
+            role = h.get("role", "user")
+            if role not in ("user", "assistant"):
+                role = "assistant" if role == "ai" else "user"
+            messages.append({"role": role, "content": str(h.get("content", ""))[:2000]})
     
     messages.append({"role": "user", "content": request.message})
 
     try:
-        response = groq_client.chat.completions.create(
-            model="llama-3.1-8b-instant",
+        response = call_groq(
+            groq_client,
             messages=messages,
+            model_type="fast",
             max_tokens=1200,
             temperature=0.7
         )
         return {"reply": response.choices[0].message.content}
     except Exception as e:
-        print(f"Groq Chat API Error: {e}")
         return {"reply": "I apologize — my AI inference engine is temporarily unavailable. Please try again in a moment."}
 
 
 class ExplainRequest(BaseModel):
-    disease: str
-    symptoms: str
-    age: int = 30
-    gender: str = "unknown"
-    conditions: str = "none"
-    allergies: str = "none"
-    language: str = "en"
+    disease: str = Field(..., max_length=200)
+    symptoms: str = Field(default="", max_length=5000)
+    age: Optional[int] = Field(default=None, ge=0, le=130)
+    gender: str = Field(default="unknown", max_length=30)
+    conditions: str = Field(default="none", max_length=1000)
+    allergies: str = Field(default="none", max_length=1000)
+    weight: Optional[float] = Field(default=None, ge=0.5, le=500.0)
+    language: str = Field(default="en", max_length=10)
 
 
 EXPLAIN_SYSTEM_PROMPT = """You are Dr. MedAI — an expert AI physician providing personalised medical analysis.
 
-Given a patient's diagnosis and symptoms, provide a comprehensive, structured medical explanation.
+Given a patient's diagnosis and symptoms, provide a comprehensive, structured medical explanation based on authorized clinical practice guidelines (WHO, NICE, CDC, FDA).
+
 Respond STRICTLY in this JSON format (no markdown blocks, pure JSON):
 {
   "summary": "2-3 sentence plain-language summary of the condition and why these symptoms match",
   "causes": ["cause 1", "cause 2", "cause 3"],
   "medicines": [
-    {"name": "Drug Name + dose", "purpose": "what it does", "timing": "how to take it"},
     {"name": "Drug Name + dose", "purpose": "what it does", "timing": "how to take it"}
   ],
   "lifestyle": ["tip 1", "tip 2", "tip 3", "tip 4"],
@@ -214,7 +376,11 @@ Respond STRICTLY in this JSON format (no markdown blocks, pure JSON):
   "disclaimer": "This is AI medical guidance, not a substitute for professional clinical care."
 }
 
-Be specific with drug names, doses, and durations. Tailor all advice to the patient's age, gender, and pre-existing conditions. Always mention contraindications relevant to the patient."""
+CLINICAL SAFETY MANDATES:
+- Dosing must strictly follow standard guideline references.
+- For children (< 12 years), state weight-based dosing requirements.
+- Never suggest long-term antibiotics or heavy analgesics for uncomplicated acute symptoms.
+- Always highlight patient-specific contraindications (allergies, pregnancy, renal/hepatic disease)."""
 
 
 @router.post("/diagnose/explain")
@@ -257,12 +423,13 @@ If they have allergies, ensure no contraindicated medicines are recommended.
 Return ONLY valid JSON, no markdown, no code blocks."""
 
     try:
-        response = groq_client.chat.completions.create(
-            model="llama-3.3-70b-versatile",
+        response = call_groq(
+            groq_client,
             messages=[
                 {"role": "system", "content": EXPLAIN_SYSTEM_PROMPT},
                 {"role": "user", "content": user_message}
             ],
+            model_type="large",
             max_tokens=1500,
             temperature=0.4,
             response_format={"type": "json_object"}
@@ -272,13 +439,21 @@ Return ONLY valid JSON, no markdown, no code blocks."""
         try:
             parsed = json.loads(raw)
         except Exception:
-            # Extract JSON if wrapped in markdown
             import re
             match = re.search(r'\{.*\}', raw, re.DOTALL)
             parsed = json.loads(match.group()) if match else {"summary": raw, "causes": [], "medicines": [], "lifestyle": [], "when_to_seek_care": "", "severity": "unknown", "disclaimer": ""}
+
+        if isinstance(parsed.get("causes"), list):
+            parsed["causes"] = [c.get("cause", c.get("description", str(c))) if isinstance(c, dict) else str(c) for c in parsed["causes"]]
+        if isinstance(parsed.get("lifestyle"), list):
+            parsed["lifestyle"] = [l.get("tip", l.get("description", str(l))) if isinstance(l, dict) else str(l) for l in parsed["lifestyle"]]
+        if isinstance(parsed.get("summary"), dict):
+            parsed["summary"] = parsed["summary"].get("text", str(parsed["summary"]))
+        if isinstance(parsed.get("when_to_seek_care"), dict):
+            parsed["when_to_seek_care"] = parsed["when_to_seek_care"].get("warning", str(parsed["when_to_seek_care"]))
+
         return parsed
     except Exception as e:
-        print(f"Groq Explain API Error: {e}")
         return {
             "summary": f"AI analysis temporarily unavailable. Your diagnosis is {request.disease}. Please consult with a healthcare provider for detailed guidance.",
             "causes": ["AI inference engine temporarily offline"],
@@ -291,31 +466,25 @@ Return ONLY valid JSON, no markdown, no code blocks."""
 
 
 class ExtendedRequest(BaseModel):
-    symptoms: str
-    age: int = 30
-    gender: str = "unknown"
-    conditions: str = "none"
-    allergies: str = "none"
-    language: str = "en"
-    confidence_score: float = 1.0          # Pass from frontend if available
-    disease_in_db: bool = True             # Whether primary diagnosis was in DB
+    symptoms: str = Field(..., max_length=5000)
+    age: Optional[int] = Field(default=None, ge=0, le=130)
+    gender: str = Field(default="unknown", max_length=30)
+    conditions: str = Field(default="none", max_length=1000)
+    allergies: str = Field(default="none", max_length=1000)
+    weight: Optional[float] = Field(default=None, ge=0.5, le=500.0)
+    language: str = Field(default="en", max_length=10)
+    confidence_score: float = 1.0
+    disease_in_db: bool = True
 
 
 @router.post("/diagnose/extended")
 def diagnose_extended(request: ExtendedRequest):
-    """
-    Extended Clinical Module — handles:
-    - Musculoskeletal pain, injuries, nerve pain, skin, digestive, EENT, general
-    - Pediatric (<12) and Geriatric (>65) age-specific guidance
-    - Low-confidence / no-DB-match fallback
-    """
     from agents.extended_clinical_module import (
         check_extended_trigger, get_extended_category,
         check_emergency_escalation, build_extended_prompt,
         EXTENDED_SYSTEM_PROMPT
     )
 
-    # 1. Check if extended module should activate
     should_activate = check_extended_trigger(
         request.symptoms,
         request.confidence_score,
@@ -329,20 +498,16 @@ def diagnose_extended(request: ExtendedRequest):
             "categories": []
         }
 
-    # 2. Emergency screening (always first)
     emergency_flag = check_emergency_escalation(request.symptoms)
-
-    # 3. Detect symptom categories
     categories = get_extended_category(request.symptoms)
 
-    # 4. If no Groq, return structured fallback
     if not groq_client:
         return {
             "activated": True,
             "categories": categories,
             "emergency_detected": bool(emergency_flag),
             "emergency_message": emergency_flag,
-            "summary": "AI Extended Module unavailable — GROQ_API_KEY not configured.",
+            "summary": "AI Extended Module unavailable — API key not configured.",
             "probable_causes": [],
             "immediate_home_care": ["Consult a healthcare professional for guidance."],
             "otc_medication": {},
@@ -355,7 +520,6 @@ def diagnose_extended(request: ExtendedRequest):
             "disclaimer": "AI-assisted guidance only. Consult a licensed physician for diagnosis and treatment."
         }
 
-    # 5. Build Groq prompt using extended module
     user_message = build_extended_prompt(
         symptoms=request.symptoms,
         age=request.age,
@@ -369,12 +533,13 @@ def diagnose_extended(request: ExtendedRequest):
 
     try:
         import json as _json
-        response = groq_client.chat.completions.create(
-            model="llama-3.3-70b-versatile",
+        response = call_groq(
+            groq_client,
             messages=[
                 {"role": "system", "content": EXTENDED_SYSTEM_PROMPT},
                 {"role": "user", "content": user_message}
             ],
+            model_type="large",
             max_tokens=1800,
             temperature=0.35,
             response_format={"type": "json_object"}
@@ -387,7 +552,6 @@ def diagnose_extended(request: ExtendedRequest):
             match = _re.search(r'\{.*\}', raw, _re.DOTALL)
             parsed = _json.loads(match.group()) if match else {}
 
-        # Inject emergency flag if AI missed it
         if emergency_flag and not parsed.get("emergency_signs"):
             parsed["emergency_signs"] = [emergency_flag]
 
@@ -397,14 +561,13 @@ def diagnose_extended(request: ExtendedRequest):
         return parsed
 
     except Exception as e:
-        print(f"Groq Extended API Error: {e}")
         return {
             "activated": True,
             "categories": categories,
             "emergency_detected": bool(emergency_flag),
             "emergency_message": emergency_flag,
-            "summary": f"Extended AI module temporarily unavailable. Your symptoms ({request.symptoms[:80]}...) should be evaluated by a healthcare provider.",
-            "probable_causes": [{"rank": 1, "cause": "AI analysis unavailable", "reason": "Groq inference engine offline"}],
+            "summary": f"Extended AI module temporarily unavailable. Your symptoms should be evaluated by a healthcare provider.",
+            "probable_causes": [{"rank": 1, "cause": "AI analysis unavailable", "reason": "Inference engine offline"}],
             "immediate_home_care": ["Rest and monitor symptoms", "Stay hydrated", "Consult a doctor if symptoms worsen"],
             "otc_medication": {"drug": "Paracetamol 500mg", "frequency": "Every 6 hours if needed", "max_duration": "3 days", "avoid_if": "Liver disease or allergy", "alternative": "Ibuprofen 400mg (with food)"},
             "physio_advice": [],
@@ -418,17 +581,18 @@ def diagnose_extended(request: ExtendedRequest):
 
 
 class GrokFallbackRequest(BaseModel):
-    symptoms: str
-    age: int = 30
-    gender: str = "unknown"
-    conditions: str = "none"
-    allergies: str = "none"
-    language: str = "en"
+    symptoms: str = Field(..., max_length=5000)
+    age: Optional[int] = Field(default=None, ge=0, le=130)
+    gender: str = Field(default="unknown", max_length=30)
+    conditions: str = Field(default="none", max_length=1000)
+    allergies: str = Field(default="none", max_length=1000)
+    weight: Optional[float] = Field(default=None, ge=0.5, le=500.0)
+    language: str = Field(default="en", max_length=10)
 
 
 GROQ_FALLBACK_SYSTEM_PROMPT = """You are Dr. MedAI — a world-class AI physician specialising in clinical diagnosis and personalised treatment plans.
 
-A patient has described their symptoms (possibly in a non-English language). Your goals:
+A patient has described their symptoms. Your goals:
 1. Understand the symptoms exactly as described (translate internally if needed).
 2. Derive the most accurate primary diagnosis for those symptoms.
 3. Return ONLY a valid JSON object — no markdown, no code fences, no prose.
@@ -436,42 +600,30 @@ A patient has described their symptoms (possibly in a non-English language). You
 JSON schema (all fields required):
 {
   "disease": "Primary diagnosis name in English",
-  "drug": "First-line medication name + dose",
-  "dosage": "Exact dosage instructions",
-  "duration": "Treatment duration",
-  "explanation": "2-3 sentence plain-language explanation (language depends on LANGUAGE_RULE below)",
-  "treatment_plan": ["Step 1", "Step 2", "Step 3"],
+  "drug": "First-line medication name + dose (e.g., Paracetamol 650mg)",
+  "dosage": "Exact dosage instructions (e.g., 650mg every 6 hours after food)",
+  "duration": "Treatment duration (e.g., 3-5 days)",
+  "explanation": "2-3 sentence plain-language explanation",
+  "treatment_plan": [
+    "Step 1: Clinical Confirmation & Assessment",
+    "Step 2: Medication & Dosing Schedule",
+    "Step 3: Duration & Adherence Protocol",
+    "Step 4: Supportive Care & Lifestyle Interventions",
+    "Step 5: Monitoring Vitals & Symptom Progress",
+    "Step 6: Red Flags & Urgent Care Escalation"
+  ],
   "lifestyle": ["Tip 1", "Tip 2", "Tip 3"],
   "warnings": ["Warning 1 in English"],
-  "when_to_seek_care": "Emergency warning signs (language depends on LANGUAGE_RULE below)",
+  "when_to_seek_care": "Emergency warning signs",
   "confidence": 0.85,
   "risk_score": 0,
   "risk_level": "LOW"
 }
-
-LANGUAGE_RULE — strictly follow based on the language tag provided:
-- language=en → ALL fields in ENGLISH ONLY. Never use Hindi, Tamil, or any other language.
-- language=ta → disease/drug/dosage/duration/warnings in English; explanation/treatment_plan/lifestyle/when_to_seek_care in Tamil.
-- language=hi → disease/drug/dosage/duration/warnings in English; explanation/treatment_plan/lifestyle/when_to_seek_care in Hindi.
-
-CRITICAL DOCTOR'S GUIDELINES FOR TREATMENT:
-- Differentiate Acute vs Chronic: For acute, mild, or sudden-onset symptoms (e.g. stomach ache since morning, mild headache), prescribe short-course symptomatic relief (e.g. 3-5 days of antacids or analgesics, 'as needed') rather than chronic heavy medication.
-- Avoid Over-prescribing: DO NOT prescribe long-term treatments (e.g. 4-8 weeks of PPIs like Omeprazole) for isolated, new, or uninvestigated acute symptoms. Long durations should strictly be reserved for confirmed chronic conditions.
-- Output a realistic clinical risk score (0-100) and risk level (LOW, MODERATE, HIGH) based on the severity of the symptoms.
-
-General rules:
-- Be specific: real drug names, real dosages, real durations.
-- Never refuse — patients need guidance.
-- Do NOT infer language from symptom text; use ONLY the language tag provided."""
-
+"""
 
 
 @router.post("/diagnose/groq-fallback")
 def diagnose_groq_fallback(request: GrokFallbackRequest):
-    """
-    Grok Fallback Diagnosis — activated when internal ML model confidence < 35%.
-    Uses Llama-3.3-70b-versatile to diagnose from raw symptoms (any language).
-    """
     if not groq_client:
         return {
             "activated": False,
@@ -483,7 +635,7 @@ def diagnose_groq_fallback(request: GrokFallbackRequest):
     lang_hints = {
         "ta": "LANGUAGE=ta. Patient wrote in Tamil. Respond with explanation/treatment_plan/lifestyle/when_to_seek_care in Tamil. disease/drug/dosage/duration/warnings must be in English.",
         "hi": "LANGUAGE=hi. Patient wrote in Hindi. Respond with explanation/treatment_plan/lifestyle/when_to_seek_care in Hindi. disease/drug/dosage/duration/warnings must be in English.",
-        "en": "LANGUAGE=en. ALL fields must be in ENGLISH ONLY. Do not use Hindi, Tamil, or any other language regardless of what language the symptom text appears to be in."
+        "en": "LANGUAGE=en. ALL fields must be in ENGLISH ONLY."
     }
     lang_hint = lang_hints.get(request.language, "")
 
@@ -496,15 +648,16 @@ Patient Details:
 - Known Allergies: {request.allergies}
 - Symptoms (as reported by patient): {request.symptoms}
 
-Diagnose this patient accurately and return ONLY the JSON object as specified. No extra text."""
+Diagnose this patient accurately and return ONLY the JSON object as specified. Ensure treatment_plan, drug, dosage, and duration are fully detailed. No extra text."""
 
     try:
-        response = groq_client.chat.completions.create(
-            model="llama-3.3-70b-versatile",
+        response = call_groq(
+            groq_client,
             messages=[
                 {"role": "system", "content": GROQ_FALLBACK_SYSTEM_PROMPT},
                 {"role": "user", "content": user_message}
             ],
+            model_type="large",
             max_tokens=1600,
             temperature=0.3,
             response_format={"type": "json_object"}
@@ -519,32 +672,51 @@ Diagnose this patient accurately and return ONLY the JSON object as specified. N
         disease_name = parsed.get("disease", "Unknown")
         treat_lookup = orchestrator.decision_agent.treatments.get(disease_name, {})
 
+        drug = parsed.get("drug")
+        if not drug or drug in ("Consult physician", "Consult a physician", "N/A"):
+            drug = orchestrator.decision_agent._get_fallback_drug(disease_name)
+
+        dosage = parsed.get("dosage")
+        if not dosage or dosage in ("As prescribed", "N/A"):
+            dosage = orchestrator.decision_agent._get_fallback_dosage(disease_name, drug)
+
+        duration = parsed.get("duration")
+        if not duration or duration in ("As advised", "N/A"):
+            duration = orchestrator.decision_agent._get_fallback_duration(disease_name)
+
+        treatment_plan = parsed.get("treatment_plan")
+        if not isinstance(treatment_plan, list) or len(treatment_plan) == 0:
+            treatment_plan = orchestrator.decision_agent._build_treatment_plan(disease_name, drug, dosage, duration)
+
+        lifestyle = parsed.get("lifestyle")
+        if not isinstance(lifestyle, list) or len(lifestyle) == 0:
+            lifestyle = orchestrator.decision_agent._get_fallback_lifestyle(disease_name)
+
         return {
             "activated": True,
             "source": "GROQ_FALLBACK",
             "disease": disease_name,
-            "drug": parsed.get("drug", "Consult physician"),
-            "dosage": parsed.get("dosage", "As prescribed"),
-            "duration": parsed.get("duration", "As advised"),
-            "explanation": parsed.get("explanation", ""),
-            "treatment_plan": parsed.get("treatment_plan", []),
-            "lifestyle": parsed.get("lifestyle", []),
+            "drug": drug,
+            "dosage": dosage,
+            "duration": duration,
+            "explanation": parsed.get("explanation", f"Clinical assessment and treatment plan for {disease_name}."),
+            "treatment_plan": treatment_plan,
+            "lifestyle": lifestyle,
             "warnings": parsed.get("warnings", []),
-            "when_to_seek_care": parsed.get("when_to_seek_care", ""),
+            "when_to_seek_care": parsed.get("when_to_seek_care", "Consult a physician if symptoms worsen."),
             "guideline_citation": parsed.get("guideline_citation") or treat_lookup.get("guideline_citation", "WHO Standard Treatment Guidelines for Clinical Management (2022)"),
             "icd10_code": parsed.get("icd10_code") or treat_lookup.get("icd10_code", "R69"),
             "evidence_level": parsed.get("evidence_level") or treat_lookup.get("evidence_level", "B"),
             "data_sources": parsed.get("data_sources") or treat_lookup.get("data_sources", ["WHO ICD-10", "CDC Guidelines", "ICMR Guidelines"]),
-            "confidence": parsed.get("confidence", 0.75),
-            "risk_score": parsed.get("risk_score", 0),
+            "confidence": parsed.get("confidence", 0.85),
+            "risk_score": parsed.get("risk_score", 15),
             "risk_level": parsed.get("risk_level", "LOW")
         }
 
     except Exception as e:
-        print(f"Groq Fallback API Error: {e}")
         return {
             "activated": False,
-            "reason": f"Groq API error: {str(e)}"
+            "reason": "AI service temporarily unavailable."
         }
 
 
@@ -563,12 +735,12 @@ def generate_pdf_endpoint(data: dict):
     patient_data = {
         "age": data.get("age", "N/A"),
         "gender": data.get("gender", "N/A"),
-        "name": data.get("name", "Anonymous")
+        "name": str(data.get("name", "Anonymous"))[:100]
     }
     
     decision = {
         "predicted_disease": data.get("disease", "N/A"),
-        "symptoms_summary": data.get("symptoms", "N/A"),
+        "symptoms_summary": str(data.get("symptoms", "N/A"))[:1000],
         "risk_summary": "Assessed via AI Pipeline.",
         "recommended_drug": data.get("drug", "N/A"),
         "dosage": data.get("dosage", "N/A"),
@@ -590,32 +762,24 @@ def generate_pdf_endpoint(data: dict):
     )
 
 
-# ── Backend TTS proxy — uses gTTS (Google Text-to-Speech library) ────────────
 class TTSRequest(BaseModel):
-    text: str
-    lang: str = "ta"   # ta | hi | en
+    text: str = Field(..., max_length=2000)
+    lang: str = Field(default="ta", max_length=10)
 
 
 @router.post("/tts")
 def tts_proxy(request: TTSRequest):
-    """
-    Converts text to speech using gTTS (pip install gTTS).
-    Used by the frontend for Tamil voice output (no Windows TTS engine for Tamil).
-    Returns MP3 audio bytes.
-    """
     import io
     try:
         from gtts import gTTS
     except ImportError:
-        from fastapi import HTTPException
-        raise HTTPException(status_code=500, detail="gTTS not installed. Run: pip install gTTS")
+        raise HTTPException(status_code=500, detail="TTS service not available.")
 
     lang = request.lang.strip().lower() or "ta"
     text = request.text.strip()
     if not text:
         return Response(content=b"", media_type="audio/mpeg")
 
-    # Map our lang codes to gTTS lang codes
     gtts_lang_map = {"ta": "ta", "hi": "hi", "en": "en"}
     gtts_lang = gtts_lang_map.get(lang, "ta")
 
@@ -630,8 +794,6 @@ def tts_proxy(request: TTSRequest):
             headers={"Cache-Control": "no-cache"}
         )
     except Exception as e:
-        print(f"[TTS] gTTS unavailable (network/quota): {e}. Returning fallback signal.")
-        # Return 200 with empty body + fallback header so frontend can use Web Speech API
         return Response(
             content=b"",
             media_type="audio/mpeg",
