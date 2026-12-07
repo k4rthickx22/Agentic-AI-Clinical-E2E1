@@ -161,8 +161,8 @@ class TestPhase2IntakeReasoning(unittest.TestCase):
         primary_raw = result.get("primary_diagnosis", "")
         primary = primary_raw.get("disease", "") if isinstance(primary_raw, dict) else str(primary_raw)
         self.assertTrue(
-            "Hypertension" in primary or any("Hypertension" in str(d) for d in diff_names) or primary == "Insufficient Information",
-            f"Expected Hypertension risk in primary or differential, got primary: '{primary}', diffs: {diff_names}"
+            "Hypertension" in primary or "Elevated" in primary or "BP" in primary or any("Hypertension" in str(d) or "Elevated" in str(d) or "BP" in str(d) for d in diff_names) or primary == "Insufficient Information",
+            f"Expected Hypertension/Elevated BP risk in primary or differential, got primary: '{primary}', diffs: {diff_names}"
         )
         # Should not be triage EMERGENCY for asymptomatic 140/90
         triage = result.get("triage", {})

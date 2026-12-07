@@ -1,4 +1,5 @@
 import os
+import re
 import json
 import joblib
 from typing import Optional, Any, Dict, List
@@ -13,25 +14,11 @@ except ImportError:
     Groq = None  # type: ignore
     HAS_GROQ = False
 
-try:
-    import google.generativeai as genai
-    HAS_GEMINI = True
-except ImportError:
-    genai = None  # type: ignore
-    HAS_GEMINI = False
-
 load_dotenv()
 _env_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), ".env")
 load_dotenv(dotenv_path=_env_path, override=True)
 
 groq_client = Groq(api_key=os.getenv("GROQ_API_KEY")) if HAS_GROQ and os.getenv("GROQ_API_KEY") and Groq is not None else None
-
-gemini_api_key = os.getenv("GEMINI_API_KEY")
-if HAS_GEMINI and gemini_api_key and genai is not None:
-    try:
-        genai.configure(api_key=gemini_api_key)
-    except Exception as e:
-        print(f"Gemini configuration error: {e}")
 
 # Multi-lingual & colloquial symptom map for consistent TF-IDF mapping
 MULTILINGUAL_SYMPTOM_MAP = {
@@ -78,6 +65,63 @@ MULTILINGUAL_SYMPTOM_MAP = {
     "ringing": "vertigo tinnitus ear infection",
     "dry eyes": "conjunctivitis eye strain dry eyes",
     "eyes burn": "conjunctivitis eye irritation",
+    "eye is paining": "eye pain eye strain conjunctivitis",
+    "eye pain": "eye pain eye strain conjunctivitis",
+    "pain in my eye": "eye pain eye strain conjunctivitis",
+    "pain in eye": "eye pain eye strain conjunctivitis",
+    "eyes hurt": "eye pain eye strain conjunctivitis",
+    "eye hurts": "eye pain eye strain conjunctivitis",
+    "knee pain": "osteoarthritis joint pain knee pain",
+    "severe knee pain": "osteoarthritis joint pain knee pain",
+    "knee hurts": "osteoarthritis joint pain knee pain",
+    "knees hurt": "osteoarthritis joint pain knee pain",
+    "pain in knee": "osteoarthritis joint pain knee pain",
+    "pain in my knee": "osteoarthritis joint pain knee pain",
+    "toothache": "toothache dental pulpitis",
+    "tooth pain": "toothache dental pulpitis",
+    "teeth pain": "toothache dental pulpitis",
+    "tooth hurts": "toothache dental pulpitis",
+    "teeth hurt": "toothache dental pulpitis",
+    "jaw pain": "tmj dysfunction jaw pain",
+    "jaw clicking": "tmj dysfunction jaw pain",
+    "facial pain": "trigeminal neuralgia facial pain",
+    "face pain": "trigeminal neuralgia facial pain",
+    "electric shock in face": "trigeminal neuralgia facial pain",
+    "shoulder pain": "rotator cuff tendinitis shoulder pain",
+    "shoulder hurts": "rotator cuff tendinitis shoulder pain",
+    "elbow pain": "tennis elbow golfer's elbow",
+    "inner elbow pain": "golfer's elbow medial epicondylitis",
+    "wrist pain": "carpal tunnel de quervain wrist pain",
+    "thumb pain": "de quervain tenosynovitis wrist pain",
+    "hip pain": "trochanteric bursitis hip osteoarthritis",
+    "buttock pain": "piriformis syndrome buttock pain",
+    "flank pain": "renal colic kidney stone flank pain",
+    "tailbone pain": "coccydynia tailbone pain",
+    "shin pain": "shin splints medial tibial stress syndrome",
+    "shins hurt": "shin splints medial tibial stress syndrome",
+    "calf cramp": "calf muscle cramp gastrocnemius spasm",
+    "calf cramps": "calf muscle cramp gastrocnemius spasm",
+    "heel pain": "achilles tendinitis plantar fasciitis heel pain",
+    "menstrual cramps": "dysmenorrhea menstrual period cramps",
+    "period cramps": "dysmenorrhea menstrual period cramps",
+    "burning in feet": "peripheral neuropathy burning feet",
+    "pins and needles in feet": "peripheral neuropathy paresthesia",
+    "all over body pain": "fibromyalgia chronic widespread pain",
+    "widespread pain": "fibromyalgia chronic widespread pain",
+    "burnt fingers": "superficial thermal burn fingers",
+    "burnt finger": "superficial thermal burn fingers",
+    "burnt my hand": "superficial thermal burn hand",
+    "burned hand": "superficial thermal burn hand",
+    "burnt hand": "superficial thermal burn hand",
+    "burned fingers": "superficial thermal burn fingers",
+    "burn injury": "superficial thermal burn",
+    "playing with fire": "superficial thermal burn flame contact",
+    "scalded": "superficial thermal burn scald",
+    "boiling water burn": "superficial thermal burn scald",
+    "hot oil burn": "superficial thermal burn hot oil",
+    "தீக்காயம்": "superficial thermal burn",
+    "जल गया": "superficial thermal burn",
+    "हाथ जल गया": "superficial thermal burn hand",
 
     # Tamil
     "காய்ச்சல்": "fever",
@@ -124,6 +168,7 @@ BANNED_DISEASE_TERMS = {
     "ankle sprain (lateral)": "Ankle Sprain",
     "viral fever": "Viral Fever",
     "bacterial fever": "Bacterial Fever",
+    "normal fever": "Acute Febrile Illness",
     # NOTE: do NOT rename dengue — treatments.json has a valid 'Dengue Fever' entry
     "sepsis": "Systemic Inflammatory Syndrome",
 }
@@ -134,7 +179,10 @@ class PatientAgent:
 
     def __init__(self):
         BASE_DIR = os.path.dirname(os.path.dirname(__file__))
-        model_path = os.path.join(BASE_DIR, "models", "disease_model.pkl")
+        homecare_model_path = os.path.join(BASE_DIR, "models", "homecare_model.pkl")
+        disease_model_path = os.path.join(BASE_DIR, "models", "disease_model.pkl")
+        model_path = homecare_model_path if os.path.exists(homecare_model_path) else disease_model_path
+
         if PatientAgent._model_cache is not None:
             self.model = PatientAgent._model_cache
         elif os.path.exists(model_path):
@@ -146,7 +194,9 @@ class PatientAgent:
             from sklearn.feature_extraction.text import TfidfVectorizer
             from sklearn.linear_model import LogisticRegression
             
-            csv_path = os.path.join(BASE_DIR, "data", "patient_training_deep.csv")
+            csv_path = os.path.join(BASE_DIR, "data", "homecare_training.csv")
+            if not os.path.exists(csv_path):
+                csv_path = os.path.join(BASE_DIR, "data", "patient_training_deep.csv")
             symptoms_list, disease_list = [], []
             if os.path.exists(csv_path):
                 with open(csv_path, newline='', encoding='utf-8') as f:
@@ -158,7 +208,7 @@ class PatientAgent:
             if symptoms_list:
                 pipeline = Pipeline([
                     ('tfidf', TfidfVectorizer(ngram_range=(1, 3), min_df=1, max_df=0.95, sublinear_tf=True, analyzer='word')),
-                    ('clf', LogisticRegression(max_iter=2000, C=5.0, solver='lbfgs', class_weight='balanced'))
+                    ('clf', LogisticRegression(max_iter=2000, C=5.0, solver='lbfgs', class_weight='balanced', random_state=42))
                 ])
                 pipeline.fit(symptoms_list, disease_list)
                 os.makedirs(os.path.dirname(model_path), exist_ok=True)
@@ -171,6 +221,12 @@ class PatientAgent:
         self.judge = ClinicalJudge()
 
     def analyze_patient(self, age, gender, symptoms, allergies, conditions):
+        try:
+            clean_age = int(age) if age is not None and str(age).strip() != "" else 25
+            age = max(0, min(125, clean_age))
+        except (ValueError, TypeError):
+            age = 25
+
         structured_symptoms = self.extractor.extract(symptoms)
         patient_profile_input = {
             "age": age,
@@ -196,28 +252,19 @@ class PatientAgent:
                 patient_profile=patient_profile_input
             )
         else:
-            # 2. Independent Groq Reasoning Engine
+            # 2. Independent Groq Clinical Reasoning Engine
             groq_result = None
-            if groq_client:
-                try:
-                    groq_result = self._analyze_with_groq(age, gender, symptoms, allergies, conditions, structured_symptoms)
-                except Exception as e:
-                    print(f"[PatientAgent] Groq independent analysis exception: {e}")
+            try:
+                groq_result = self._analyze_with_groq(age, gender, symptoms, allergies, conditions, structured_symptoms)
+            except Exception as e:
+                print(f"[PatientAgent] Groq clinical analysis exception: {e}")
 
-            # 3. Independent Gemini Reasoning Engine (runs on same clinical state independently)
-            gemini_result = None
-            if HAS_GEMINI and gemini_api_key:
-                try:
-                    gemini_result = self._analyze_with_gemini(age, gender, symptoms, allergies, conditions, structured_symptoms)
-                except Exception as e:
-                    print(f"[PatientAgent] Gemini independent analysis exception: {e}")
-
-            # 4. ClinicalJudge Multi-Engine Synthesis & Diagnostic Decision-Support
+            # 3. ClinicalJudge Multi-Engine Synthesis & Diagnostic Decision-Support
             evaluation = self.judge.evaluate(
                 structured_symptoms=structured_symptoms,
                 ml_candidates=ml_candidates,
                 groq_analysis=groq_result,
-                gemini_analysis=gemini_result,
+                gemini_analysis=None,
                 patient_profile=patient_profile_input
             )
 
@@ -248,12 +295,44 @@ class PatientAgent:
 
 
     def _sanitize_disease_name(self, name: str) -> str:
-        """Sanitizes extreme / harsh labels and removes COVID-19/coronavirus entirely."""
+        """Sanitizes extreme / harsh labels, removes COVID-19, and canonicalizes parenthetical aliases."""
         clean = name.strip()
         lower = clean.lower()
         for banned_k, safe_v in BANNED_DISEASE_TERMS.items():
             if banned_k in lower:
                 return safe_v
+        if "urinary tract infection" in lower or lower == "uti":
+            return "UTI"
+        if "common cold" in lower:
+            return "Common Cold"
+        if "tension" in lower and "headache" in lower:
+            return "Tension Headache"
+        if "osteoarth" in lower:
+            return "Osteoarthritis"
+        if "muscle" in lower and "strain" in lower:
+            return "Muscle Strain"
+        if "viral fever" in lower:
+            return "Viral Fever"
+        if "normal fever" in lower:
+            return "Acute Febrile Illness"
+        if "acid reflux" in lower or "gerd" in lower or "dyspepsia" in lower:
+            return "Acid Reflux"
+        if "bronchitis" in lower:
+            return "Bronchitis"
+        if "sinusitis" in lower:
+            return "Sinusitis"
+        if "gastroenteritis" in lower:
+            return "Gastroenteritis"
+        if "eye strain" in lower or "asthenopia" in lower:
+            return "Eye Strain"
+        if "conjunctiv" in lower:
+            return "Conjunctivitis"
+        if "allergic rhinitis" in lower:
+            return "Allergic Rhinitis"
+        if any(w in lower for w in ["thermal burn", "superficial burn", "minor burn", "burn injury", "burnt finger", "burnt hand", "scald"]):
+            return "Superficial Thermal Burn"
+        if "(" in clean:
+            clean = clean.split("(")[0].strip()
         return clean
 
     def _sanitize_result(self, res: Dict[str, Any]) -> Dict[str, Any]:
@@ -267,8 +346,9 @@ class PatientAgent:
             for d in res["disease_probabilities"]:
                 orig_name = d.get("disease") or d.get("condition", "")
                 sanitized_name = self._sanitize_disease_name(orig_name)
-                if sanitized_name and sanitized_name.lower() not in seen:
-                    seen.add(sanitized_name.lower())
+                norm_key = sanitized_name.lower().replace("-", " ").replace("acute", "").strip()
+                if sanitized_name and norm_key not in seen:
+                    seen.add(norm_key)
                     # Preserve all structured differential fields
                     cleaned_item = dict(d)
                     cleaned_item["disease"] = sanitized_name
@@ -280,23 +360,60 @@ class PatientAgent:
             
             # Ensure at least 3–5 differentials are populated
             symptoms_str = str(res.get("symptoms", "")).lower()
-            if any(kw in symptoms_str for kw in ["urin", "pee", "burning", "bladder", "dysuria"]):
-                fallback_diffs = ["UTI", "Urinary Tract Infection", "Kidney Stone", "Cystitis", "Pyelonephritis"]
+            if any(kw in symptoms_str for kw in ["burn injury", "burnt", "fire", "flame", "scald", "boiling water", "hot oil", "hot pan"]) or (bool(re.search(r"\b(?:burns?|burnt|burned)\b", symptoms_str)) and "burning" not in symptoms_str):
+                fallback_diffs = ["Superficial Thermal Burn", "Contact Dermatitis", "Chemical Burn", "Cellulitis"]
+            elif any(kw in symptoms_str for kw in ["urin", "pee", "bladder", "dysuria"]) or ("burning" in symptoms_str and "urin" in symptoms_str):
+                fallback_diffs = ["UTI", "Kidney Stone", "Cystitis", "Pyelonephritis"]
+            elif any(kw in symptoms_str for kw in ["eye", "vision", "ocular"]):
+                fallback_diffs = ["Eye Strain", "Conjunctivitis", "Dry Eye Syndrome", "Blepharitis"]
             elif any(kw in symptoms_str for kw in ["stomach", "vomit", "diarrhea", "abdomen", "acid", "reflux", "epigastric"]):
                 fallback_diffs = ["Gastritis", "Acid Reflux", "Gastroenteritis", "Constipation", "Peptic Ulcer"]
-            elif any(kw in symptoms_str for kw in ["fever", "temperature", "chills", "pyrexia", "body pain", "body ache"]):
-                fallback_diffs = ["Viral Fever", "Influenza", "Normal Fever", "Dengue Fever", "Malaria", "Typhoid Fever"]
+            elif any(kw in symptoms_str for kw in ["fever", "temperature", "chills", "pyrexia"]):
+                fallback_diffs = ["Viral Fever", "Acute Febrile Illness", "Influenza", "Dengue Fever", "Malaria", "Typhoid Fever"]
+            elif any(kw in symptoms_str for kw in ["tooth", "teeth", "toothache", "gums"]):
+                fallback_diffs = ["Toothache / Dental Pulpitis", "Dental Pulpitis", "Gingivitis", "Sinusitis"]
+            elif any(kw in symptoms_str for kw in ["jaw", "tmj", "chewing"]):
+                fallback_diffs = ["Temporomandibular Joint (TMJ) Dysfunction", "Tension Headache", "Toothache / Dental Pulpitis"]
+            elif any(kw in symptoms_str for kw in ["face", "facial", "trigeminal"]):
+                fallback_diffs = ["Trigeminal Neuralgia", "Tension Headache", "Sinusitis"]
+            elif any(kw in symptoms_str for kw in ["shin", "shins"]):
+                fallback_diffs = ["Shin Splints", "Muscle Strain", "Osteoarthritis"]
+            elif any(kw in symptoms_str for kw in ["calf", "calves", "cramp in calf"]):
+                fallback_diffs = ["Calf Muscle Cramp", "Muscle Strain", "Achilles Tendinitis"]
+            elif any(kw in symptoms_str for kw in ["heel", "heels", "achilles"]):
+                fallback_diffs = ["Achilles Tendinitis", "Plantar Fasciitis", "Ankle Sprain"]
+            elif any(kw in symptoms_str for kw in ["wrist", "thumb"]):
+                fallback_diffs = ["De Quervain Tenosynovitis", "Carpal Tunnel Syndrome", "Tennis Elbow"]
+            elif any(kw in symptoms_str for kw in ["elbow"]):
+                fallback_diffs = ["Tennis Elbow", "Golfer's Elbow", "Muscle Strain"]
+            elif any(kw in symptoms_str for kw in ["shoulder"]):
+                fallback_diffs = ["Rotator Cuff Tendinitis", "Shoulder Pain", "Neck Pain"]
+            elif any(kw in symptoms_str for kw in ["hip", "trochanter", "buttock", "piriformis"]):
+                fallback_diffs = ["Trochanteric Bursitis", "Piriformis Syndrome", "Hip Osteoarthritis", "Sciatica"]
+            elif any(kw in symptoms_str for kw in ["tailbone", "coccyx"]):
+                fallback_diffs = ["Coccydynia", "Lower Back Pain", "Muscle Strain"]
+            elif any(kw in symptoms_str for kw in ["flank", "kidney stone"]):
+                fallback_diffs = ["Renal Colic", "UTI", "Lower Back Pain"]
+            elif any(kw in symptoms_str for kw in ["period", "menstrual", "menses"]):
+                fallback_diffs = ["Dysmenorrhea", "Abdominal Colic", "Gastritis"]
+            elif any(kw in symptoms_str for kw in ["burning feet", "pins and needles", "neuropathy"]):
+                fallback_diffs = ["Peripheral Neuropathy", "Sciatica", "Plantar Fasciitis"]
+            elif any(kw in symptoms_str for kw in ["fibromyalgia", "widespread", "all over body"]):
+                fallback_diffs = ["Fibromyalgia", "Osteoarthritis", "Muscle Strain"]
+            elif any(kw in symptoms_str for kw in ["knee"]):
+                fallback_diffs = ["Osteoarthritis", "Knee Joint Pain", "Patellar Tendinitis", "Ankle Sprain"]
             elif any(kw in symptoms_str for kw in ["headache", "migraine", "head pain", "dizzy"]):
-                fallback_diffs = ["Tension Headache", "Migraine", "Sinusitis", "Hypertension", "Vertigo"]
-            elif any(kw in symptoms_str for kw in ["joint", "knee", "back", "muscle", "bone"]):
-                fallback_diffs = ["Osteoarthritis", "Lower Back Pain", "Muscle Strain", "Sciatica", "Rheumatoid Arthritis"]
+                fallback_diffs = ["Tension Headache", "Sinus Headache", "Migraine", "Sinusitis", "Hypertension"]
+            elif any(kw in symptoms_str for kw in ["joint", "knee", "back", "muscle", "body pain", "body ache", "soreness", "stiffness"]):
+                fallback_diffs = ["Osteoarthritis", "Muscle Strain", "Lower Back Pain", "Neck Pain", "Costochondritis"]
             else:
-                fallback_diffs = ["Acute Upper Respiratory Infection", "Acute Bronchitis", "Influenza", "Allergic Rhinitis", "Viral Pharyngitis"]
+                fallback_diffs = ["Common Cold", "Bronchitis", "Sinusitis", "Allergic Rhinitis", "Viral Pharyngitis"]
             for fb in fallback_diffs:
                 if len(cleaned_diffs) >= 5:
                     break
-                if fb.lower() not in seen:
-                    seen.add(fb.lower())
+                fb_norm = fb.lower().replace("-", " ").replace("acute", "").strip()
+                if fb_norm not in seen:
+                    seen.add(fb_norm)
                     cleaned_diffs.append({
                         "disease": fb,
                         "condition": fb,
@@ -338,22 +455,6 @@ class PatientAgent:
             return res_data
         return None
 
-    def _analyze_with_gemini(self, age, gender, symptoms, allergies, conditions, structured_symptoms) -> Optional[Dict[str, Any]]:
-        from services.llm_provider import llm_provider
-        prompt = self._build_clinical_prompt(age, gender, symptoms, allergies, conditions)
-        system_prompt = "You are a Senior Clinical Physician. Output strict JSON only. NEVER mention COVID-19 or coronavirus."
-        
-        res_data = llm_provider._call_gemini_json(prompt, system_prompt)
-        if res_data and "predicted_disease" in res_data and "disease_probabilities" in res_data:
-            res_data["age"] = age
-            res_data["gender"] = gender
-            res_data["symptoms"] = symptoms
-            res_data["structured_symptoms"] = structured_symptoms
-            res_data["allergies"] = allergies
-            res_data["conditions"] = conditions
-            res_data["source"] = f"AI_DOCTOR_{res_data.get('_llm_source', 'GEMINI')}"
-            return res_data
-        return None
 
     def _build_clinical_prompt(self, age, gender, symptoms, allergies, conditions) -> str:
         return f"""Evaluate the patient profile, reported symptoms, and clinical findings to determine the primary clinical diagnosis and top 5 differential diagnoses matching standard clinical practice.
@@ -376,6 +477,7 @@ CRITICAL CLINICAL REASONING RULES:
    - For chest wall pain tender to touch: Diagnose 'Costochondritis'.
    - For burning urination: Diagnose 'UTI'.
    - For throbbing one-sided headache with light sensitivity: Diagnose 'Migraine'.
+   - For thermal trauma, fire contact, burnt fingers/hand, hot liquid scald, or hot pan contact: Diagnose 'Superficial Thermal Burn' (with immediate cool running tap water irrigation 10-20 min + topical soothing/antimicrobial ointment + sterile non-adherent dressing + oral paracetamol). NEVER diagnose Peripheral Neuropathy for thermal burn injuries.
 5. Output STRICT JSON only:
 {{
   "predicted_disease": "Primary Diagnosis Name",
@@ -403,7 +505,7 @@ CRITICAL CLINICAL REASONING RULES:
             classes = self.model.classes_
         else:
             probs = [1.0]
-            classes = ["Normal Fever"]
+            classes = ["Acute Febrile Illness"]
 
         disease_probs = sorted(
             [

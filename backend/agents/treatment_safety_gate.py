@@ -74,7 +74,7 @@ class TreatmentSafetyGate:
         clinician_required = False
 
         # ── PRIORITY 1: EMERGENCY & RED-FLAG ESCALATION ───────────────────────
-        if diagnostic_outcome == "RED_FLAG_ESCALATION" or triage_level == "HIGH" or len(rf_list) > 0:
+        if diagnostic_outcome == "RED_FLAG_ESCALATION" or len(rf_list) > 0:
             tx["recommended_drug"] = "Emergency Medical Evaluation Required — Medication Withheld"
             tx["dosage"] = "N/A — Immediate hospital transport indicated"
             tx["duration"] = "Immediate: Dial 108 / 911 / 112 or present to nearest emergency department"
@@ -234,6 +234,40 @@ class TreatmentSafetyGate:
             if w not in gate_warnings:
                 gate_warnings.append(w)
 
+        # ── PRIORITY 5.5: ANTIBIOTIC STEWARDSHIP CHECK ────────────────────────
+        ANTIBIOTIC_KEYWORDS = ("amoxicillin", "azithromycin", "ciprofloxacin", "augmentin", "doxycycline", "nitrofurantoin", "levofloxacin", "antibiotic", "cephalexin", "penicillin")
+        VIRAL_OR_SELF_LIMITING = ("common cold", "viral", "influenza", "allergic rhinitis", "mild diarrhea", "gastroenteritis", "tension headache", "muscle strain")
+        disease_lower = tx.get("predicted_disease", "").lower()
+        if any(abx in rec_drug.lower() for abx in ANTIBIOTIC_KEYWORDS) and any(v in disease_lower for v in VIRAL_OR_SELF_LIMITING):
+            block_msg = f"Antibiotic stewardship violation: Systemic antibacterial '{rec_drug}' is strictly withheld for self-limiting/viral condition '{tx.get('predicted_disease')}'."
+            blocking_reasons.append(block_msg)
+            gate_warnings.append(f"🛡️ Antibiotic Stewardship: {block_msg}")
+            tx["recommended_drug"] = "Medication Withheld — Antibiotic Stewardship (Viral/Self-Limiting Illness)"
+            tx["dosage"] = "Supportive care / Hydration"
+            tx["duration"] = "Symptomatic duration"
+            tx["explanation"] = block_msg
+            tx["warnings"] = tx.get("warnings", []) + [block_msg]
+            return {
+                "treatment_outcome": TreatmentOutcomeStatus.TREATMENT_BLOCKED.value,
+                "treatment_safety": {
+                    "gate_passed": False,
+                    "allergy_status": allergy_eval["status"],
+                    "contraindication_status": "EVALUATED",
+                    "interaction_status": "EVALUATED",
+                    "dose_status": "BLOCKED",
+                    "stewardship_status": "BLOCKED_STEWARDSHIP",
+                    "blocking_reasons": blocking_reasons,
+                    "warnings": gate_warnings
+                },
+                "treatment_options": [],
+                "supportive_guidance": [
+                    "Antibiotics are ineffective and inappropriate for viral and self-limiting illnesses.",
+                    "Focus on hydration, rest, and targeted OTC supportive remedies."
+                ],
+                "clinician_required": False,
+                "adjusted_treatment": tx
+            }
+
         # ── PRIORITY 6: DRUG INTERACTION ENGINE CHECK ─────────────────────────
         ddi_eval = self.interaction_agent.evaluate_interactions(tx, patient_profile)
         if ddi_eval["is_blocked"]:
@@ -293,7 +327,8 @@ class TreatmentSafetyGate:
             "prednisolone", "insulin", "atorvastatin"
         )
         RECOGNIZED_OTC_AGENTS = (
-            "paracetamol", "acetaminophen", "ibuprofen", "cetirizine", "loratadine",
+            "paracetamol", "acetaminophen", "ibuprofen", "aspirin", "naproxen",
+            "diclofenac", "gel", "menthol", "topical", "balm", "cetirizine", "loratadine",
             "diphenhydramine", "antacid", "ors", "oral rehydration", "saline",
             "steam", "dextromethorphan", "guafenesin", "guaifenesin", "lozenges",
             "calamine", "hydrocortisone", "permethrin", "none", "withheld"

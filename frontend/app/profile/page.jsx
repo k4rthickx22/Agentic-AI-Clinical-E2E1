@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { getMe, updateProfile, getUserActivity, logout, getStoredUser, clearHistory } from "@/services/api";
+import { getMe, updateProfile, getUserActivity, logout, getStoredUser, clearHistory, triggerPdfDownload } from "@/services/api";
 import { t } from "@/lib/i18n";
 
 const ACCENT = "#3b7eff";
@@ -80,6 +80,34 @@ export default function ProfilePage() {
   const [loadingActivity, setLoadingActivity] = useState(true);
   const [saveMsg, setSaveMsg] = useState("");
   const [clearingActivity, setClearingActivity] = useState(false);
+  const [selectedConsultation, setSelectedConsultation] = useState(null);
+  const [downloadingPdf, setDownloadingPdf] = useState(false);
+
+  const handleDownloadPdf = async (consultation) => {
+    if (!consultation || downloadingPdf) return;
+    setDownloadingPdf(true);
+    try {
+      const payload = {
+        name: user?.name || "Patient",
+        age: consultation.age || "N/A",
+        gender: consultation.gender || "N/A",
+        disease: consultation.disease || "N/A",
+        symptoms: consultation.symptoms || "N/A",
+        drug: consultation.drug || "N/A",
+        dosage: consultation.dosage || "As prescribed",
+        duration: consultation.duration || "As advised",
+        lifestyle: Array.isArray(consultation.lifestyle) ? consultation.lifestyle : [],
+        warnings: [],
+        triage: consultation.triage || "LOW"
+      };
+      await triggerPdfDownload(payload, `Clinical_Report_${(consultation.disease || "Record").replace(/\s+/g, "_")}.pdf`);
+    } catch (err) {
+      console.error("PDF download failed:", err);
+      alert("Failed to download PDF report. Please check server connectivity.");
+    } finally {
+      setDownloadingPdf(false);
+    }
+  };
 
   useEffect(() => {
     const stored = getStoredUser();
@@ -315,25 +343,120 @@ export default function ProfilePage() {
                   </button>
                 </div>
               ) : (
-                activity.map((a, i) => (
-                  <div
-                    key={a.id}
-                    style={{ padding: "12px 10px", borderRadius: 12, display: "flex", gap: 14, alignItems: "center", cursor: "default", transition: "background 0.15s", animation: `slideIn 0.3s ease ${i * 0.04}s both` }}
-                    onMouseEnter={(e) => { e.currentTarget.style.background = "rgba(255,255,255,0.04)"; }}
-                    onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; }}
-                  >
-                    <div style={{ width: 38, height: 38, borderRadius: 11, background: `rgba(${triageBg(a.triage)},0.1)`, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                      {a.triage === "HIGH" ? <IconAlertHigh /> : a.triage === "MODERATE" ? <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={WARNING} strokeWidth="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> : <IconCheck />}
+                activity.map((a, i) => {
+                const isSelected = selectedConsultation?.id === a.id;
+                return (
+                  <div key={a.id} style={{ marginBottom: 8 }}>
+                    <div
+                      onClick={() => setSelectedConsultation(isSelected ? null : a)}
+                      role="button"
+                      tabIndex={0}
+                      onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") setSelectedConsultation(isSelected ? null : a); }}
+                      style={{
+                        padding: "12px 14px",
+                        borderRadius: 14,
+                        display: "flex",
+                        gap: 14,
+                        alignItems: "center",
+                        cursor: "pointer",
+                        transition: "all 0.18s",
+                        background: isSelected ? "rgba(59,126,255,0.12)" : "rgba(255,255,255,0.02)",
+                        border: `1px solid ${isSelected ? "rgba(59,126,255,0.35)" : "rgba(255,255,255,0.06)"}`,
+                        animation: `slideIn 0.3s ease ${i * 0.04}s both`
+                      }}
+                      onMouseEnter={(e) => { if (!isSelected) e.currentTarget.style.background = "rgba(255,255,255,0.05)"; }}
+                      onMouseLeave={(e) => { if (!isSelected) e.currentTarget.style.background = "rgba(255,255,255,0.02)"; }}
+                    >
+                      <div style={{ width: 38, height: 38, borderRadius: 11, background: `rgba(${triageBg(a.triage)},0.12)`, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                        {a.triage === "HIGH" ? <IconAlertHigh /> : a.triage === "MODERATE" ? <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={WARNING} strokeWidth="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> : <IconCheck />}
+                      </div>
+                      <div style={{ flex: 1, minWidth: 0 }}>
+                        <div style={{ fontSize: 14, fontWeight: 700, marginBottom: 2 }}>{a.disease}</div>
+                        <div style={{ fontSize: 12, color: TEXT2 }}>{a.drug} · {a.date}</div>
+                        {a.symptoms && (
+                          <div style={{ fontSize: 11.5, color: TEXT3, marginTop: 2, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                            {a.symptoms}
+                          </div>
+                        )}
+                      </div>
+                      <div style={{ display: "flex", alignItems: "center", gap: 10, flexShrink: 0 }}>
+                        <div className="tag" style={{ background: `rgba(${triageBg(a.triage)},0.12)`, border: `1px solid rgba(${triageBg(a.triage)},0.25)`, color: TRIAGE_COLOR[a.triage] || SUCCESS, fontSize: 11 }}>
+                          {a.triage}
+                        </div>
+                        <span style={{ fontSize: 11, color: TEXT3, transition: "transform 0.2s", transform: isSelected ? "rotate(180deg)" : "none" }}>
+                          ▼
+                        </span>
+                      </div>
                     </div>
-                    <div style={{ flex: 1 }}>
-                      <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 2 }}>{a.disease}</div>
-                      <div style={{ fontSize: 12, color: TEXT2 }}>{a.drug} · {a.date}</div>
-                    </div>
-                    <div className="tag" style={{ background: `rgba(${triageBg(a.triage)},0.1)`, border: `1px solid rgba(${triageBg(a.triage)},0.2)`, color: TRIAGE_COLOR[a.triage] || SUCCESS, fontSize: 11 }}>
-                      {a.triage}
-                    </div>
+
+                    {/* Detailed expandable drawer when consultation is clicked */}
+                    {isSelected && (
+                      <div style={{
+                        marginTop: 6,
+                        padding: "18px 20px",
+                        borderRadius: 14,
+                        background: "linear-gradient(145deg, rgba(15,23,42,0.85) 0%, rgba(3,7,18,0.95) 100%)",
+                        border: "1px solid rgba(59,126,255,0.25)",
+                        animation: "fadeUp 0.25s ease"
+                      }}>
+                        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 10, marginBottom: 14 }}>
+                          <div style={{ padding: "10px 12px", borderRadius: 10, background: "rgba(255,255,255,0.03)", border: `1px solid ${BORDER}` }}>
+                            <div style={{ fontSize: 10, color: TEXT3, fontWeight: 700 }}>PRESCRIBED DRUG</div>
+                            <div style={{ fontSize: 13, fontWeight: 700, color: ACCENT, marginTop: 2 }}>{a.drug || "N/A"}</div>
+                          </div>
+                          <div style={{ padding: "10px 12px", borderRadius: 10, background: "rgba(255,255,255,0.03)", border: `1px solid ${BORDER}` }}>
+                            <div style={{ fontSize: 10, color: TEXT3, fontWeight: 700 }}>DOSAGE</div>
+                            <div style={{ fontSize: 13, fontWeight: 600, color: TEXT, marginTop: 2 }}>{a.dosage || "As prescribed"}</div>
+                          </div>
+                          <div style={{ padding: "10px 12px", borderRadius: 10, background: "rgba(255,255,255,0.03)", border: `1px solid ${BORDER}` }}>
+                            <div style={{ fontSize: 10, color: TEXT3, fontWeight: 700 }}>DURATION</div>
+                            <div style={{ fontSize: 13, fontWeight: 600, color: TEXT, marginTop: 2 }}>{a.duration || "As advised"}</div>
+                          </div>
+                        </div>
+
+                        {a.symptoms && (
+                          <div style={{ marginBottom: 12, padding: "10px 12px", borderRadius: 10, background: "rgba(255,255,255,0.02)", border: `1px solid ${BORDER}` }}>
+                            <div style={{ fontSize: 10, color: TEXT3, fontWeight: 700, marginBottom: 3 }}>REPORTED CHIEF COMPLAINT</div>
+                            <div style={{ fontSize: 12.5, color: TEXT2, lineHeight: 1.5 }}>{a.symptoms}</div>
+                          </div>
+                        )}
+
+                        {Array.isArray(a.lifestyle) && a.lifestyle.length > 0 && (
+                          <div style={{ marginBottom: 14, padding: "10px 12px", borderRadius: 10, background: "rgba(48,209,88,0.04)", border: "1px solid rgba(48,209,88,0.18)" }}>
+                            <div style={{ fontSize: 10, color: SUCCESS, fontWeight: 700, marginBottom: 4 }}>🌿 LIFESTYLE &amp; RECOVERY GUIDANCE</div>
+                            <div style={{ display: "flex", flexDirection: "column", gap: 3 }}>
+                              {a.lifestyle.slice(0, 3).map((tip, tIdx) => (
+                                <div key={tIdx} style={{ fontSize: 12, color: TEXT2, display: "flex", gap: 6, alignItems: "flex-start" }}>
+                                  <span style={{ color: SUCCESS }}>•</span>
+                                  <span>{typeof tip === "string" ? tip : tip.tip || tip.description || JSON.stringify(tip)}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+
+                        <div style={{ display: "flex", gap: 10, flexWrap: "wrap", justifyContent: "flex-end" }}>
+                          <button
+                            className="btn btn-secondary"
+                            onClick={() => router.push(`/clinic?symptoms=${encodeURIComponent(a.symptoms || "")}`)}
+                            style={{ fontSize: 12.5, padding: "8px 14px" }}
+                          >
+                            🩺 Open in Clinic Workspace
+                          </button>
+                          <button
+                            className="btn btn-primary"
+                            onClick={() => handleDownloadPdf(a)}
+                            disabled={downloadingPdf}
+                            style={{ fontSize: 12.5, padding: "8px 16px" }}
+                          >
+                            {downloadingPdf ? "Generating PDF..." : "📄 Download PDF Report"}
+                          </button>
+                        </div>
+                      </div>
+                    )}
                   </div>
-                ))
+                );
+              })
               )}
             </div>
           </div>

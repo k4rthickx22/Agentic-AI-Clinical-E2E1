@@ -15,17 +15,22 @@ class SeverityAgent:
         # ----------------------------------
         # 1️⃣ Symptom Intensity Modifiers
         # ----------------------------------
-        if structured.get("severity") == "severe":
-            emergency_score += 25
+        if structured.get("severity") == "severe" or any(kw in symptoms_text for kw in ("severe", "unbearable", "excruciating", "violent", "crushing", "extreme")):
+            emergency_score += 35
             reasons.append("High symptom intensity reported (severe/crushing/unbearable)")
-        elif structured.get("severity") == "moderate":
-            emergency_score += 15
-            reasons.append("Moderate symptom intensity reported (increasing/more pain)")
+        elif structured.get("severity") == "moderate" or any(kw in symptoms_text for kw in ("moderate", "worsening", "increasing", "persistent")):
+            emergency_score += 20
+            reasons.append("Moderate symptom intensity reported (increasing/persistent)")
 
         # ----------------------------------
         # 2️⃣ Specific Clinical Signals & Home Measurements
         # ----------------------------------
         measurements = structured.get("home_measurements", {})
+
+        # Severe coughing / chronic cough
+        if (structured.get("cough") and structured.get("severity") == "severe") or any(kw in symptoms_text for kw in ("severe cough", "severe coughing", "unbearable cough", "paroxysmal cough", "coughing fits", "cough for 3 weeks", "more than 3 weeks")):
+            emergency_score += 25
+            reasons.append("Severe persistent/paroxysmal coughing detected — potential lower respiratory compromise requiring clinical evaluation")
 
         # Low SpO2 Hypoxia check (<93%) or severe acute gasping
         if measurements.get("spo2_percent") and measurements["spo2_percent"] < 93:
@@ -87,9 +92,9 @@ class SeverityAgent:
             emergency_score += 40
             reasons.append("⚠️ Altered consciousness/confusion detected — neurological risk factor")
 
-        if structured.get("vomiting") and structured.get("severity") == "severe":
-            emergency_score += 15
-            reasons.append("Severe persistent vomiting")
+        if structured.get("vomiting"):
+            emergency_score += 10
+            reasons.append("Active vomiting reported — hydration and electrolyte monitoring advised")
 
         if structured.get("rash"):
             emergency_score += 10
@@ -111,18 +116,12 @@ class SeverityAgent:
             emergency_score += 15
             reasons.append("Abdominal pain with vomiting — acute GI risk")
 
-
         # ----------------------------------
         # 3️⃣ Duration & Disease Risk
         # ----------------------------------
         if structured.get("duration_days") and structured["duration_days"] >= 5:
             emergency_score += 10
             reasons.append("Symptoms persisting for >5 days")
-
-        top_prob = probabilities[0]["probability"] if probabilities else 0.8
-        if top_prob > 0.80:
-            emergency_score += 10
-            reasons.append("High confidence clinical diagnosis match")
 
         high_risk_diseases = [
             "Pneumonia", "Dengue Fever", "Asthma", "Sepsis", "Costochondritis", "Musculoskeletal Chest Pain", "Typhoid Fever"

@@ -1,0 +1,1312 @@
+{
+  "version": "1.0.0",
+  "last_updated": "2026-08-26",
+  "scope_definitions": {
+    "HOME_CARE_SUPPORTED": "Common, self-limiting, uncomplicated conditions safe for home-care decision support and supportive guidance.",
+    "CLINICIAN_REVIEW_REQUIRED": "Chronic, complex, or prescription-dependent conditions requiring clinical review or physical examination.",
+    "DIAGNOSTIC_TESTING_REQUIRED": "Infectious, vector-borne, or metabolic conditions requiring laboratory or diagnostic confirmation.",
+    "URGENT_MEDICAL_EVALUATION": "Acute illnesses carrying risk of rapid deterioration requiring same-day physician evaluation.",
+    "EMERGENCY_ESCALATION": "Life-threatening red flag conditions requiring immediate emergency hospital transport."
+  },
+  "conditions": {
+    "Tension Headache": {
+      "category": "HOME_CARE_SUPPORTED",
+      "home_care_eligible": true,
+      "required_symptoms": [
+        "headache"
+      ],
+      "red_flags": [
+        "thunderclap onset",
+        "sudden worst headache of life",
+        "focal weakness",
+        "stiff neck",
+        "fever",
+        "visual loss"
+      ],
+      "escalation_level": "NONE",
+      "guideline_citation": "NICE CG150 / ICHD-3 Criteria"
+    },
+    "Eye Strain": {
+      "category": "HOME_CARE_SUPPORTED",
+      "home_care_eligible": true,
+      "required_symptoms": [
+        "eye pain",
+        "eye discomfort",
+        "dry eyes",
+        "headache"
+      ],
+      "red_flags": [
+        "vision loss",
+        "severe eye redness",
+        "photophobia",
+        "halos around lights"
+      ],
+      "escalation_level": "NONE",
+      "guideline_citation": "AAO Preferred Practice Pattern: Digital Eye Strain Protocol"
+    },
+    "Common Cold": {
+      "category": "HOME_CARE_SUPPORTED",
+      "home_care_eligible": true,
+      "required_symptoms": [
+        "cough",
+        "runny_nose",
+        "sneezing",
+        "sore_throat",
+        "nasal_congestion"
+      ],
+      "red_flags": [
+        "stridor",
+        "severe breathlessness",
+        "hemoptysis",
+        "high persistent fever >39C",
+        "chest pain"
+      ],
+      "escalation_level": "NONE",
+      "guideline_citation": "WHO Pocket Book of Primary Care / ICMR Guidance"
+    },
+    "Muscle Strain": {
+      "category": "HOME_CARE_SUPPORTED",
+      "home_care_eligible": true,
+      "required_symptoms": [
+        "muscle soreness",
+        "body ache",
+        "localized muscle pain"
+      ],
+      "red_flags": [
+        "inability to bear weight",
+        "joint deformity",
+        "dark brown tea-colored urine",
+        "compartment swelling",
+        "fever"
+      ],
+      "escalation_level": "NONE",
+      "guideline_citation": "AAFP Musculoskeletal Guidelines"
+    },
+    "Sinus Headache": {
+      "category": "HOME_CARE_SUPPORTED",
+      "home_care_eligible": true,
+      "required_symptoms": [
+        "facial pressure",
+        "headache",
+        "nasal congestion"
+      ],
+      "red_flags": [
+        "periorbital swelling",
+        "vision changes",
+        "high fever with rigors",
+        "severe stiff neck"
+      ],
+      "escalation_level": "NONE",
+      "guideline_citation": "AAO-HNS Adult Sinusitis Guidelines"
+    },
+    "Sinusitis": {
+      "category": "HOME_CARE_SUPPORTED",
+      "home_care_eligible": true,
+      "required_symptoms": [
+        "nasal congestion",
+        "facial pain",
+        "mucus discharge"
+      ],
+      "red_flags": [
+        "orbital cellulitis",
+        "altered sensorium",
+        "severe unilateral pain"
+      ],
+      "escalation_level": "NONE",
+      "guideline_citation": "NICE NG79 Sinusitis"
+    },
+    "Acid Reflux": {
+      "category": "HOME_CARE_SUPPORTED",
+      "home_care_eligible": true,
+      "required_symptoms": [
+        "heartburn",
+        "acid regurgitation",
+        "epigastric burning"
+      ],
+      "red_flags": [
+        "dysphagia",
+        "weight loss",
+        "hematemesis",
+        "crushing chest pain radiating to arm/jaw",
+        "black tarry stool"
+      ],
+      "escalation_level": "NONE",
+      "guideline_citation": "NICE CG184 GERD"
+    },
+    "Constipation": {
+      "category": "HOME_CARE_SUPPORTED",
+      "home_care_eligible": true,
+      "required_symptoms": [
+        "infrequent stools",
+        "hard stools",
+        "straining"
+      ],
+      "red_flags": [
+        "severe persistent vomiting",
+        "rigid distended abdomen",
+        "rectal bleeding",
+        "unexplained weight loss"
+      ],
+      "escalation_level": "NONE",
+      "guideline_citation": "NICE CKS Constipation"
+    },
+    "Ankle Sprain": {
+      "category": "HOME_CARE_SUPPORTED",
+      "home_care_eligible": true,
+      "required_symptoms": [
+        "ankle pain",
+        "mild swelling after twist"
+      ],
+      "red_flags": [
+        "inability to bear weight for 4 steps",
+        "bony malleolar tenderness",
+        "severe neurovascular deficit"
+      ],
+      "escalation_level": "NONE",
+      "guideline_citation": "Ottawa Ankle Rules"
+    },
+    "Skin Allergy": {
+      "category": "HOME_CARE_SUPPORTED",
+      "home_care_eligible": true,
+      "required_symptoms": [
+        "itchy rash",
+        "localized redness"
+      ],
+      "red_flags": [
+        "facial/lip/tongue swelling",
+        "wheezing or breathlessness",
+        "widespread blistering",
+        "purpuric petechial rash"
+      ],
+      "escalation_level": "NONE",
+      "guideline_citation": "BAD Contact Dermatitis Guidelines"
+    },
+    "Lower Back Pain": {
+      "category": "HOME_CARE_SUPPORTED",
+      "home_care_eligible": true,
+      "required_symptoms": [
+        "lumbar back ache",
+        "mechanical stiffness"
+      ],
+      "red_flags": [
+        "cauda equina syndrome",
+        "loss of bowel/bladder control",
+        "saddle anesthesia",
+        "progressive leg weakness",
+        "fever with back pain"
+      ],
+      "escalation_level": "NONE",
+      "guideline_citation": "NICE NG59 Low Back Pain"
+    },
+    "Neck Pain": {
+      "category": "HOME_CARE_SUPPORTED",
+      "home_care_eligible": true,
+      "required_symptoms": [
+        "cervical muscle soreness",
+        "neck stiffness after posture"
+      ],
+      "red_flags": [
+        "severe fever with neck rigidity",
+        "radiating arm weakness",
+        "trauma/fall",
+        "incontinence"
+      ],
+      "escalation_level": "NONE",
+      "guideline_citation": "AAFP Neck Pain Guidance"
+    },
+    "Plantar Fasciitis": {
+      "category": "HOME_CARE_SUPPORTED",
+      "home_care_eligible": true,
+      "required_symptoms": [
+        "heel pain",
+        "first-step morning pain"
+      ],
+      "red_flags": [
+        "inability to bear weight",
+        "fever with localized heat/redness",
+        "numbness in foot"
+      ],
+      "escalation_level": "NONE",
+      "guideline_citation": "AAOS Plantar Fasciitis Guidelines"
+    },
+    "Tennis Elbow": {
+      "category": "HOME_CARE_SUPPORTED",
+      "home_care_eligible": true,
+      "required_symptoms": [
+        "lateral elbow pain",
+        "tenderness with gripping"
+      ],
+      "red_flags": [
+        "joint locking",
+        "severe deformity",
+        "erythema with fever"
+      ],
+      "escalation_level": "NONE",
+      "guideline_citation": "AAOS Lateral Epicondylitis"
+    },
+    "Acute Febrile Illness": {
+      "category": "DIAGNOSTIC_TESTING_REQUIRED",
+      "home_care_eligible": false,
+      "required_symptoms": [
+        "mild low-grade fever",
+        "fever",
+        "feverish"
+      ],
+      "red_flags": [
+        "fever > 39C",
+        "fever > 3 days",
+        "petechial rash",
+        "stiff neck",
+        "confusion",
+        "bleeding"
+      ],
+      "escalation_level": "PHYSICIAN_EVALUATION",
+      "diagnostic_tests": [
+        "Complete Blood Count (CBC)",
+        "Dengue NS1 Antigen",
+        "Peripheral Smear / Malaria RDT",
+        "Widal / Typhoid Test"
+      ],
+      "guideline_citation": "WHO IMCI / NICE NG143"
+    },
+    "Normal Fever": {
+      "category": "HOME_CARE_SUPPORTED",
+      "home_care_eligible": true,
+      "required_symptoms": [
+        "mild low-grade fever"
+      ],
+      "red_flags": [
+        "fever > 39C",
+        "fever > 3 days",
+        "petechial rash",
+        "stiff neck",
+        "confusion",
+        "bleeding"
+      ],
+      "escalation_level": "NONE",
+      "guideline_citation": "WHO IMCI / NICE NG143"
+    },
+    "Costochondritis": {
+      "category": "HOME_CARE_SUPPORTED",
+      "home_care_eligible": true,
+      "required_symptoms": [
+        "localized chest wall tenderness to palpation"
+      ],
+      "red_flags": [
+        "radiation to left arm/jaw",
+        "sweating and diaphoresis",
+        "shortness of breath",
+        "syncope"
+      ],
+      "escalation_level": "NONE",
+      "guideline_citation": "AAFP Chest Wall Pain Guidelines"
+    },
+    "Dengue Fever": {
+      "category": "DIAGNOSTIC_TESTING_REQUIRED",
+      "home_care_eligible": false,
+      "required_symptoms": [
+        "high fever",
+        "severe retro-orbital pain",
+        "myalgia",
+        "rash",
+        "bleeding gums"
+      ],
+      "red_flags": [
+        "persistent vomiting",
+        "mucosal bleeding",
+        "severe abdominal pain",
+        "fluid accumulation",
+        "lethargy"
+      ],
+      "escalation_level": "URGENT_MEDICAL_EVALUATION",
+      "diagnostic_tests": [
+        "Dengue NS1 Antigen",
+        "Dengue IgM/IgG Serology",
+        "Complete Blood Count / Platelet Count"
+      ],
+      "guideline_citation": "WHO Dengue Guidelines / NVBDCP India"
+    },
+    "Malaria": {
+      "category": "DIAGNOSTIC_TESTING_REQUIRED",
+      "home_care_eligible": false,
+      "required_symptoms": [
+        "cyclical fever",
+        "shaking chills",
+        "profuse sweating",
+        "rigors"
+      ],
+      "red_flags": [
+        "impaired consciousness",
+        "jaundice",
+        "severe anemia",
+        "dark urine (blackwater fever)",
+        "pulmonary edema"
+      ],
+      "escalation_level": "URGENT_MEDICAL_EVALUATION",
+      "diagnostic_tests": [
+        "Peripheral Blood Smear (thick and thin)",
+        "Malaria Rapid Diagnostic Test (RDT)"
+      ],
+      "guideline_citation": "WHO Guidelines for Malaria"
+    },
+    "Typhoid Fever": {
+      "category": "DIAGNOSTIC_TESTING_REQUIRED",
+      "home_care_eligible": false,
+      "required_symptoms": [
+        "step-ladder fever",
+        "headache",
+        "abdominal pain",
+        "rose spots",
+        "malaise"
+      ],
+      "red_flags": [
+        "intestinal perforation",
+        "severe gastrointestinal bleeding",
+        "delirium"
+      ],
+      "escalation_level": "URGENT_MEDICAL_EVALUATION",
+      "diagnostic_tests": [
+        "Blood Culture",
+        "Stool Culture",
+        "Typhidot / Widal Test"
+      ],
+      "guideline_citation": "WHO Typhoid Guidelines"
+    },
+    "UTI": {
+      "category": "DIAGNOSTIC_TESTING_REQUIRED",
+      "home_care_eligible": false,
+      "required_symptoms": [
+        "dysuria",
+        "urinary frequency",
+        "urgency",
+        "suprapubic pain"
+      ],
+      "red_flags": [
+        "flank pain / costovertebral angle tenderness",
+        "high fever with chills (pyelonephritis)",
+        "hematuria in elderly"
+      ],
+      "escalation_level": "CLINICIAN_REVIEW_REQUIRED",
+      "diagnostic_tests": [
+        "Urinalysis Dipstick",
+        "Urine Microscopy & Culture"
+      ],
+      "guideline_citation": "NICE NG109 Lower Urinary Tract Infection"
+    },
+    "Anemia": {
+      "category": "DIAGNOSTIC_TESTING_REQUIRED",
+      "home_care_eligible": false,
+      "required_symptoms": [
+        "chronic fatigue",
+        "pallor",
+        "weakness",
+        "dizziness"
+      ],
+      "red_flags": [
+        "syncope",
+        "chest pain on exertion",
+        "severe tachycardia",
+        "overt GI bleeding"
+      ],
+      "escalation_level": "CLINICIAN_REVIEW_REQUIRED",
+      "diagnostic_tests": [
+        "Complete Blood Count (CBC)",
+        "Serum Ferritin",
+        "Peripheral Smear"
+      ],
+      "guideline_citation": "WHO Nutritional Anemias"
+    },
+    "Bacterial Fever": {
+      "category": "DIAGNOSTIC_TESTING_REQUIRED",
+      "home_care_eligible": false,
+      "required_symptoms": [
+        "fever with localized purulence / focus"
+      ],
+      "red_flags": [
+        "hypotension",
+        "tachycardia",
+        "rigors",
+        "petechial rash"
+      ],
+      "escalation_level": "URGENT_MEDICAL_EVALUATION",
+      "diagnostic_tests": [
+        "Blood Culture",
+        "Complete Blood Count",
+        "CRP/ESR"
+      ],
+      "guideline_citation": "ICMR Guidelines on Antimicrobial Treatment"
+    },
+    "Bacterial Infection": {
+      "category": "DIAGNOSTIC_TESTING_REQUIRED",
+      "home_care_eligible": false,
+      "required_symptoms": [
+        "localized spreading warmth",
+        "erythema",
+        "fever",
+        "purulent exudate"
+      ],
+      "red_flags": [
+        "rapidly spreading cellulitis",
+        "crepitus",
+        "systemic toxicity"
+      ],
+      "escalation_level": "URGENT_MEDICAL_EVALUATION",
+      "diagnostic_tests": [
+        "Microbial Culture & Sensitivity",
+        "CBC"
+      ],
+      "guideline_citation": "IDSA Guidelines"
+    },
+    "Pneumonia": {
+      "category": "URGENT_MEDICAL_EVALUATION",
+      "home_care_eligible": false,
+      "required_symptoms": [
+        "cough with purulent sputum",
+        "fever",
+        "pleuritic chest pain",
+        "dyspnea"
+      ],
+      "red_flags": [
+        "SpO2 < 94%",
+        "respiratory rate > 30/min",
+        "hypotension",
+        "confusion (CURB-65 criteria)"
+      ],
+      "escalation_level": "EMERGENCY_ESCALATION",
+      "diagnostic_tests": [
+        "Chest X-Ray",
+        "Sputum Culture",
+        "Pulse Oximetry"
+      ],
+      "guideline_citation": "BTS Community Acquired Pneumonia Guidelines"
+    },
+    "Bronchitis": {
+      "category": "URGENT_MEDICAL_EVALUATION",
+      "home_care_eligible": false,
+      "required_symptoms": [
+        "productive cough > 2 weeks",
+        "wheezing",
+        "chest discomfort"
+      ],
+      "red_flags": [
+        "hemoptysis",
+        "persistent fever > 38.5C",
+        "severe dyspnea"
+      ],
+      "escalation_level": "CLINICIAN_REVIEW_REQUIRED",
+      "diagnostic_tests": [
+        "Chest Radiograph to exclude pneumonia",
+        "Spirometry if recurrent"
+      ],
+      "guideline_citation": "NICE NG120 Acute Cough"
+    },
+    "Tonsillitis": {
+      "category": "URGENT_MEDICAL_EVALUATION",
+      "home_care_eligible": false,
+      "required_symptoms": [
+        "severe sore throat",
+        "fever",
+        "tonsillar exudate",
+        "tender anterior cervical nodes"
+      ],
+      "red_flags": [
+        "inability to swallow saliva / drooling",
+        "trismus (inability to open mouth)",
+        "stridor",
+        "peritonsillar bulge (Quinsy)"
+      ],
+      "escalation_level": "CLINICIAN_REVIEW_REQUIRED",
+      "diagnostic_tests": [
+        "Rapid Antigen Strep Test (RADT)",
+        "Throat Swab Culture"
+      ],
+      "guideline_citation": "Centor / McIsaac Criteria / NICE NG84"
+    },
+    "Asthma": {
+      "category": "URGENT_MEDICAL_EVALUATION",
+      "home_care_eligible": false,
+      "required_symptoms": [
+        "wheezing",
+        "breathlessness",
+        "chest tightness",
+        "nocturnal cough"
+      ],
+      "red_flags": [
+        "inability to speak in full sentences",
+        "silent chest",
+        "cyanosis",
+        "PEFR < 50% predicted"
+      ],
+      "escalation_level": "EMERGENCY_ESCALATION",
+      "diagnostic_tests": [
+        "Spirometry / Reversibility Testing",
+        "Peak Expiratory Flow Rate"
+      ],
+      "guideline_citation": "GINA Global Strategy for Asthma Management"
+    },
+    "Cluster Headache": {
+      "category": "URGENT_MEDICAL_EVALUATION",
+      "home_care_eligible": false,
+      "required_symptoms": [
+        "excruciating unilateral periorbital pain",
+        "lacrimation",
+        "nasal congestion"
+      ],
+      "red_flags": [
+        "first episode requiring brain MRI",
+        "Horner syndrome"
+      ],
+      "escalation_level": "CLINICIAN_REVIEW_REQUIRED",
+      "guideline_citation": "ICHD-3 Cluster Headache"
+    },
+    "Migraine": {
+      "category": "CLINICIAN_REVIEW_REQUIRED",
+      "home_care_eligible": false,
+      "required_symptoms": [
+        "unilateral pulsating headache",
+        "photophobia",
+        "phonophobia",
+        "nausea",
+        "aura"
+      ],
+      "red_flags": [
+        "sudden onset thunderclap",
+        "new neurological deficit persisting > 1 hour",
+        "headache with fever/rash"
+      ],
+      "escalation_level": "CLINICIAN_REVIEW_REQUIRED",
+      "guideline_citation": "AHS / NICE CG150 Migraine"
+    },
+    "Diabetes Type 1": {
+      "category": "CLINICIAN_REVIEW_REQUIRED",
+      "home_care_eligible": false,
+      "required_symptoms": [
+        "polyuria",
+        "polydipsia",
+        "rapid weight loss",
+        "ketosis"
+      ],
+      "red_flags": [
+        "Kussmaul breathing",
+        "fruity breath odor",
+        "altered consciousness (DKA)"
+      ],
+      "escalation_level": "EMERGENCY_ESCALATION",
+      "diagnostic_tests": [
+        "Random Blood Glucose",
+        "HbA1c",
+        "Urine Ketones"
+      ],
+      "guideline_citation": "ADA Standards of Care"
+    },
+    "Diabetes Type 2": {
+      "category": "CLINICIAN_REVIEW_REQUIRED",
+      "home_care_eligible": false,
+      "required_symptoms": [
+        "polydipsia",
+        "frequent urination",
+        "slow wound healing"
+      ],
+      "red_flags": [
+        "hyperosmolar hyperglycemic state (HHS)",
+        "severe peripheral ulceration"
+      ],
+      "escalation_level": "CLINICIAN_REVIEW_REQUIRED",
+      "diagnostic_tests": [
+        "Fasting Blood Glucose",
+        "Postprandial Glucose",
+        "HbA1c"
+      ],
+      "guideline_citation": "ICMR Guidelines for Type 2 Diabetes"
+    },
+    "Hypertension": {
+      "category": "CLINICIAN_REVIEW_REQUIRED",
+      "home_care_eligible": false,
+      "required_symptoms": [
+        "elevated blood pressure >= 140/90"
+      ],
+      "red_flags": [
+        "BP >= 180/120 with headache/vision changes/chest pain (Hypertensive Crisis)"
+      ],
+      "escalation_level": "CLINICIAN_REVIEW_REQUIRED",
+      "diagnostic_tests": [
+        "Ambulatory BP Monitoring",
+        "Serum Creatinine",
+        "ECG"
+      ],
+      "guideline_citation": "WHO Hypertension Guidelines / Indian Hypertension STG"
+    },
+    "Hypothyroidism": {
+      "category": "CLINICIAN_REVIEW_REQUIRED",
+      "home_care_eligible": false,
+      "required_symptoms": [
+        "weight gain",
+        "cold intolerance",
+        "fatigue",
+        "dry skin",
+        "constipation"
+      ],
+      "red_flags": [
+        "myxedema coma",
+        "severe hypothermia",
+        "bradycardia"
+      ],
+      "escalation_level": "CLINICIAN_REVIEW_REQUIRED",
+      "diagnostic_tests": [
+        "Serum TSH",
+        "Free T4"
+      ],
+      "guideline_citation": "ATA Guidelines"
+    },
+    "Hyperthyroidism": {
+      "category": "CLINICIAN_REVIEW_REQUIRED",
+      "home_care_eligible": false,
+      "required_symptoms": [
+        "weight loss",
+        "heat intolerance",
+        "palpitations",
+        "tremor"
+      ],
+      "red_flags": [
+        "thyroid storm",
+        "tachyarrhythmia",
+        "high fever",
+        "delirium"
+      ],
+      "escalation_level": "CLINICIAN_REVIEW_REQUIRED",
+      "diagnostic_tests": [
+        "Serum TSH",
+        "Free T3/T4",
+        "Thyroid Ultrasound"
+      ],
+      "guideline_citation": "ATA Hyperthyroidism Guidelines"
+    },
+    "Osteoarthritis": {
+      "category": "HOME_CARE_SUPPORTED",
+      "home_care_eligible": true,
+      "required_symptoms": [
+        "joint stiffness < 30 mins",
+        "crepitus",
+        "activity-related joint pain",
+        "knee pain"
+      ],
+      "red_flags": [
+        "hot swollen erythematous joint (septic arthritis)",
+        "inability to bear weight"
+      ],
+      "escalation_level": "NONE",
+      "diagnostic_tests": [
+        "Joint Radiographs (X-Ray)",
+        "Rheumatology Panel if atypical"
+      ],
+      "guideline_citation": "OARSI / NICE CG177"
+    },
+    "Knee Pain": {
+      "category": "HOME_CARE_SUPPORTED",
+      "home_care_eligible": true,
+      "required_symptoms": [
+        "knee discomfort",
+        "stiffness",
+        "knee pain"
+      ],
+      "red_flags": [
+        "acute trauma with inability to flex 90 degrees (Pittsburgh Knee Rule)",
+        "tense effusion",
+        "fever"
+      ],
+      "escalation_level": "NONE",
+      "guideline_citation": "AAOS Knee Pain"
+    },
+    "Shoulder Pain": {
+      "category": "CLINICIAN_REVIEW_REQUIRED",
+      "home_care_eligible": false,
+      "required_symptoms": [
+        "rotator cuff pain",
+        "limited abduction"
+      ],
+      "red_flags": [
+        "referred cardiac chest pain",
+        "complete inability to elevate arm after fall"
+      ],
+      "escalation_level": "CLINICIAN_REVIEW_REQUIRED",
+      "guideline_citation": "AAOS Shoulder Guidelines"
+    },
+    "Sciatica": {
+      "category": "CLINICIAN_REVIEW_REQUIRED",
+      "home_care_eligible": false,
+      "required_symptoms": [
+        "radicular leg pain extending below knee",
+        "numbness/tingling"
+      ],
+      "red_flags": [
+        "bilateral sciatica",
+        "urinary retention",
+        "fecal incontinence",
+        "foot drop"
+      ],
+      "escalation_level": "CLINICIAN_REVIEW_REQUIRED",
+      "guideline_citation": "NICE NG59"
+    },
+    "Carpal Tunnel Syndrome": {
+      "category": "CLINICIAN_REVIEW_REQUIRED",
+      "home_care_eligible": false,
+      "required_symptoms": [
+        "nocturnal thumb/index/middle finger paresthesia",
+        "Phalen test positive"
+      ],
+      "red_flags": [
+        "thenar muscle atrophy",
+        "permanent sensory loss"
+      ],
+      "escalation_level": "CLINICIAN_REVIEW_REQUIRED",
+      "diagnostic_tests": [
+        "Nerve Conduction Studies (NCS)"
+      ],
+      "guideline_citation": "AAOS Carpal Tunnel Guidelines"
+    },
+    "Gastroenteritis": {
+      "category": "HOME_CARE_SUPPORTED",
+      "home_care_eligible": true,
+      "required_symptoms": [
+        "watery diarrhea",
+        "vomiting",
+        "cramps",
+        "nausea"
+      ],
+      "red_flags": [
+        "bloody diarrhea (dysentery)",
+        "signs of severe dehydration",
+        "intractable vomiting > 24h"
+      ],
+      "escalation_level": "NONE",
+      "guideline_citation": "WHO Acute Diarrhea Guidelines / CDC"
+    },
+    "Gastritis": {
+      "category": "CLINICIAN_REVIEW_REQUIRED",
+      "home_care_eligible": false,
+      "required_symptoms": [
+        "epigastric ache",
+        "postprandial fullness",
+        "nausea"
+      ],
+      "red_flags": [
+        "hematemesis",
+        "melena",
+        "anemia",
+        "unexplained weight loss"
+      ],
+      "escalation_level": "CLINICIAN_REVIEW_REQUIRED",
+      "diagnostic_tests": [
+        "H. pylori Stool Antigen / Breath Test",
+        "Upper Endoscopy"
+      ],
+      "guideline_citation": "ACG Gastritis Guidelines"
+    },
+    "Haemorrhoids": {
+      "category": "CLINICIAN_REVIEW_REQUIRED",
+      "home_care_eligible": false,
+      "required_symptoms": [
+        "painless bright red rectal bleeding on wiping",
+        "perianal pruritus"
+      ],
+      "red_flags": [
+        "dark blood mixed in stool",
+        "thrombosed external hemorrhoid with severe pain",
+        "fever with perianal abscess"
+      ],
+      "escalation_level": "CLINICIAN_REVIEW_REQUIRED",
+      "guideline_citation": "ASCRS Practice Parameters"
+    },
+    "Irritable Bowel Syndrome": {
+      "category": "CLINICIAN_REVIEW_REQUIRED",
+      "home_care_eligible": false,
+      "required_symptoms": [
+        "recurrent abdominal pain related to defecation",
+        "change in stool frequency/form"
+      ],
+      "red_flags": [
+        "onset > 50 years",
+        "nocturnal symptoms",
+        "rectal bleeding",
+        "anemia"
+      ],
+      "escalation_level": "CLINICIAN_REVIEW_REQUIRED",
+      "guideline_citation": "Rome IV Criteria / NICE CG61"
+    },
+    "Influenza": {
+      "category": "CLINICIAN_REVIEW_REQUIRED",
+      "home_care_eligible": false,
+      "required_symptoms": [
+        "sudden onset high fever",
+        "severe body ache",
+        "chills",
+        "dry cough"
+      ],
+      "red_flags": [
+        "shortness of breath",
+        "confusion",
+        "secondary bacterial pneumonia"
+      ],
+      "escalation_level": "CLINICIAN_REVIEW_REQUIRED",
+      "guideline_citation": "WHO Influenza Guidelines"
+    },
+    "Viral Fever": {
+      "category": "CLINICIAN_REVIEW_REQUIRED",
+      "home_care_eligible": false,
+      "required_symptoms": [
+        "generalized fever without focal localizing signs"
+      ],
+      "red_flags": [
+        "fever persisting > 3 days",
+        "petechiae",
+        "altered sensorium",
+        "severe vomiting"
+      ],
+      "escalation_level": "CLINICIAN_REVIEW_REQUIRED",
+      "guideline_citation": "MoHFW STG"
+    },
+    "Ear Infection": {
+      "category": "CLINICIAN_REVIEW_REQUIRED",
+      "home_care_eligible": false,
+      "required_symptoms": [
+        "otalgia",
+        "aural fullness",
+        "hearing reduction"
+      ],
+      "red_flags": [
+        "mastoid swelling/tenderness",
+        "facial palsy",
+        "vertigo with fever"
+      ],
+      "escalation_level": "CLINICIAN_REVIEW_REQUIRED",
+      "guideline_citation": "AAP / NICE CKS Otitis Media"
+    },
+    "Conjunctivitis": {
+      "category": "HOME_CARE_SUPPORTED",
+      "home_care_eligible": true,
+      "required_symptoms": [
+        "eye redness",
+        "gritty sensation",
+        "discharge",
+        "eye pain"
+      ],
+      "red_flags": [
+        "severe ocular pain",
+        "photophobia",
+        "reduced visual acuity",
+        "corneal opacity"
+      ],
+      "escalation_level": "NONE",
+      "guideline_citation": "AAO Conjunctivitis PPP"
+    },
+    "Vertigo": {
+      "category": "CLINICIAN_REVIEW_REQUIRED",
+      "home_care_eligible": false,
+      "required_symptoms": [
+        "spinning sensation triggered by head movement"
+      ],
+      "red_flags": [
+        "acute central vestibular syndrome (HINTS test positive)",
+        "dysarthria",
+        "ataxia",
+        "diplopia"
+      ],
+      "escalation_level": "CLINICIAN_REVIEW_REQUIRED",
+      "guideline_citation": "AAN Benign Paroxysmal Positional Vertigo"
+    },
+    "Insomnia": {
+      "category": "CLINICIAN_REVIEW_REQUIRED",
+      "home_care_eligible": false,
+      "required_symptoms": [
+        "difficulty falling asleep",
+        "early morning awakening"
+      ],
+      "red_flags": [
+        "severe depression with suicidal ideation",
+        "sleep apnea symptoms"
+      ],
+      "escalation_level": "CLINICIAN_REVIEW_REQUIRED",
+      "guideline_citation": "AASM Practice Guidelines"
+    },
+    "Anxiety": {
+      "category": "CLINICIAN_REVIEW_REQUIRED",
+      "home_care_eligible": false,
+      "required_symptoms": [
+        "excessive worry",
+        "restlessness",
+        "muscle tension"
+      ],
+      "red_flags": [
+        "suicidal intent",
+        "acute panic mimicking myocardial infarction"
+      ],
+      "escalation_level": "CLINICIAN_REVIEW_REQUIRED",
+      "guideline_citation": "NICE CG113 Generalized Anxiety"
+    },
+    "Prediabetes": {
+      "category": "CLINICIAN_REVIEW_REQUIRED",
+      "home_care_eligible": false,
+      "required_symptoms": [
+        "asymptomatic metabolic elevation (HbA1c 5.7 - 6.4%)"
+      ],
+      "red_flags": [
+        "progression to symptomatic diabetes"
+      ],
+      "escalation_level": "CLINICIAN_REVIEW_REQUIRED",
+      "diagnostic_tests": [
+        "Fasting Blood Glucose",
+        "Oral Glucose Tolerance Test",
+        "HbA1c"
+      ],
+      "guideline_citation": "ADA Standards of Care"
+    },
+    "Toothache / Dental Pulpitis": {
+      "category": "CLINICIAN_REVIEW_REQUIRED",
+      "home_care_eligible": false,
+      "required_symptoms": [
+        "toothache",
+        "throbbing dental pain",
+        "tooth sensitivity"
+      ],
+      "red_flags": [
+        "facial swelling",
+        "submandibular swelling (Ludwig angina)",
+        "difficulty breathing/swallowing",
+        "high fever"
+      ],
+      "escalation_level": "DENTAL_EMERGENCY",
+      "diagnostic_tests": [
+        "Dental Periapical Radiograph (X-Ray)",
+        "Dental Pulp Vitality Testing"
+      ],
+      "guideline_citation": "ADA Clinical Practice Guidelines on Dental Pain"
+    },
+    "Temporomandibular Joint (TMJ) Dysfunction": {
+      "category": "HOME_CARE_SUPPORTED",
+      "home_care_eligible": true,
+      "required_symptoms": [
+        "jaw pain",
+        "tmj pain",
+        "jaw clicking",
+        "jaw soreness"
+      ],
+      "red_flags": [
+        "acute jaw locking",
+        "inability to open mouth < 25mm",
+        "facial trauma"
+      ],
+      "escalation_level": "NONE",
+      "guideline_citation": "AAOP Guidelines on Orofacial Pain"
+    },
+    "Trigeminal Neuralgia": {
+      "category": "CLINICIAN_REVIEW_REQUIRED",
+      "home_care_eligible": false,
+      "required_symptoms": [
+        "electric shock facial pain",
+        "stabbing facial pain",
+        "unilateral face pain"
+      ],
+      "red_flags": [
+        "sensory loss over face",
+        "corneal reflex loss",
+        "motor weakness"
+      ],
+      "escalation_level": "CLINICIAN_REVIEW_REQUIRED",
+      "diagnostic_tests": [
+        "Brain MRI with CISS/FIESTA sequence (Neurovascular conflict)"
+      ],
+      "guideline_citation": "AAN / EFNS Guidelines on Trigeminal Neuralgia"
+    },
+    "Cervical Radiculopathy": {
+      "category": "CLINICIAN_REVIEW_REQUIRED",
+      "home_care_eligible": false,
+      "required_symptoms": [
+        "shooting arm pain",
+        "neck pain radiating down arm",
+        "cervical numbness"
+      ],
+      "red_flags": [
+        "progressive motor weakness in arm",
+        "myelopathic signs (hyperreflexia, gait instability)"
+      ],
+      "escalation_level": "CLINICIAN_REVIEW_REQUIRED",
+      "diagnostic_tests": [
+        "Cervical Spine MRI",
+        "Electromyography / Nerve Conduction Study (EMG/NCS)"
+      ],
+      "guideline_citation": "NASS Clinical Guidelines for Cervical Radiculopathy"
+    },
+    "Rotator Cuff Tendinitis": {
+      "category": "HOME_CARE_SUPPORTED",
+      "home_care_eligible": true,
+      "required_symptoms": [
+        "shoulder pain",
+        "pain with overhead reach",
+        "subacromial tenderness"
+      ],
+      "red_flags": [
+        "complete inability to elevate arm after fall",
+        "referred cardiac chest/shoulder pain"
+      ],
+      "escalation_level": "NONE",
+      "diagnostic_tests": [
+        "Shoulder Ultrasound",
+        "Shoulder MRI if persistent"
+      ],
+      "guideline_citation": "AAOS Management of Rotator Cuff Injuries"
+    },
+    "Golfer's Elbow": {
+      "category": "HOME_CARE_SUPPORTED",
+      "home_care_eligible": true,
+      "required_symptoms": [
+        "inner elbow pain",
+        "medial epicondyle tenderness",
+        "wrist flexion pain"
+      ],
+      "red_flags": [
+        "ulnar nerve paresthesia in 4th/5th digits",
+        "inability to bend elbow"
+      ],
+      "escalation_level": "NONE",
+      "guideline_citation": "AAOS Elbow Tendinopathy Guidelines"
+    },
+    "De Quervain Tenosynovitis": {
+      "category": "HOME_CARE_SUPPORTED",
+      "home_care_eligible": true,
+      "required_symptoms": [
+        "radial wrist pain",
+        "thumb pain",
+        "pain on grasping"
+      ],
+      "red_flags": [
+        "sensory numbness over dorsal thumb",
+        "visible tendon sheath rupture"
+      ],
+      "escalation_level": "NONE",
+      "guideline_citation": "ASSH De Quervain Tendinopathy"
+    },
+    "Piriformis Syndrome": {
+      "category": "HOME_CARE_SUPPORTED",
+      "home_care_eligible": true,
+      "required_symptoms": [
+        "buttock pain",
+        "deep aching gluteal pain",
+        "pain with sitting"
+      ],
+      "red_flags": [
+        "cauda equina syndrome",
+        "bilateral leg numbness",
+        "urinary retention"
+      ],
+      "escalation_level": "NONE",
+      "guideline_citation": "AAPM&R Musculoskeletal Practice Guidelines"
+    },
+    "Trochanteric Bursitis": {
+      "category": "HOME_CARE_SUPPORTED",
+      "home_care_eligible": true,
+      "required_symptoms": [
+        "lateral hip pain",
+        "outer hip tenderness",
+        "pain lying on side"
+      ],
+      "red_flags": [
+        "inability to bear weight",
+        "fever with hot swollen hip joint (septic bursitis)"
+      ],
+      "escalation_level": "NONE",
+      "guideline_citation": "AAOS Hip and Pelvis Care"
+    },
+    "Hamstring Strain": {
+      "category": "HOME_CARE_SUPPORTED",
+      "home_care_eligible": true,
+      "required_symptoms": [
+        "posterior thigh pain",
+        "hamstring soreness",
+        "pain during sprinting"
+      ],
+      "red_flags": [
+        "large palpable tendon defect with massive hematoma",
+        "complete inability to walk"
+      ],
+      "escalation_level": "NONE",
+      "guideline_citation": "BJSM Hamstring Injury Guidelines"
+    },
+    "Shin Splints": {
+      "category": "HOME_CARE_SUPPORTED",
+      "home_care_eligible": true,
+      "required_symptoms": [
+        "shin pain",
+        "pain along shin bone",
+        "tibial soreness after running"
+      ],
+      "red_flags": [
+        "focal point tenderness with localized swelling (stress fracture)",
+        "anterior compartment tension/numbness"
+      ],
+      "escalation_level": "NONE",
+      "guideline_citation": "ACSM Shin Splints Consensus"
+    },
+    "Achilles Tendinitis": {
+      "category": "HOME_CARE_SUPPORTED",
+      "home_care_eligible": true,
+      "required_symptoms": [
+        "heel pain",
+        "pain behind ankle",
+        "achilles tendon morning stiffness"
+      ],
+      "red_flags": [
+        "sudden loud snap with inability to plantarflex (Achilles tendon rupture)"
+      ],
+      "escalation_level": "NONE",
+      "guideline_citation": "AAOS Achilles Tendinopathy Clinical Summary"
+    },
+    "Calf Muscle Cramp": {
+      "category": "HOME_CARE_SUPPORTED",
+      "home_care_eligible": true,
+      "required_symptoms": [
+        "calf cramp",
+        "calf muscle spasm",
+        "painful tightening in calf"
+      ],
+      "red_flags": [
+        "unilateral calf swelling, warmth, and erythema (DVT risk)",
+        "homan sign positive"
+      ],
+      "escalation_level": "NONE",
+      "guideline_citation": "AAFP Muscle Cramp Management"
+    },
+    "Abdominal Colic": {
+      "category": "CLINICIAN_REVIEW_REQUIRED",
+      "home_care_eligible": false,
+      "required_symptoms": [
+        "abdominal cramping",
+        "colicky stomach pain",
+        "wave-like belly pain"
+      ],
+      "red_flags": [
+        "rigid abdomen",
+        "rebound tenderness",
+        "high fever",
+        "peritoneal signs"
+      ],
+      "escalation_level": "CLINICIAN_REVIEW_REQUIRED",
+      "diagnostic_tests": [
+        "Abdominal Ultrasound",
+        "Complete Blood Count (CBC)"
+      ],
+      "guideline_citation": "ACG Abdominal Pain Evaluation"
+    },
+    "Dysmenorrhea": {
+      "category": "HOME_CARE_SUPPORTED",
+      "home_care_eligible": true,
+      "required_symptoms": [
+        "menstrual cramps",
+        "lower abdominal pain with period",
+        "pelvic cramping"
+      ],
+      "red_flags": [
+        "acute severe unilateral pelvic pain (ectopic pregnancy / ovarian torsion)",
+        "heavy bleeding with clots and syncope"
+      ],
+      "escalation_level": "NONE",
+      "guideline_citation": "ACOG Practice Bulletin on Dysmenorrhea"
+    },
+    "Renal Colic": {
+      "category": "EMERGENCY_ESCALATION",
+      "home_care_eligible": false,
+      "required_symptoms": [
+        "severe flank pain",
+        "pain radiating to groin",
+        "colicky side pain"
+      ],
+      "red_flags": [
+        "fever with chills (infected hydronephrosis - urological emergency)",
+        "anuria"
+      ],
+      "escalation_level": "EMERGENCY_ESCALATION",
+      "diagnostic_tests": [
+        "Non-contrast CT KUB",
+        "Urinalysis",
+        "Renal Function Tests (BUN/Creatinine)"
+      ],
+      "guideline_citation": "EAU Guidelines on Urolithiasis"
+    },
+    "Peripheral Neuropathy": {
+      "category": "CLINICIAN_REVIEW_REQUIRED",
+      "home_care_eligible": false,
+      "required_symptoms": [
+        "burning feet",
+        "pins and needles in feet",
+        "numbness in toes/fingers"
+      ],
+      "red_flags": [
+        "rapidly ascending motor weakness",
+        "diabetic foot ulcer / skin breakdown"
+      ],
+      "escalation_level": "CLINICIAN_REVIEW_REQUIRED",
+      "diagnostic_tests": [
+        "Fasting Blood Glucose / HbA1c",
+        "Serum Vitamin B12",
+        "Nerve Conduction Studies"
+      ],
+      "guideline_citation": "ADA Neuropathy Guidelines / AAN Diabetic Neuropathy"
+    },
+    "Fibromyalgia": {
+      "category": "CLINICIAN_REVIEW_REQUIRED",
+      "home_care_eligible": false,
+      "required_symptoms": [
+        "widespread body pain",
+        "chronic musculoskeletal pain",
+        "unexplained fatigue"
+      ],
+      "red_flags": [
+        "inflammatory joint swelling",
+        "temporal artery tenderness",
+        "unexplained weight loss"
+      ],
+      "escalation_level": "CLINICIAN_REVIEW_REQUIRED",
+      "diagnostic_tests": [
+        "ESR / CRP",
+        "Thyroid Function Tests (TSH)",
+        "Complete Blood Count"
+      ],
+      "guideline_citation": "ACR Diagnostic Criteria for Fibromyalgia / EULAR Revised Guidelines"
+    },
+    "Coccydynia": {
+      "category": "HOME_CARE_SUPPORTED",
+      "home_care_eligible": true,
+      "required_symptoms": [
+        "tailbone pain",
+        "coccyx soreness",
+        "pain sitting on hard chair"
+      ],
+      "red_flags": [
+        "sacral numbness",
+        "cauda equina symptoms",
+        "mass or draining sinus over sacrum"
+      ],
+      "escalation_level": "NONE",
+      "guideline_citation": "NICE Guidelines on Coccydynia"
+    },
+    "Superficial Thermal Burn": {
+      "category": "HOME_CARE_SUPPORTED",
+      "home_care_eligible": true,
+      "required_symptoms": [
+        "burn_injury",
+        "thermal_burn",
+        "skin_pain"
+      ],
+      "red_flags": [
+        "burn greater than 10 percent body area",
+        "full-thickness charred skin",
+        "facial burn",
+        "airway inhalation injury",
+        "chemical or electrical burn",
+        "circumferential limb burn",
+        "infection signs spreading cellulitis"
+      ],
+      "escalation_level": "NONE",
+      "guideline_citation": "ABA Burn Management Practice Guidelines / WHO First Aid Guidelines"
+    }
+  }
+}

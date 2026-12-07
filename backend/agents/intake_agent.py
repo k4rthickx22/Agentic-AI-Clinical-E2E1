@@ -405,6 +405,41 @@ DIAGNOSTIC_DISCRIMINATORS = {
             "importance": "recommended",
             "category": "discriminating"
         }
+    ],
+    "General": [
+        {
+            "id": "gen_onset_nature",
+            "text": "How did these symptoms begin and where are they most severe?",
+            "type": "choice",
+            "options": [
+                "Gradually worsening over several days",
+                "Suddenly within the last 24 hours",
+                "Intermittent / comes and goes with activities",
+                "Constant generalized discomfort"
+            ],
+            "importance": "critical",
+            "category": "discriminating"
+        },
+        {
+            "id": "gen_severity",
+            "text": "How severe is your discomfort overall?",
+            "type": "choice",
+            "options": [
+                "Mild — noticeable but does not stop daily tasks",
+                "Moderate — interferes with some normal activities",
+                "Severe — cannot perform daily activities"
+            ],
+            "importance": "critical",
+            "category": "severity"
+        },
+        {
+            "id": "gen_fever_chills",
+            "text": "Do you have any measured fever, chills, or night sweats?",
+            "type": "boolean",
+            "options": ["Yes", "No"],
+            "importance": "recommended",
+            "category": "discriminating"
+        }
     ]
 }
 
@@ -653,29 +688,32 @@ class IntakeAgent:
         if any(w in st for w in ["chest pain", "chest tightness", "chest pressure", "rib pain", "breastbone", "sternum", "நெஞ்சு வலி", "छाती में दर्द"]):
             domains.append("ChestPain")
 
-        # 2. Headache / Neurological
+        # 2. Abdominal / Gastrointestinal / Bowel
+        if any(w in st for w in ["stomach", "vomit", "diarrhea", "nausea", "abdomen", "loose stool", "acid", "reflux", "heartburn", "constipat", "bloat", "gas", "cramp", "stool", "bowel", "passage", "internal bleeding", "gut", "വയிறு வலி", "पेट दर्द"]):
+            domains.append("Abdominal")
+
+        # 3. Dermatological / Skin Allergy / Lesions
+        if any(w in st for w in ["rash", "itch", "hives", "skin", "welts", "allergy", "eczema", "lesion", "scale", "dry scale", "patch", "scaling", "flaking", "peeling", "blister", "spots", "spot", "appearnce", "appearance", "plaque", "bump", "dermatitis", "அரிப்பு", "खुजली"]):
+            domains.append("Dermatological")
+
+        # 4. Headache / Neurological
         if any(w in st for w in ["headache", "head pain", "migraine", "dizzy", "dizziness", "vertigo", "spinning", "lightheaded", "தலைவலி", "தலைச்சுற்றல்", "सिरदर्द", "चक्कर"]):
             domains.append("Headache")
 
-        # 3. Respiratory (Cough, Cold, Sore Throat, Sputum, Breathing)
-        if any(w in st for w in ["cough", "cold", "runny nose", "sore throat", "phlegm", "mucus", "breath", "wheez", "sneez", "congestion", "இருமல்", "சளி", "खांसी", "जुकाम"]):
+        # 5. Respiratory (Cough, Cold, Sore Throat, Sputum, Breathing)
+        # Avoid matching "mucus" when it refers to "stools with excess mucous"
+        has_resp_mucus = ("mucus" in st or "mucous" in st or "phlegm" in st or "sputum" in st) and not any(w in st for w in ["stool", "bowel", "constipat", "diarrhea", "motion", "cramp", "passage", "gut"])
+        has_cold_illness = "cold" in st and not any(w in st for w in ["sensitive to cold", "sensitivity to cold", "intolerance to cold", "cold water", "cold drink", "cold drinks", "cold food", "cold breeze"])
+        if any(w in st for w in ["cough", "runny nose", "sore throat", "breath", "wheez", "sneez", "congestion", "இருமல்", "சளி", "खांसी", "जुकाम"]) or has_resp_mucus or has_cold_illness:
             domains.append("Respiratory")
 
-        # 4. Abdominal / Gastrointestinal
-        if any(w in st for w in ["stomach", "vomit", "diarrhea", "nausea", "abdomen", "loose stool", "acid", "reflux", "heartburn", "constipat", "bloat", "gas", "வயிறு வலி", "पेट दर्द"]):
-            domains.append("Abdominal")
-
-        # 5. Urological / Urinary
-        if any(w in st for w in ["urin", "burning", "pee", "bladder", "kidney", "peeing", "मूत्र"]):
+        # 6. Urological / Urinary
+        if any(w in st for w in ["urin", "burning", "pee", "bladder", "kidney", "peeing", "மூत्र"]):
             domains.append("Urological")
 
-        # 6. Musculoskeletal / Joint / Body Pain
+        # 7. Musculoskeletal / Joint / Body Pain
         if any(w in st for w in ["body pain", "back pain", "knee", "joint", "shoulder", "neck", "ankle", "sprain", "muscle", "strain", "sciatica", "leg pain", "முதுகு வலி", "கால் வலி", "दर्द"]):
             domains.append("Musculoskeletal")
-
-        # 7. Dermatological / Skin Allergy
-        if any(w in st for w in ["rash", "itch", "hives", "skin", "welts", "allergy", "eczema", "அரிப்பு", "खुजली"]):
-            domains.append("Dermatological")
 
         # 8. EENT
         if any(w in st for w in ["ear pain", "ear ache", "eye red", "red eye", "conjunctiv", "tonsil", "sinus", "காது வலி", "கண்"]):
@@ -685,7 +723,7 @@ class IntakeAgent:
         if any(w in st for w in ["fever", "temperature", "chills", "sweat", "hot", "shiver", "காய்ச்சல்", "बुखार"]):
             domains.append("Fever")
 
-        return domains if domains else ["Respiratory", "Fever"]
+        return domains if domains else ["General"]
 
     def _get_next_question(self, session: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         """Intelligently pick the highest-priority unasked question based on patient's symptoms & previous answers."""
@@ -726,8 +764,12 @@ class IntakeAgent:
             candidate_qs.sort(key=lambda q: 0 if q.get("importance") == "critical" else 1)
             return candidate_qs[0]
 
-        # 3. Fallback General Question if fewer than 3 rounds completed
-        if session["rounds"] < 3:
+        # 3. Dynamic Groq-Assisted Adaptive Question for comprehensive symptom coverage
+        if session["rounds"] < session.get("max_rounds", 4):
+            dynamic_q = self._generate_adaptive_groq_question(session)
+            if dynamic_q:
+                return dynamic_q
+
             if "general_duration" not in asked:
                 return {
                     "id": "general_duration",
@@ -738,6 +780,42 @@ class IntakeAgent:
                     "category": "duration"
                 }
 
+        return None
+
+    def _generate_adaptive_groq_question(self, session: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+        """Uses Groq to generate a targeted clinical discriminating question tailored to this patient."""
+        from services.llm_provider import llm_provider
+        patient = session["patient"]
+        symptoms = patient.get("symptoms", "")
+        age = patient.get("age")
+        gender = patient.get("gender")
+        answers = session.get("answers", {})
+
+        prompt = f"""You are an expert clinical physician conducting a diagnostic intake.
+Patient Chief Complaint: "{symptoms}"
+Age: {age if age is not None else 'Not provided'}, Gender: {gender}
+Current Intake Answers: {answers}
+
+Formulate exactly ONE essential, discriminating clinical follow-up question with 3-4 realistic choices to narrow down the differential diagnosis or check for acute warning signs.
+Respond ONLY with strict JSON:
+{{
+  "id": "adaptive_q_{session['rounds'] + 1}",
+  "text": "Clear concise question to the patient?",
+  "type": "choice",
+  "options": ["Specific finding A", "Specific finding B", "Specific finding C", "None of these"],
+  "importance": "critical"
+}}"""
+        system_prompt = "You are a board-certified AI clinical triage physician. Output strict JSON only."
+        try:
+            res = llm_provider.generate_json(prompt, system_prompt)
+            if res and res.get("text") and res.get("options") and isinstance(res.get("options"), list) and len(res.get("options")) >= 2:
+                res["id"] = f"adaptive_q_{session['rounds'] + 1}"
+                res["type"] = "choice"
+                res["importance"] = res.get("importance", "critical")
+                res["category"] = "discriminating"
+                return res
+        except Exception as e:
+            pass
         return None
 
     def get_collected_patient_data(self, session_id: str) -> Dict[str, Any]:

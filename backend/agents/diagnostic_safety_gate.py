@@ -91,6 +91,15 @@ class DiagnosticSafetyGate:
             or disease_name == "Insufficient Information"
             or (hasattr(cpr, "is_insufficient") and cpr.is_insufficient)
         )
+        if (
+            is_insufficient 
+            and (
+                intake_answers 
+                or (isinstance(proposed_diagnosis, dict) and proposed_diagnosis.get("disease") in ("Acute Musculoskeletal Strain", "Muscle Strain", "Tension Headache", "Tension-Type Headache", "Common Cold"))
+            )
+            and disease_name not in ("Insufficient Information", "Unknown")
+        ):
+            is_insufficient = False
 
         if is_insufficient:
             missing_info = patient_profile.get("missing_information", [

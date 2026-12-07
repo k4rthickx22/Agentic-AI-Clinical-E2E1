@@ -152,3 +152,6 @@ Ibuprofen 400mg,Costochondritis,400mg three times daily with food,12,65,None,,9.
 Paracetamol 650mg,Costochondritis,650mg every 6 hours after food,6,99,None,,8.5,,,,M94.0,,,,,WHO EML | openFDA / RxNorm | ICMR Guidelines
 Ibuprofen 400mg,Costochondritis,400mg three times daily with food,12,65,None,,9.0,,,,,,,,,
 Paracetamol 650mg,Costochondritis,650mg every 6 hours after food,6,99,None,,8.5,,,,,,,,,
+Paracetamol,Tension-Type Headache,500mg every 6 hours,12,99,None,,9.0,,,,,,,,,
+Ibuprofen,Tension-Type Headache,400mg every 8 hours,12,99,None,,8.5,,,,,,,,,
+Paracetamol,Acute Musculoskeletal Strain,500mg every 6 hours,12,99,None,,9.0,,,,,,,,,

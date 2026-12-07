@@ -180,8 +180,8 @@ class DifferentialEngine:
             ConditionClinicalProfile(
                 name="Sinusitis",
                 domain="ent",
-                cardinal_findings=["facial_pressure", "runny_nose", "headache"],
-                supporting_findings=["nasal_congestion", "post_nasal_drip", "fever", "cough", "tooth_pain"],
+                cardinal_findings=["facial_pressure", "nasal_congestion"],
+                supporting_findings=["runny_nose", "post_nasal_drip", "headache", "fever", "cough", "tooth_pain"],
                 contradicting_findings=["dysuria", "diarrhea", "joint_swelling"],
                 expected_negatives=["breathing_difficulty", "chest_pain"],
                 temporal_match={"onset": ["subacute", "gradual"], "typical_duration_days": (7, 28)},
@@ -461,14 +461,37 @@ class DifferentialEngine:
             ConditionClinicalProfile(
                 name="Osteoarthritis",
                 domain="musculoskeletal",
-                cardinal_findings=["joint_pain"],
+                cardinal_findings=["joint_pain", "knee_pain"],
                 supporting_findings=["crepitus", "pain_worse_with_weight_bearing", "morning_stiffness_short"],
                 contradicting_findings=["high_fever", "productive_cough", "dysuria"],
                 expected_negatives=["fever", "hot_red_joint"],
-                temporal_match={"onset": ["chronic", "gradual"]},
+                temporal_match={"onset": ["chronic", "gradual", "acute"]},
                 triggers=["stairs", "walking_long_distances", "cold_weather"],
                 locations=["knees", "hips", "hands", "joints"],
                 discriminating_questions=["Is the joint stiffness worse after activity or climbing stairs?"]
+            ),
+            ConditionClinicalProfile(
+                name="Eye Strain",
+                domain="ophthalmic",
+                cardinal_findings=["eye_pain"],
+                supporting_findings=["dry_eyes", "fatigue", "headache"],
+                contradicting_findings=["high_fever", "cough", "vomiting", "dysuria"],
+                expected_negatives=["severe_vision_loss"],
+                temporal_match={"onset": ["acute", "subacute"]},
+                triggers=["screen_time", "reading", "fatigue"],
+                locations=["eyes", "forehead"],
+                discriminating_questions=["Have you been spending extended time on screens or reading?"]
+            ),
+            ConditionClinicalProfile(
+                name="Conjunctivitis",
+                domain="ophthalmic",
+                cardinal_findings=["eye_pain", "eye_redness"],
+                supporting_findings=["dry_eyes", "watery_eyes"],
+                contradicting_findings=["high_fever", "dysuria"],
+                expected_negatives=["severe_vision_loss"],
+                temporal_match={"onset": ["acute"]},
+                locations=["eyes"],
+                discriminating_questions=["Do you have red eyes with discharge or crusting?"]
             ),
             ConditionClinicalProfile(
                 name="Ankle Sprain",
@@ -545,6 +568,154 @@ class DifferentialEngine:
                 locations=["eyes", "eyelids"],
                 red_flags=["Severe eye pain", "Changes in vision or loss of sight", "Extreme light sensitivity"],
                 discriminating_questions=["Do your eyes feel gritty or sticky with morning crusting and discharge?"]
+            ),
+            ConditionClinicalProfile(
+                name="Toothache / Dental Pulpitis",
+                domain="dental_orofacial",
+                cardinal_findings=["toothache"],
+                supporting_findings=["throbbing_pain", "temperature_sensitivity", "mouth_ulcers", "jaw_pain"],
+                contradicting_findings=["productive_cough", "watery_diarrhea"],
+                expected_negatives=["facial_asymmetry_stroke"],
+                temporal_match={"onset": ["acute", "subacute"]},
+                locations=["teeth", "jaw", "mouth"],
+                red_flags=["Facial swelling extending to the eye or neck", "Difficulty swallowing or breathing (Ludwig Angina)"],
+                discriminating_questions=["Is the tooth sensitive to hot or cold temperatures, and is the pain throbbing?"]
+            ),
+            ConditionClinicalProfile(
+                name="Temporomandibular Joint (TMJ) Dysfunction",
+                domain="dental_orofacial",
+                cardinal_findings=["jaw_pain"],
+                supporting_findings=["jaw_clicking", "chewing_pain", "headache", "ear_fullness"],
+                contradicting_findings=["high_fever", "cough"],
+                expected_negatives=["facial_droop"],
+                temporal_match={"onset": ["subacute", "chronic"]},
+                locations=["jaw", "tmj", "temples"],
+                discriminating_questions=["Does your jaw click or lock when chewing or opening widely?"]
+            ),
+            ConditionClinicalProfile(
+                name="Trigeminal Neuralgia",
+                domain="neurology",
+                cardinal_findings=["facial_pain"],
+                supporting_findings=["electric_shock_pain", "stabbing_pain", "unilateral_facial_pain"],
+                contradicting_findings=["high_fever", "productive_cough"],
+                expected_negatives=["facial_weakness"],
+                temporal_match={"onset": ["paroxysmal", "sudden"]},
+                locations=["face", "cheeks", "jaw"],
+                discriminating_questions=["Are you feeling sudden, electric-shock-like shooting jolts triggered by touching your face or chewing?"]
+            ),
+            ConditionClinicalProfile(
+                name="Shin Splints",
+                domain="musculoskeletal",
+                cardinal_findings=["shin_pain"],
+                supporting_findings=["tibial_soreness", "dull_aching", "pain_worse_with_running"],
+                contradicting_findings=["high_fever", "cough"],
+                expected_negatives=["fever"],
+                temporal_match={"onset": ["subacute", "post_exercise"]},
+                locations=["shins", "legs"],
+                discriminating_questions=["Did the shin aching begin after running or high-impact athletic activities?"]
+            ),
+            ConditionClinicalProfile(
+                name="Calf Muscle Cramp",
+                domain="musculoskeletal",
+                cardinal_findings=["calf_pain", "muscle_cramps"],
+                supporting_findings=["tightening_spasm", "dehydration", "pain_after_exertion"],
+                contradicting_findings=["high_fever", "cough"],
+                expected_negatives=["unilateral_calf_swelling_warmth"],
+                temporal_match={"onset": ["acute", "sudden"]},
+                locations=["calf", "legs"],
+                discriminating_questions=["Did your calf suddenly seize or tighten into a painful knot?"]
+            ),
+            ConditionClinicalProfile(
+                name="Achilles Tendinitis",
+                domain="musculoskeletal",
+                cardinal_findings=["heel_pain"],
+                supporting_findings=["morning_stiffness", "pain_behind_ankle", "pain_with_walking"],
+                contradicting_findings=["high_fever", "cough"],
+                expected_negatives=["audible_snap_gap"],
+                temporal_match={"onset": ["subacute", "gradual"]},
+                locations=["heel", "achilles", "ankle"],
+                discriminating_questions=["Is there tenderness or morning stiffness directly behind the ankle at the back of the heel?"]
+            ),
+            ConditionClinicalProfile(
+                name="Rotator Cuff Tendinitis",
+                domain="musculoskeletal",
+                cardinal_findings=["shoulder_pain"],
+                supporting_findings=["pain_with_overhead_reach", "night_shoulder_pain", "aching_shoulder"],
+                contradicting_findings=["high_fever", "cough"],
+                expected_negatives=["chest_pressure"],
+                temporal_match={"onset": ["subacute", "chronic"]},
+                locations=["shoulder", "arm"],
+                discriminating_questions=["Does the pain increase when reaching overhead or sleeping on that side?"]
+            ),
+            ConditionClinicalProfile(
+                name="Tennis Elbow",
+                domain="musculoskeletal",
+                cardinal_findings=["elbow_pain"],
+                supporting_findings=["outer_elbow_tenderness", "pain_with_gripping", "forearm_ache"],
+                contradicting_findings=["high_fever", "cough"],
+                expected_negatives=[],
+                temporal_match={"onset": ["subacute", "chronic"]},
+                locations=["elbow", "forearm"],
+                discriminating_questions=["Does lifting or gripping objects trigger sharp pain on the outside of your elbow?"]
+            ),
+            ConditionClinicalProfile(
+                name="De Quervain Tenosynovitis",
+                domain="musculoskeletal",
+                cardinal_findings=["wrist_pain"],
+                supporting_findings=["radial_wrist_pain", "thumb_pain", "pain_with_pinching"],
+                contradicting_findings=["high_fever", "cough"],
+                expected_negatives=[],
+                temporal_match={"onset": ["subacute"]},
+                locations=["wrist", "thumb"],
+                discriminating_questions=["Does moving your thumb or gripping reproduce pain on the thumb side of your wrist?"]
+            ),
+            ConditionClinicalProfile(
+                name="Dysmenorrhea",
+                domain="gynecological",
+                cardinal_findings=["menstrual_cramps"],
+                supporting_findings=["lower_abdominal_cramping", "pelvic_pain", "fatigue"],
+                contradicting_findings=["high_fever", "cough"],
+                expected_negatives=["rigid_abdomen"],
+                temporal_match={"onset": ["acute_cyclical"]},
+                locations=["pelvis", "abdomen"],
+                discriminating_questions=["Does the cramping pain coincide with the onset of your menstrual period?"]
+            ),
+            ConditionClinicalProfile(
+                name="Peripheral Neuropathy",
+                domain="neurology",
+                cardinal_findings=["foot_pain", "neuropathic_pain"],
+                supporting_findings=["burning_feet", "pins_and_needles", "toes_numbness"],
+                contradicting_findings=["acute_high_fever"],
+                expected_negatives=[],
+                temporal_match={"onset": ["chronic", "insidious"]},
+                locations=["feet", "hands", "toes"],
+                discriminating_questions=["Are you experiencing constant burning sensations or pins and needles in both feet?"]
+            ),
+            ConditionClinicalProfile(
+                name="Fibromyalgia",
+                domain="rheumatology",
+                cardinal_findings=["widespread_pain", "fatigue"],
+                supporting_findings=["body_aches", "unrefreshing_sleep", "cognitive_fog"],
+                contradicting_findings=["joint_swelling", "high_fever"],
+                expected_negatives=["synovitis"],
+                temporal_match={"onset": ["chronic"]},
+                locations=["whole body", "joints", "muscles"],
+                discriminating_questions=["Has widespread aching pain across multiple areas of your body been present for over 3 months?"]
+            ),
+            ConditionClinicalProfile(
+                name="Superficial Thermal Burn",
+                domain="dermatology_trauma",
+                cardinal_findings=["burn_injury", "thermal_burn"],
+                supporting_findings=["skin_pain", "blister", "scald", "erythema"],
+                contradicting_findings=["dysuria", "diarrhea", "high_fever_without_wound"],
+                expected_negatives=["full_thickness_necrosis"],
+                temporal_match={"onset": ["sudden", "acute"]},
+                locations=["fingers", "hands", "arms", "face", "legs", "skin"],
+                red_flags=["burn > 10% TBSA", "circumferential burn", "inhalation injury", "facial burn", "charred leathery skin"],
+                discriminating_questions=[
+                    "Did the burn happen from direct fire/flame, hot liquids (scald), or a hot surface?",
+                    "Have you cooled the burn under running tap water for 10-20 minutes, and are there large blisters or charred skin?"
+                ]
             )
         ]
         return {p.name: p for p in profiles}
@@ -703,10 +874,10 @@ class DifferentialEngine:
         """Determines if the presentation is too vague or lacks minimal discriminating data."""
         AMBIGUOUS_EXACT_OR_PREFIX = (
             "don't feel well", "dont feel well", "not feeling well",
-            "feel weak", "i am weak", "just weak",
+            "feel weak", "i am weak", "just weak", "weakness",
             "feel tired", "i'm tired", "im tired", "just tired",
-            "head feels heavy", "heavy head",
-            "feels strange", "feel strange", "something strange",
+            "head feels heavy", "heavy head", "head is heavy",
+            "feels strange", "feel strange", "something strange", "stomach feels strange",
             "have pain", "some pain", "just pain",
             "feel hot", "feeling hot", "i feel hot",
             "fine", "nil", "none", "nothing", "okay", "ok"
@@ -725,22 +896,22 @@ class DifferentialEngine:
 
         has_temporal_context = cpr.temporal.get("onset") != "unknown" or cpr.temporal.get("duration_days") is not None
         has_localizing_symptom = any(f.finding in (
-            "cough", "abdominal_pain", "headache", "dysuria", "chest_pain", "rash",
+            "cough", "abdominal_pain", "dysuria", "chest_pain", "rash",
             "diarrhea", "vomiting", "nausea", "chills", "sore_throat", "runny_nose", "ear_pain",
             "joint_pain", "back_pain", "constipation", "insomnia", "dizziness", "neck_pain",
             "facial_pressure", "eye_redness", "sneezing", "wheezing", "heartburn"
         ) for f in cpr.positive_findings)
 
-        # Purely vague phrase without localizing findings or measured vitals (short bare text)
+        # Purely vague phrase without specific localizing findings, temporal context, or measured vitals (short bare text)
         is_bare_vague = (
-            any(sub == cleaned_text or cleaned_text.startswith(sub) for sub in AMBIGUOUS_EXACT_OR_PREFIX)
-            and not has_localizing_symptom
+            any(sub in cleaned_text for sub in AMBIGUOUS_EXACT_OR_PREFIX)
             and not has_actionable_vitals
+            and not has_temporal_context
             and len(cleaned_text) < 45
         )
-        if is_bare_vague and pos_count <= 2 and not has_temporal_context:
+        if is_bare_vague:
             cpr.is_insufficient = True
-            cpr.insufficiency_reasons.append("Chief complaint is highly non-specific without localizing features or vitals.")
+            cpr.insufficiency_reasons.append("Chief complaint is highly non-specific without localizing features, duration, or vitals.")
             return
 
         # Empty, trivial text, or 0 extracted positive symptoms
@@ -779,7 +950,13 @@ class DifferentialEngine:
             "upper respiratory infection": "Common Cold",
             "uri": "Common Cold",
             "urti": "Common Cold",
-            "ankle sprain (lateral)": "Ankle Sprain"
+            "ankle sprain (lateral)": "Ankle Sprain",
+            "burn": "Superficial Thermal Burn",
+            "burns": "Superficial Thermal Burn",
+            "burnt fingers": "Superficial Thermal Burn",
+            "thermal burn": "Superficial Thermal Burn",
+            "minor burn": "Superficial Thermal Burn",
+            "scald": "Superficial Thermal Burn"
         }
 
         def _add_cand(name: str, src: str):
@@ -916,6 +1093,23 @@ class DifferentialEngine:
                     "source": neg_keys[card_f].source,
                     "status": "negative_denial"
                 })
+
+        # Febrile domain requirement: infectious febrile candidates require fever
+        if profile.domain == "infectious_febrile" and "fever" not in pos_keys:
+            contradictory_findings.append({
+                "finding": f"Absence of documented fever in febrile candidate '{candidate_name}'",
+                "source": "clinical_knowledge_rule",
+                "status": "contradictory"
+            })
+
+        # Musculoskeletal exertion trigger boost
+        if candidate_name == "Muscle Strain" and ("exertion" in cpr.triggers or "exercise" in cpr.triggers or "postural" in cpr.triggers):
+            cardinal_match_count = max(cardinal_match_count, 1)
+            supporting_findings.append({
+                "finding": "Musculoskeletal soreness directly preceded by unaccustomed physical activity/exertion",
+                "source": "trigger_analysis",
+                "status": "positive"
+            })
 
         # 4. Temporal Compatibility
         temporal_score = 1.0

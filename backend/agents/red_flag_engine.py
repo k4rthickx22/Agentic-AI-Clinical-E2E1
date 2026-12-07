@@ -22,11 +22,21 @@ class RedFlagEngine:
                 "radiating to arm", "radiating to neck", "radiating to back",
                 "chest tightness with sweating", "cold sweat with chest pain", "chest pain with dizziness",
                 "crushing retrosternal", "angina", "cardiac arrest", "myocardial infarction",
-                "cold sweating", "cold sweat", "chest pressure"
+                "cold sweating", "cold sweat", "chest pressure", "severe crushing chest pain", "crushing chest pain",
+                "chest pain radiating to left arm", "chest pain with shortness of breath", "crushing pain in chest"
             ],
             "category": "cardiac",
             "severity": "CRITICAL",
             "message": "🚨 Possible Acute Coronary Syndrome / Cardiac Emergency. Seek immediate emergency medical care (Call 911 / 108 / local emergency services)."
+        },
+        "ocular_emergency": {
+            "keywords": [
+                "severe eye pain with vision loss", "sudden loss of vision", "halos around lights with severe eye pain",
+                "acute angle closure glaucoma", "penetrating eye injury", "severe ocular trauma with bleeding"
+            ],
+            "category": "ocular_emergency",
+            "severity": "CRITICAL",
+            "message": "🚨 Acute Ophthalmic Emergency (e.g. Acute Angle-Closure Glaucoma or Retinal/Globe Emergency). Immediate emergency ophthalmology evaluation required to prevent permanent vision loss."
         },
         "neurological": {
             "keywords": [
@@ -85,7 +95,8 @@ class RedFlagEngine:
         "cauda_equina": {
             "keywords": [
                 "saddle anesthesia", "loss of bladder control with back pain", "urinary retention with back pain",
-                "fecal incontinence with severe back pain", "bilateral leg numbness with urinary retention"
+                "fecal incontinence with severe back pain", "bilateral leg numbness with urinary retention",
+                "loss of bowel or bladder control", "numbness in the groin with back pain", "saddle numbness"
             ],
             "category": "spinal_emergency",
             "severity": "CRITICAL",

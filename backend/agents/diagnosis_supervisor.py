@@ -22,15 +22,22 @@ class DiagnosisSupervisor:
     HIGH_RISK_THRESHOLD = 0.85
 
     def select_primary(self, disease_probs, established_primary=None):
-        if established_primary and isinstance(established_primary, dict) and established_primary.get("disease"):
-            primary = dict(established_primary)
+        screened_names = [str(d.get("disease", "")).strip().lower() for d in disease_probs] if disease_probs else []
+        
+        est_disease = ""
+        if established_primary and isinstance(established_primary, dict):
+            est_disease = str(established_primary.get("disease", "")).strip()
         elif established_primary and isinstance(established_primary, str):
-            primary = {"disease": established_primary, "probability": 0.50}
+            est_disease = established_primary.strip()
+
+        # Prioritize clinically arbitrated primary from ClinicalJudge, falling back to screened ML/rules
+        if est_disease and est_disease.lower() not in ("unknown", "insufficient information"):
+            primary = dict(established_primary) if isinstance(established_primary, dict) else {"disease": est_disease, "probability": 0.85}
         else:
             # Sort by descending probability
             ranked = sorted(
                 disease_probs,
-                key=lambda x: x.get("probability", 0.0),
+                key=lambda x: float(x.get("probability", 0.0)),
                 reverse=True,
             )
             primary = dict(ranked[0]) if ranked else {"disease": "Unknown", "probability": 0.0}

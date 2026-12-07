@@ -1,0 +1,198 @@
+{
+  "version": "2.0.0",
+  "description": "Standardized Clinical Pain Taxonomy for CDSS",
+  "sensation_types": {
+    "dull_aching": {
+      "name": "Dull / Aching",
+      "sensory_quality": "Heavy, sore, persistent deep ache",
+      "clinical_mechanism": "Somatic nociceptive / Musculoskeletal / Joint wear",
+      "keywords": ["dull", "aching", "ache", "sore", "soreness", "heavy ache", "constant ache", "bruised feeling"],
+      "representative_conditions": ["Muscle Strain", "Osteoarthritis", "Tension Headache", "Shin Splints"]
+    },
+    "sharp_stabbing": {
+      "name": "Sharp / Stabbing",
+      "sensory_quality": "Sudden, piercing, cutting, needle-like",
+      "clinical_mechanism": "Acute tissue injury / Serosal inflammation / Nerve prick",
+      "keywords": ["sharp", "stabbing", "piercing", "cutting", "needle-like", "knife-like", "sharp pain"],
+      "representative_conditions": ["Acute Sprain", "Pleurisy", "Costochondritis", "Toothache", "Tendon Tear"]
+    },
+    "burning": {
+      "name": "Burning",
+      "sensory_quality": "Hot, scorching, irritated, internal burning sensation",
+      "clinical_mechanism": "Neuropathic irritation / Chemical mucosal injury",
+      "keywords": ["burning sensation", "internal burning", "nerve burning", "burning pain", "acid burn"],
+      "representative_conditions": ["Peripheral Neuropathy", "Acid Reflux", "Shingles (Herpes Zoster)", "UTI"]
+    },
+    "thermal_scald": {
+      "name": "Thermal / Scald Burn",
+      "sensory_quality": "Acute hot scorching pain from external thermal heat source",
+      "clinical_mechanism": "Acute epidermal and dermal thermal injury",
+      "keywords": ["fire", "flame", "burns", "burnt", "burned", "scalding", "scald", "boiling water", "hot oil", "hot pan", "hot stove"],
+      "representative_conditions": ["Superficial Thermal Burn"]
+    },
+    "throbbing": {
+      "name": "Throbbing / Pulsating",
+      "sensory_quality": "Pulsing in sync with heartbeat, pounding rhythm",
+      "clinical_mechanism": "Vascular dilatation / Tissue tension / Acute pulpitis",
+      "keywords": ["throbbing", "pulsing", "pounding", "heartbeat rhythm", "pulsating", "throbbing pain"],
+      "representative_conditions": ["Migraine", "Toothache / Dental Pulpitis", "Sinus Headache", "Abscess"]
+    },
+    "cramping": {
+      "name": "Cramping / Spasmodic",
+      "sensory_quality": "Tightening, squeezing, colicky waves",
+      "clinical_mechanism": "Visceral smooth muscle spasm / Striated muscle fatigue",
+      "keywords": ["cramping", "cramps", "tightening", "spasm", "colicky", "squeezing", "spasmodic"],
+      "representative_conditions": ["Dysmenorrhea", "Gastroenteritis", "Calf Muscle Cramp", "Abdominal Colic"]
+    },
+    "shooting": {
+      "name": "Shooting / Radiating",
+      "sensory_quality": "Travels along a discrete nerve pathway / shock wave",
+      "clinical_mechanism": "Nerve root compression / Radiculopathy",
+      "keywords": ["shooting", "radiating", "travels down", "shocks down", "shooting pain", "travels along"],
+      "representative_conditions": ["Sciatica", "Cervical Radiculopathy", "Piriformis Syndrome"]
+    },
+    "tingling_numbness": {
+      "name": "Tingling / Pins & Needles",
+      "sensory_quality": "Prickling, crawling, asleep sensation (paresthesia)",
+      "clinical_mechanism": "Peripheral sensory nerve compression or ischemia",
+      "keywords": ["tingling", "pins and needles", "prickling", "numbness", "numb", "paresthesia", "asleep"],
+      "representative_conditions": ["Carpal Tunnel Syndrome", "Peripheral Neuropathy", "Cervical Radiculopathy"]
+    },
+    "electric_shock": {
+      "name": "Electric-Shock-Like",
+      "sensory_quality": "Brief lancinating jolts, electric zaps",
+      "clinical_mechanism": "Severe paroxysmal neuropathic discharge",
+      "keywords": ["electric shock", "jolt", "shock-like", "zaps", "electric shock pain", "lightning bolt"],
+      "representative_conditions": ["Trigeminal Neuralgia", "Severe Radiculopathy", "Occipital Neuralgia"]
+    },
+    "pressure_tightness": {
+      "name": "Pressure / Tightness",
+      "sensory_quality": "Squeezing band, heavy compression, vice-like grip",
+      "clinical_mechanism": "Muscle contraction / Visceral ischemia / Capsular distension",
+      "keywords": ["pressure", "tightness", "heavy weight", "band around head", "vice-like", "compression", "squeezing"],
+      "representative_conditions": ["Tension Headache", "Angina Pectoris (Red Flag)", "Costochondritis"]
+    }
+  },
+  "anatomical_locations": {
+    "1_head_face": {
+      "name": "Head & Face",
+      "sub_sites": [
+        "whole head", "forehead", "top of head", "back of head", "occiput",
+        "right temple", "left temple", "temples", "behind eye", "behind right eye", "behind left eye",
+        "right eye", "left eye", "eyes", "nose", "sinuses", "right cheek", "left cheek", "cheeks",
+        "right ear", "left ear", "ears", "jaw", "right jaw", "left jaw", "tmj",
+        "teeth", "tooth", "upper tooth", "lower tooth", "gums", "tongue", "mouth", "facial generalized"
+      ],
+      "primary_conditions": ["Tension Headache", "Migraine", "Cluster Headache", "Sinusitis", "Eye Strain", "Conjunctivitis", "Toothache / Dental Pulpitis", "TMJ Dysfunction", "Trigeminal Neuralgia"]
+    },
+    "2_neck_throat": {
+      "name": "Neck & Throat",
+      "sub_sites": [
+        "front of neck", "back of neck", "cervical spine", "right neck", "left neck",
+        "throat", "tonsils", "pharynx", "neck generalized"
+      ],
+      "primary_conditions": ["Neck Pain", "Cervical Radiculopathy", "Tonsillitis", "Pharyngitis / Sore Throat", "Cervical Muscle Strain"]
+    },
+    "3_shoulders_upper_back": {
+      "name": "Shoulders & Upper Back",
+      "sub_sites": [
+        "right shoulder", "left shoulder", "both shoulders",
+        "right shoulder blade", "left shoulder blade", "scapula",
+        "upper back right", "upper back left", "upper back center", "thoracic back", "upper back generalized"
+      ],
+      "primary_conditions": ["Shoulder Pain", "Rotator Cuff Tendinitis", "Upper Back Muscle Strain", "Thoracic Spine Pain"]
+    },
+    "4_chest_ribs": {
+      "name": "Chest & Ribs",
+      "sub_sites": [
+        "center of chest", "substernal", "right chest", "left chest",
+        "upper chest", "lower chest", "right ribs", "left ribs", "sternum", "breastbone", "chest generalized"
+      ],
+      "primary_conditions": ["Costochondritis", "Acid Reflux / Heartburn", "Chest Wall Muscle Strain"],
+      "emergency_red_flags": ["Acute Coronary Syndrome / Myocardial Infarction", "Pulmonary Embolism", "Aortic Dissection"]
+    },
+    "5_abdomen": {
+      "name": "Abdomen",
+      "sub_sites": [
+        "upper abdomen right", "right upper quadrant", "upper abdomen center", "epigastric",
+        "upper abdomen left", "left upper quadrant", "around navel", "periumbilical",
+        "lower abdomen right", "right lower quadrant", "lower abdomen center", "suprapubic",
+        "lower abdomen left", "left lower quadrant", "right flank", "left flank", "abdomen generalized"
+      ],
+      "primary_conditions": ["Gastritis", "Gastroenteritis", "Acid Reflux", "Constipation", "Abdominal Colic", "Renal Colic"],
+      "emergency_red_flags": ["Acute Appendicitis", "Peritonitis", "Ectopic Pregnancy", "Acute Pancreatitis"]
+    },
+    "6_back_spine": {
+      "name": "Back & Spine",
+      "sub_sites": [
+        "upper spine", "middle spine", "lower spine", "lumbar spine",
+        "right lower back", "left lower back", "center lower back", "sacrum",
+        "tailbone", "coccyx", "back generalized"
+      ],
+      "primary_conditions": ["Lower Back Pain", "Sciatica", "Lumbar Muscle Strain", "Coccydynia"]
+    },
+    "7_pelvis_hip": {
+      "name": "Pelvis & Hip",
+      "sub_sites": [
+        "right hip", "left hip", "both hips", "greater trochanter",
+        "right groin", "left groin", "groin", "pelvic region",
+        "buttocks right", "buttocks left", "both buttocks", "piriformis"
+      ],
+      "primary_conditions": ["Hip Osteoarthritis", "Trochanteric Bursitis", "Piriformis Syndrome", "Dysmenorrhea", "Pelvic Floor Pain"]
+    },
+    "8_right_arm": {
+      "name": "Right Arm",
+      "sub_sites": [
+        "right upper arm", "right biceps", "right triceps", "right elbow", "right outer elbow", "right inner elbow",
+        "right forearm", "right wrist", "right palm", "right thumb", "right index finger",
+        "right middle finger", "right ring finger", "right little finger", "right hand"
+      ],
+      "primary_conditions": ["Tennis Elbow", "Golfer's Elbow", "Carpal Tunnel Syndrome", "De Quervain Tenosynovitis", "Wrist Sprain", "Superficial Thermal Burn"]
+    },
+    "9_left_arm": {
+      "name": "Left Arm",
+      "sub_sites": [
+        "left upper arm", "left biceps", "left triceps", "left elbow", "left outer elbow", "left inner elbow",
+        "left forearm", "left wrist", "left palm", "left thumb", "left index finger",
+        "left middle finger", "left ring finger", "left little finger", "left hand"
+      ],
+      "primary_conditions": ["Tennis Elbow", "Golfer's Elbow", "Carpal Tunnel Syndrome", "De Quervain Tenosynovitis", "Wrist Sprain", "Superficial Thermal Burn"]
+    },
+    "10_right_leg": {
+      "name": "Right Leg",
+      "sub_sites": [
+        "right thigh front", "right quadriceps", "right thigh back", "right hamstring", "right thigh side",
+        "right knee", "right patella", "right shin", "right calf", "right gastrocnemius",
+        "right lower leg", "right ankle", "right heel", "right achilles", "right sole", "right plantar",
+        "right foot", "right big toe", "right toes"
+      ],
+      "primary_conditions": ["Osteoarthritis", "Knee Pain", "Shin Splints", "Calf Muscle Cramp", "Ankle Sprain", "Achilles Tendinitis", "Plantar Fasciitis", "Hamstring Strain"]
+    },
+    "11_left_leg": {
+      "name": "Left Leg",
+      "sub_sites": [
+        "left thigh front", "left quadriceps", "left thigh back", "left hamstring", "left thigh side",
+        "left knee", "left patella", "left shin", "left calf", "left gastrocnemius",
+        "left lower leg", "left ankle", "left heel", "left achilles", "left sole", "left plantar",
+        "left foot", "left big toe", "left toes"
+      ],
+      "primary_conditions": ["Osteoarthritis", "Knee Pain", "Shin Splints", "Calf Muscle Cramp", "Ankle Sprain", "Achilles Tendinitis", "Plantar Fasciitis", "Hamstring Strain"]
+    },
+    "12_general_multiple": {
+      "name": "General / Multiple Locations",
+      "sub_sites": [
+        "whole body", "all over body", "multiple joints", "polyarthralgia",
+        "multiple muscles", "generalized myalgia", "both arms", "both legs",
+        "both shoulders", "both knees", "both hips", "right side of body", "left side of body",
+        "upper body", "lower body", "widespread pain"
+      ],
+      "primary_conditions": ["Fibromyalgia", "Generalized Myalgia / Viral Body Aches", "Polyarthralgia / Systemic Arthritis", "Peripheral Neuropathy"]
+    }
+  },
+  "mechanisms": {
+    "nociceptive_somatic": "Pain arising from damage or potential damage to non-neural tissue (skin, muscle, bone, joints, ligaments). Well localized, aching, throbbing, or sharp.",
+    "nociceptive_visceral": "Pain arising from internal thoracic, abdominal, or pelvic organs. Often dull, cramping, poorly localized, or colicky.",
+    "neuropathic": "Pain caused by a lesion or disease of the somatosensory nervous system. Described as burning, shooting, electric-shock, tingling, or pins and needles.",
+    "nociplastic": "Pain arising from altered nociception despite no clear evidence of actual or threatened tissue damage or somatosensory lesion. Characterized by widespread amplification (e.g. Fibromyalgia)."
+  }
+}

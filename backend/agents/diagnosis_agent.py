@@ -6,7 +6,8 @@ class DiagnosisAgent:
 
     def __init__(self):
         BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-        self.model = joblib.load(os.path.join(BASE_DIR, "models", "disease_model.pkl"))
+        disease_path = os.path.join(BASE_DIR, "models", "disease_model.pkl")
+        self.model = joblib.load(disease_path)
 
     def predict_diseases(self, symptoms):
 

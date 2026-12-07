@@ -166,6 +166,8 @@ Output JSON matching this exact structure:
             "urinary_frequency": False,
             "excessive_thirst": False,
             "dry_eyes": False,
+            "eye_pain": False,
+            "knee_pain": False,
             "ear_pain": False,
             "tinnitus": False,
             "mouth_ulcers": False,
@@ -174,6 +176,34 @@ Output JSON matching this exact structure:
             "anxiety": False,
             "skin_itching": False,
             "wheezing": False,
+            "burn_injury": False,
+            "thermal_burn": False,
+            "scald": False,
+            "blister": False,
+
+            # Comprehensive Pain Taxonomy Fields
+            "toothache": False,
+            "jaw_pain": False,
+            "facial_pain": False,
+            "shoulder_pain": False,
+            "elbow_pain": False,
+            "wrist_pain": False,
+            "hip_pain": False,
+            "buttock_pain": False,
+            "flank_pain": False,
+            "tailbone_pain": False,
+            "shin_pain": False,
+            "calf_pain": False,
+            "heel_pain": False,
+            "foot_pain": False,
+            "menstrual_cramps": False,
+            "widespread_pain": False,
+            "neuropathic_pain": False,
+            "pain_sensations": [],
+            "pain_locations": [],
+            "pain_sub_sites": [],
+            "pain_mechanism": "nociceptive_somatic",
+            "pain_chronicity": "acute",
 
             # Quantitative Measurements
             "home_measurements": {},
@@ -211,10 +241,18 @@ Output JSON matching this exact structure:
             "sore throat", "throat pain", "throat irritation", "painful swallowing", "scratchy throat",
             "throat feels swollen", "lump-like feeling in my throat", "lump in throat", "hoarse", "mucus in throat", "tonsil"
         ))
-        self._mark(structured, text, "runny_nose", (
-            "runny nose", "nasal congestion", "sneezing", "sneeze", "cold", "rhinorrhea", "blocked nose",
+        # 2b. Runny nose & Nasal Symptoms (guarded against thermal sensitivity like 'sensitivity to cold')
+        runny_nose_kws = [
+            "runny nose", "nasal congestion", "sneezing", "sneeze", "rhinorrhea", "blocked nose",
             "nose is blocked", "nose is slightly blocked", "nose blocked", "itchy nose", "mucus running down", "post nasal drip", "post-nasal", "exposed to dust", "சளி", "जुकाम"
-        ))
+        ]
+        if any(w in text for w in ("common cold", "have a cold", "caught a cold", "having a cold", "head cold")):
+            runny_nose_kws.append("cold")
+        elif re.search(r"\bcold\b", text):
+            if not re.search(r"(?:sensitiv\w+|intoleran\w+|react\w+|feel\w*|exposed to|allergic to)\s+(?:to\s+)?cold", text) and \
+               not re.search(r"cold\s+(?:water|drink|drinks|food|air|weather|breeze|temperature|hands|feet|sweat)", text):
+                runny_nose_kws.append("cold")
+        self._mark(structured, text, "runny_nose", tuple(runny_nose_kws))
         self._mark(structured, text, "sneezing", ("sneezing", "sneeze", "sneezes"))
         # Flexible post-nasal mucus drainage matching
         if re.search(r"mucus\s+(?:running|draining|dripping|going)\s+down\s+(?:my\s+|the\s+)?throat", text) or any(kw in text for kw in ("mucus in the back of my throat", "mucus in my throat", "mucus in the throat", "draining down my throat", "draining down the throat", "post nasal mucus", "post nasal drip", "post-nasal")):
@@ -245,8 +283,9 @@ Output JSON matching this exact structure:
         # -------------------------------------------------------------
         self._mark(structured, text, "abdominal_pain", (
             "abdomen", "abdominal", "stomach ache", "stomach pain", "belly pain", "gut pain",
-            "gastric pain", "cramp", "epigastric", "stomach discomfort", "stomach cramps", "aching", "stomach has been",
-            "burning and aching", "stomach burning", "வயிறு வலி", "पेट दर्द"
+            "gastric pain", "epigastric", "stomach discomfort", "stomach cramps", "abdominal cramp",
+            "belly cramp", "tummy cramp", "tummy pain", "lower abdominal pain", "upper abdominal pain",
+            "stomach has been", "stomach burning", "வயிறு வலி", "पेट दर्द"
         ))
         self._mark(structured, text, "heartburn", (
             "heartburn", "acid reflux", "stomach burning", "burning in my upper stomach", "burning and aching",
@@ -271,22 +310,26 @@ Output JSON matching this exact structure:
         # 5. NEUROLOGICAL & HEADACHE
         # -------------------------------------------------------------
         self._mark(structured, text, "headache", (
-            "headache", "head ache", "head pain", "migraine", "throbbing head", "throbbing pain", "pain around my temples",
+            "headache", "head ache", "head pain", "migraine", "throbbing head", "throbbing headache", "pain around my temples",
             "pain around my forehead", "pain at the back of my head", "pressure in my head", "heavy-headed", "side of my head",
-            "rubber band", "tight band", "around my forehead", "forehead", "temple", "தலைவலி", "सिरदर्द"
+            "rubber band", "tight band around head", "around my forehead", "தலைவலி", "सिरदर्द"
         ))
         self._mark(structured, text, "photophobia", (
             "sensitive to light", "sensitivity to light", "light sensitivity", "light sensitive", "photophobia", "bright light", "lights bother"
         ))
         self._mark(structured, text, "unilateral_headache", (
-            "one side of my head", "right side of my head", "left side of my head", "one-sided", "one side of head", "on one side", "one side", "temple"
+            "one side of my head", "right side of my head", "left side of my head", "one-sided headache", "one side of head"
         ))
         self._mark(structured, text, "dizziness", (
             "dizzy", "dizziness", "vertigo", "spinning", "head spinning", "spinning sensation", "unsteady",
             "off balance", "feel like i might faint", "lightheaded", "light-headed", "weak when i stand", "weak when standing", "dizzy when i stand", "தலைச்சுற்றல்", "चक्कर"
         ))
         self._mark(structured, text, "confusion", ("confused", "confusion", "disoriented", "altered mental", "difficulty remembering"))
-        self._mark(structured, text, "retro_orbital_pain", ("behind eyes", "eye pain", "retro-orbital", "retroorbital", "eye socket", "pain behind the eyes", "eyes hurt when i have a headache"))
+        self._mark(structured, text, "retro_orbital_pain", ("behind eyes", "retro-orbital", "retroorbital", "eye socket", "pain behind the eyes", "eyes hurt when i have a headache"))
+        self._mark(structured, text, "eye_pain", (
+            "eye pain", "eye is paining", "pain in my eye", "eyes hurt", "eye hurts", "eyes are hurting",
+            "pain in eye", "eye ache", "eyes are paining", "eyes aching", "sore eyes", "eye discomfort", "ocular pain", "pain in eyes"
+        ))
 
         # -------------------------------------------------------------
         # 6. MUSCULOSKELETAL & FATIGUE
@@ -306,11 +349,17 @@ Output JSON matching this exact structure:
             "joint pain", "joint ache", "joints hurt", "joint hurt", "joints ache", "knee pain", "knees", "knee hurts", "knees hurt", "shoulder pain", "elbow pain", "hip pain",
             "ankle pain", "wrist pain", "stiff joint", "joint stiffness", "stiff in the morning", "arthralgia", "arthritis", "மூட்டு வலி", "जोड़ों का दर्द"
         ))
+        self._mark(structured, text, "knee_pain", (
+            "knee pain", "knee hurts", "knees hurt", "pain in my knee", "pain in knee", "knees ache", "severe knee pain", "knee aching"
+        ))
         self._mark(structured, text, "leg_pain", (
             "legs ache", "leg ache", "legs hurt", "leg pain", "calf cramps", "calf pain", "aching legs", "pain in my legs", "feet hurt", "shin splints"
         ))
         self._mark(structured, text, "back_pain", ("back pain", "lower back", "backache", "lumbar", "sciatica", "back feels stiff", "முதுகு வலி", "पीठ दर्द"))
-        self._mark(structured, text, "muscle_cramps", ("cramp", "muscle cramps", "calf cramps", "muscles twitch", "stiff neck", "stiff shoulders"))
+        cramp_kws = ["muscle cramp", "muscle cramps", "calf cramp", "calf cramps", "leg cramp", "leg cramps", "muscles twitch"]
+        if "cramp" in text and not any(w in text for w in ["menstrual", "period", "stomach", "abdominal", "belly", "tummy", "gut"]):
+            cramp_kws.append("cramp")
+        self._mark(structured, text, "muscle_cramps", tuple(cramp_kws))
         self._mark(structured, text, "swelling", ("swelling", "swollen", "edema", "oedema", "ankle is slightly swollen", "joint swelling"))
         self._mark(structured, text, "twisted_ankle", ("twisted ankle", "rolled ankle", "sprained ankle", "ankle sprain", "twisted my ankle", "turned my ankle", "sprained my ankle"))
         self._mark(structured, text, "ankle_swelling", ("swollen ankle", "ankle swelling", "swelling in ankle", "ankle is swollen"))
@@ -342,6 +391,26 @@ Output JSON matching this exact structure:
         self._mark(structured, text, "rash", ("rash", "skin rash", "spots", "red spots", "hives", "urticaria", "welts", "petechiae", "pimples", "acne", "small bumps on skin"))
         self._mark(structured, text, "skin_itching", ("itch", "itching", "itchy skin", "itching after eating", "itching after using a new product", "skin feels irritated"))
         self._mark(structured, text, "bleeding", ("bleeding", "blood", "hemorrhage", "petechiae", "gum bleeding", "gums bleed", "nose bleed", "bloody"))
+
+        # 8b. Thermal Burns & Scalds
+        burn_kws = [
+            "burnt", "burned", "burn injury", "burnt my", "burned my", "burn on", "burns on",
+            "playing with fire", "flame", "scald", "scalded", "boiling water", "hot oil",
+            "hot pan", "hot stove", "hot iron", "fire", "தீக்காயம்", "जल गया", "हाथ जल गया"
+        ]
+        is_thermal_burn = any(kw in text for kw in burn_kws) and not any(w in text for w in ("heartburn", "burning while", "burning urination", "burn when i pee", "stomach burning"))
+        if is_thermal_burn:
+            structured["burn_injury"] = True
+            structured["thermal_burn"] = True
+            if "burn_injury" not in structured["positive_symptoms"]:
+                structured["positive_symptoms"].append("burn_injury")
+            if "thermal_burn" not in structured["positive_symptoms"]:
+                structured["positive_symptoms"].append("thermal_burn")
+
+        if any(w in text for w in ("scald", "scalded", "boiling water", "hot liquid", "hot tea", "hot coffee")):
+            structured["scald"] = True
+
+        self._mark(structured, text, "blister", ("blister", "blisters", "fluid filled blister", "water blister"))
 
         # -------------------------------------------------------------
         # 9. SLEEP & PSYCHOLOGICAL
@@ -522,13 +591,153 @@ Output JSON matching this exact structure:
                 structured["anatomical_locations"].append(loc)
 
         # -------------------------------------------------------------
-        # 13. SEVERITY & INTENSITY
+        # 14. COMPREHENSIVE MEDICAL PAIN SENSATION & ANATOMICAL ANALYZER
         # -------------------------------------------------------------
-        if any(kw in text for kw in ("severe", "sever", "extreme", "unbearable", "intense", "terrible", "excruciating", "excessive", "worst", "crushing", "acute emergency", "very severe")):
+        pain_sensations = []
+        if any(w in text for w in ("dull", "aching", "persistent ache", "soreness", "heavy ache", "constant ache", "bruised feeling")):
+            pain_sensations.append("dull_aching")
+        if any(w in text for w in ("sharp", "stabbing", "piercing", "cutting", "needle-like", "knife-like")):
+            pain_sensations.append("sharp_stabbing")
+        if any(w in text for w in ("burning sensation", "burning pain", "acid burn", "hot prickling")) or (any(w in text for w in ("burning", "burns")) and not structured.get("burn_injury")):
+            pain_sensations.append("burning")
+        if any(w in text for w in ("throbbing", "pulsing", "pounding", "heartbeat rhythm", "pulsating")):
+            pain_sensations.append("throbbing")
+        if any(w in text for w in ("cramping", "cramps", "tightening", "spasm", "colicky", "squeezing", "spasmodic")):
+            pain_sensations.append("cramping")
+        if any(w in text for w in ("shooting", "radiating", "travels down", "shocks down", "travels along")):
+            pain_sensations.append("shooting")
+        if any(w in text for w in ("tingling", "pins and needles", "prickling", "numbness", "numb", "paresthesia")):
+            pain_sensations.append("tingling_numbness")
+        if any(w in text for w in ("electric shock", "jolt", "shock-like", "zaps", "lightning bolt")):
+            pain_sensations.append("electric_shock")
+        if any(w in text for w in ("pressure", "tightness", "heavy weight", "band around", "vice-like", "compression")):
+            pain_sensations.append("pressure_tightness")
+        structured["pain_sensations"] = pain_sensations
+
+        # Specific Anatomical Pain Conditions
+        self._mark(structured, text, "toothache", ("tooth", "teeth", "toothache", "gums", "dental pain", "molar", "incisor", "cavity pain", "tooth hurts"))
+        self._mark(structured, text, "jaw_pain", ("jaw", "tmj", "jaw clicking", "jaw pain", "mandible", "chewing pain", "jaw is sore", "jaw hurts"))
+        self._mark(structured, text, "facial_pain", ("facial pain", "face pain", "cheek pain", "cheeks hurt", "trigeminal", "face is hurting"))
+        self._mark(structured, text, "shoulder_pain", ("shoulder", "shoulders", "shoulder blade", "scapula", "rotator cuff", "shoulder hurts", "shoulder ache"))
+        self._mark(structured, text, "elbow_pain", ("elbow", "elbows", "tennis elbow", "golf elbow", "golfer's elbow", "inner elbow", "outer elbow", "elbow hurts"))
+        self._mark(structured, text, "wrist_pain", ("wrist", "wrists", "carpal tunnel", "thumb pain", "de quervain", "wrist sprain", "wrist hurts"))
+        self._mark(structured, text, "hip_pain", ("hip", "hips", "groin", "trochanter", "lateral hip", "hip pain", "hip hurts", "outer hip"))
+        self._mark(structured, text, "buttock_pain", ("buttock", "buttocks", "gluteal", "piriformis", "pain sitting on buttock"))
+        self._mark(structured, text, "flank_pain", ("flank", "flank pain", "side pain", "kidney pain", "renal colic", "side of lower back"))
+        self._mark(structured, text, "tailbone_pain", ("tailbone", "coccyx", "coccydynia", "tail bone", "pain sitting on tailbone"))
+        self._mark(structured, text, "shin_pain", ("shin", "shins", "shin splints", "tibia", "tibial", "pain along shin", "shin pain"))
+        self._mark(structured, text, "calf_pain", ("calf", "calves", "gastrocnemius", "calf cramp", "calf cramps", "charlie horse", "cramp in calf"))
+        self._mark(structured, text, "heel_pain", ("heel", "heels", "achilles", "heel pain", "pain behind ankle", "bottom of heel"))
+        self._mark(structured, text, "foot_pain", ("foot", "feet", "sole", "plantar", "toes", "big toe", "metatarsal", "foot hurts"))
+        self._mark(structured, text, "menstrual_cramps", ("period", "menstrual", "menses", "dysmenorrhea", "cramps with period", "menstrual period", "period pain"))
+        self._mark(structured, text, "widespread_pain", ("all over body", "whole body hurts", "pain everywhere", "widespread pain", "fibromyalgia", "all my joints and muscles"))
+
+        # Map to 12 Anatomical Categories
+        pain_locations = []
+        pain_sub_sites = []
+        if any(w in text for w in ("head", "forehead", "temple", "eye", "eyes", "sinus", "ear", "ears", "jaw", "tooth", "teeth", "cheek", "face")):
+            pain_locations.append("head_face")
+            for sub in ("whole head", "forehead", "temple", "behind eye", "eye", "sinus", "ear", "jaw", "tooth", "teeth", "cheek", "face"):
+                if sub in text and sub not in pain_sub_sites:
+                    pain_sub_sites.append(sub)
+        if any(w in text for w in ("neck", "cervical", "throat", "pharynx", "tonsil")):
+            pain_locations.append("neck_throat")
+            for sub in ("front of neck", "back of neck", "cervical spine", "throat", "tonsils"):
+                if sub in text and sub not in pain_sub_sites:
+                    pain_sub_sites.append(sub)
+        if any(w in text for w in ("shoulder", "shoulders", "shoulder blade", "scapula", "upper back")):
+            pain_locations.append("shoulders_upper_back")
+            for sub in ("right shoulder", "left shoulder", "shoulder blade", "scapula", "upper back"):
+                if sub in text and sub not in pain_sub_sites:
+                    pain_sub_sites.append(sub)
+        if any(w in text for w in ("chest", "sternum", "breastbone", "rib", "ribs")):
+            pain_locations.append("chest_ribs")
+            for sub in ("center of chest", "left chest", "right chest", "ribs", "sternum"):
+                if sub in text and sub not in pain_sub_sites:
+                    pain_sub_sites.append(sub)
+        if any(w in text for w in ("abdomen", "stomach", "belly", "epigastric", "navel", "flank")):
+            pain_locations.append("abdomen")
+            for sub in ("upper abdomen", "lower abdomen", "periumbilical", "epigastric", "flank"):
+                if sub in text and sub not in pain_sub_sites:
+                    pain_sub_sites.append(sub)
+        if any(w in text for w in ("back", "lower back", "lumbar", "spine", "tailbone", "coccyx")):
+            pain_locations.append("back_spine")
+            for sub in ("lower back", "lumbar spine", "middle back", "tailbone", "coccyx"):
+                if sub in text and sub not in pain_sub_sites:
+                    pain_sub_sites.append(sub)
+        if any(w in text for w in ("hip", "hips", "groin", "pelvis", "pelvic", "buttock", "buttocks", "piriformis")):
+            pain_locations.append("pelvis_hip")
+            for sub in ("right hip", "left hip", "groin", "pelvic region", "buttocks", "piriformis"):
+                if sub in text and sub not in pain_sub_sites:
+                    pain_sub_sites.append(sub)
+        if any(w in text for w in ("arm", "bicep", "tricep", "elbow", "forearm", "wrist", "hand", "palm", "finger", "thumb")):
+            pain_locations.append("arm_hand")
+            for sub in ("upper arm", "biceps", "triceps", "elbow", "forearm", "wrist", "hand", "thumb", "fingers"):
+                if sub in text and sub not in pain_sub_sites:
+                    pain_sub_sites.append(sub)
+        if any(w in text for w in ("leg", "thigh", "quadricep", "hamstring", "knee", "knees", "shin", "shins", "calf", "ankle", "heel", "foot", "feet", "toe", "toes")):
+            pain_locations.append("leg_foot")
+            for sub in ("thigh", "hamstring", "quadriceps", "knee", "shin", "calf", "ankle", "heel", "achilles", "foot", "toes"):
+                if sub in text and sub not in pain_sub_sites:
+                    pain_sub_sites.append(sub)
+        if any(w in text for w in ("whole body", "all over", "everywhere", "widespread", "multiple joints", "all joints")):
+            pain_locations.append("general_widespread")
+            pain_sub_sites.append("widespread body")
+        structured["pain_locations"] = pain_locations
+        structured["pain_sub_sites"] = pain_sub_sites
+
+        # Mechanism Classification
+        has_thermal_injury = structured.get("burn_injury") or any(w in text for w in ("fire", "flame", "burnt", "burned", "scald", "boiling water", "hot oil", "hot pan"))
+        is_neuropathic = (
+            (
+                any(s in pain_sensations for s in ("electric_shock", "tingling_numbness", "shooting"))
+                or ("burning" in pain_sensations and any(loc in pain_locations for loc in ("arm_hand", "leg_foot", "head_face")))
+            ) and not has_thermal_injury
+        ) or any(w in text for w in ("neuropathy", "nerve pain", "pinched nerve", "sciatica", "radiculopathy", "carpal tunnel"))
+        is_visceral = (
+            any(s in pain_sensations for s in ("cramping",))
+            or any(loc in pain_locations for loc in ("abdomen", "pelvis_hip"))
+            or any(w in text for w in ("stomach", "abdominal", "period", "colic", "bowel", "menstrual"))
+        ) and not any(w in text for w in ("muscle cramp", "calf cramp"))
+        is_nociplastic = (
+            "general_widespread" in pain_locations
+            or "fibromyalgia" in text
+            or (structured.get("body_pain") and structured.get("fatigue") and structured.get("duration_days", 0) >= 21)
+        )
+
+        if is_nociplastic:
+            structured["pain_mechanism"] = "nociplastic"
+        elif is_neuropathic:
+            structured["pain_mechanism"] = "neuropathic"
+            structured["neuropathic_pain"] = True
+        elif is_visceral:
+            structured["pain_mechanism"] = "nociceptive_visceral"
+        else:
+            structured["pain_mechanism"] = "nociceptive_somatic"
+
+        # Chronicity Classification
+        is_chronic = (
+            (structured.get("duration_days") is not None and structured["duration_days"] >= 14)
+            or any(w in text for w in ("chronic", "months", "years", "constant for weeks", "for a long time", "several months", "past year"))
+        )
+        structured["pain_chronicity"] = "chronic" if is_chronic else "acute"
+
+        # Severity / Intensity Extraction
+        if any(w in text for w in (
+            "severe", "unbearable", "excruciating", "violent", "crushing",
+            "extreme", "debilitating", "intense", "worst", "very bad", "acute severe",
+            "கடுமையான", "तीव्र", "बहुत तेज"
+        )):
             structured["severity"] = "severe"
-        elif any(kw in text for kw in ("moderate", "worsening", "getting worse", "persistent", "frequent", "several times")):
+        elif any(w in text for w in (
+            "moderate", "worsening", "persistent", "increasing", "troublesome", "medium",
+            "மிதமான", "मध्यम"
+        )):
             structured["severity"] = "moderate"
-        elif any(kw in text for kw in ("mild", "slight", "minor", "small", "low", "occasionally", "sometimes", "a little")):
+        elif any(w in text for w in (
+            "mild", "slight", "minor", "a bit", "light",
+            "லேசான", "हल्का"
+        )):
             structured["severity"] = "mild"
 
         return structured

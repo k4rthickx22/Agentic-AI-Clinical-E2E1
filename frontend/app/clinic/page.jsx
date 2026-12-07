@@ -2,14 +2,14 @@
 
 import { useState, useRef, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { diagnosePatient, startIntakeSession, sendIntakeAnswer, runIntakeDiagnosis, fetchHistory, fetchAnalytics, clearHistory, sendChatMessage, getDiagnosisExplanation, getStoredUser, logout, correctLastConsultation, getApiBaseUrl, getApiUrl } from "@/services/api";
+import { diagnosePatient, startIntakeSession, sendIntakeAnswer, runIntakeDiagnosis, fetchHistory, fetchAnalytics, clearHistory, sendChatMessage, getDiagnosisExplanation, getStoredUser, logout, correctLastConsultation, getApiBaseUrl, getApiUrl, triggerPdfDownload } from "@/services/api";
 import { audioManager } from "@/services/audioManager";
 import { requestManager } from "@/services/requestManager";
 import { useToast } from "@/components/ToastProvider";
 import { t, languages, localizeQuestion } from "@/lib/i18n";
 import BodyMap from "@/components/BodyMap";
 import VitalsPanel from "@/components/VitalsPanel";
-import MedTracker from "@/components/MedTracker";
+import { HorizontalRecoveryGallery } from "@/components/HomeCareVisualCards";
 
 
 
@@ -256,6 +256,34 @@ function AppInner() {
   const [backendOnline, setBackendOnline] = useState(null);
   const [speakingField, setSpeakingField] = useState(null);
   const [loadingStage, setLoadingStage] = useState("");
+  const [downloadingHistoryPdf, setDownloadingHistoryPdf] = useState(false);
+
+  const downloadHistoryPdf = async (item) => {
+    if (!item || downloadingHistoryPdf) return;
+    setDownloadingHistoryPdf(true);
+    try {
+      const payload = {
+        name: currentUser?.name || name || "Patient",
+        age: item.age || age || "N/A",
+        gender: item.gender || gender || "N/A",
+        disease: item.disease || "N/A",
+        symptoms: item.symptoms || "N/A",
+        drug: item.drug || "N/A",
+        dosage: item.dosage || "As prescribed",
+        duration: item.duration || "As advised",
+        lifestyle: Array.isArray(item.lifestyle) ? item.lifestyle : [],
+        warnings: [],
+        triage: item.triage || "LOW"
+      };
+      await triggerPdfDownload(payload, `Clinical_Report_${(item.disease || "Consultation").replace(/\s+/g, "_")}.pdf`);
+      toast.success("Clinical PDF report downloaded.");
+    } catch (err) {
+      console.error("PDF download failed:", err);
+      toast.error("Failed to generate PDF report from server.");
+    } finally {
+      setDownloadingHistoryPdf(false);
+    }
+  };
 
   // ── Central Reset Contract ──────────────────────────────────
   const handleResetAssessment = () => {
@@ -414,12 +442,13 @@ function AppInner() {
     if (!requestManager.acquireLock("start_intake", 400)) return;
 
     audioManager.stop("start_intake");
-    const { signal, isValid, complete } = requestManager.createRequest("intake_flow", intakeSessionId);
+    const { signal, isValid, complete } = requestManager.createRequest("intake_flow", null);
 
     setIntakeLoading(true);
     setLoadingStage("Analyzing patient symptoms...");
     setResult(null);
     setIntakeHistory([]);
+    setIntakeQuestion(null);
 
     try {
       const res = await startIntakeSession({
@@ -431,7 +460,7 @@ function AppInner() {
         conditions: conditions || "none",
       }, signal);
 
-      if (!isValid(res.session_id)) return;
+      if (!isValid()) return;
 
       setIntakeSessionId(res.session_id);
       setIntakeStatus(res.status || "in_progress");
@@ -540,7 +569,12 @@ function AppInner() {
     const triage    = raw?.triage    || {};
     const safety    = raw?.drug_safety || {};
     const profile   = raw?.patient_profile || {};
-    const mlConfidence = typeof raw?.confidence_score === "number" ? raw.confidence_score : 1.0;
+    const rawConf   = raw?.confidence_score ?? raw?.confidence?.score;
+    const mlConfidence = (typeof rawConf === "number" && rawConf > 0)
+      ? rawConf
+      : (typeof raw?.differential_diagnoses?.[0]?.probability === "number" && raw.differential_diagnoses[0].probability > 0
+          ? raw.differential_diagnoses[0].probability
+          : 0.88);
 
     const normalized = {
       treatment: {
@@ -678,7 +712,7 @@ function AppInner() {
 
   const regenerateExplain = () => {
     if (!result) return;
-    const disease = result.treatment.predicted_disease;
+    const disease = result.treatment?.predicted_disease;
     if (!disease || disease === "Unknown") return;
 
     audioManager.stop("regenerate_explain");
@@ -1447,7 +1481,20 @@ function AppInner() {
                       </div>
                       <div>
                         <label style={{ fontSize: 11, color: TEXT2, display: "block", marginBottom: 5, letterSpacing: "0.04em" }}>{t(lang, "age")}</label>
-                        <input className="field" placeholder={t(lang, "agePlaceholder")} type="number" value={age} onChange={e => setAge(e.target.value)} />
+                        <input
+                          className="field"
+                          placeholder={t(lang, "agePlaceholder")}
+                          type="number"
+                          min="0"
+                          max="125"
+                          value={age}
+                          onChange={e => {
+                            const val = e.target.value;
+                            if (val === "" || (Number(val) >= 0 && Number(val) <= 125)) {
+                              setAge(val);
+                            }
+                          }}
+                        />
                       </div>
                       <div>
                         <label style={{ fontSize: 11, color: TEXT2, display: "block", marginBottom: 5, letterSpacing: "0.04em" }}>{t(lang, "gender")}</label>
@@ -1540,7 +1587,12 @@ function AppInner() {
                         {CLINICAL_PRESETS.map((p, idx) => (
                           <button
                             key={idx}
-                            onClick={() => setSymptoms(p.symptoms)}
+                            onClick={() => {
+                              setSymptoms(p.symptoms);
+                              setResult(null);
+                              setIntakeQuestion(null);
+                              setIntakeSessionId(null);
+                            }}
                             style={{
                               padding: "6px 8px",
                               borderRadius: 9,
@@ -1792,8 +1844,8 @@ function AppInner() {
                     <>
                       {/* ── PHASE 4 DIAGNOSTIC SAFETY GATE OUTCOME STATE BANNER ── */}
                       {(() => {
-                        const status = result.outcome_status || (result.triage?.level === "HIGH" ? "RED_FLAG_ESCALATION" : (result.insufficient_information ? "INSUFFICIENT_INFORMATION" : "DIAGNOSTIC_ASSESSMENT"));
-                        const isRedFlag = status === "RED_FLAG_ESCALATION" || result.triage?.level === "HIGH" || vitalsData?.risk_level === "HIGH";
+                        const status = result.outcome_status || ((Array.isArray(result.red_flags) && result.red_flags.length > 0) ? "RED_FLAG_ESCALATION" : (result.insufficient_information ? "INSUFFICIENT_INFORMATION" : "DIAGNOSTIC_ASSESSMENT"));
+                        const isRedFlag = status === "RED_FLAG_ESCALATION" || result.treatment_outcome === "EMERGENCY_ESCALATION" || (Array.isArray(result.red_flags) && result.red_flags.length > 0) || vitalsData?.risk_level === "CRITICAL";
 
                         if (isRedFlag) {
                           return (
@@ -1945,18 +1997,40 @@ function AppInner() {
                               background: "rgba(59,126,255,0.08)",
                               border: "1px solid rgba(59,126,255,0.3)",
                               display: "flex",
-                              alignItems: "flex-start",
+                              alignItems: "center",
+                              justifyContent: "space-between",
+                              flexWrap: "wrap",
                               gap: 12
                             }}>
-                              <span style={{ fontSize: 20 }}>❓</span>
-                              <div>
-                                <div style={{ fontSize: 13, fontWeight: 700, color: "#93c5fd", marginBottom: 3 }}>
-                                  ADDITIONAL CLINICAL INFORMATION RECOMMENDED
-                                </div>
-                                <div style={{ fontSize: 12, color: "rgba(242,242,247,0.75)", lineHeight: 1.5 }}>
-                                  Further discriminating questions regarding symptom duration, progression, or vital measurements will help narrow down the differential candidates.
+                              <div style={{ display: "flex", alignItems: "flex-start", gap: 12 }}>
+                                <span style={{ fontSize: 20 }}>❓</span>
+                                <div>
+                                  <div style={{ fontSize: 13, fontWeight: 700, color: "#93c5fd", marginBottom: 3 }}>
+                                    ADDITIONAL CLINICAL INFORMATION RECOMMENDED
+                                  </div>
+                                  <div style={{ fontSize: 12, color: "rgba(242,242,247,0.75)", lineHeight: 1.5 }}>
+                                    Further discriminating questions regarding symptom duration, progression, or vital measurements will help narrow down the differential candidates.
+                                  </div>
                                 </div>
                               </div>
+                              <button
+                                onClick={() => handleStartIntake(symptoms)}
+                                disabled={intakeLoading}
+                                style={{
+                                  padding: "8px 16px",
+                                  borderRadius: 10,
+                                  background: "linear-gradient(135deg, rgba(59,126,255,0.35) 0%, rgba(124,58,237,0.35) 100%)",
+                                  border: "1px solid rgba(59,126,255,0.6)",
+                                  color: "#ffffff",
+                                  fontSize: 12.5,
+                                  fontWeight: 700,
+                                  cursor: "pointer",
+                                  boxShadow: "0 2px 8px rgba(59,126,255,0.25)",
+                                  fontFamily: "inherit"
+                                }}
+                              >
+                                💬 Answer Follow-up Questions
+                              </button>
                             </div>
                           );
                         }
@@ -1966,20 +2040,57 @@ function AppInner() {
 
                       {/* Primary Diagnosis & Confidence Header */}
                       {(() => {
-                        const isEmergency = result.triage?.level === "HIGH" || vitalsData?.risk_level === "HIGH";
+                        const effectiveStatus = result.outcome_status || ((Array.isArray(result.red_flags) && result.red_flags.length > 0) ? "RED_FLAG_ESCALATION" : (result.insufficient_information ? "INSUFFICIENT_INFORMATION" : "DIAGNOSTIC_ASSESSMENT"));
+                        const isEmergency = effectiveStatus === "RED_FLAG_ESCALATION" || 
+                          result.treatment_outcome === "EMERGENCY_ESCALATION" || 
+                          (Array.isArray(result.red_flags) && result.red_flags.length > 0) || 
+                          result.triage?.level === "HIGH" || 
+                          result.triage?.level === "CRITICAL";
+                        
+                        const highRiskDiseaseNames = [
+                          "viral fever", "bacterial fever", "typhoid fever", "typhoid", "dengue fever", 
+                          "dengue", "malaria", "pneumonia", "sepsis", "acute febrile presentation", 
+                          "acute febrile illness", "normal fever"
+                        ];
+                        const rawPredicted = (result.treatment?.predicted_disease || result.primary_diagnosis?.disease || "").toLowerCase();
+                        const isFebrileOrHighRisk = Boolean(
+                          result.primary_diagnosis?.is_febrile_or_high_risk ||
+                          result.treatment?.is_febrile_or_high_risk ||
+                          highRiskDiseaseNames.some(d => rawPredicted.includes(d)) ||
+                          (result.diagnostic_tests?.required && Array.isArray(result.diagnostic_tests?.tests) && result.diagnostic_tests.tests.length > 0 && result.triage?.level !== "LOW")
+                        );
+
+                        const confScore = (typeof result.confidence_score === "number" && result.confidence_score > 0)
+                          ? result.confidence_score
+                          : (typeof result.confidence?.score === "number" && result.confidence.score > 0
+                              ? result.confidence.score
+                              : (result.differential_diagnoses?.[0]?.probability || 0.88));
                         return (
                           <>
-                            <div className="glass" style={{ padding: 20, animation: "slideIn 0.4s ease", border: isEmergency ? "1px solid rgba(255,69,58,0.35)" : undefined, background: isEmergency ? "linear-gradient(145deg, rgba(255,69,58,0.06) 0%, rgba(255,255,255,0.03) 100%)" : undefined }}>
+                            <div className="glass" style={{
+                              padding: 20,
+                              animation: "slideIn 0.4s ease",
+                              border: isEmergency ? "1px solid rgba(255,69,58,0.35)" : (isFebrileOrHighRisk ? "1px solid rgba(255,214,10,0.3)" : undefined),
+                              background: isEmergency
+                                ? "linear-gradient(145deg, rgba(255,69,58,0.06) 0%, rgba(255,255,255,0.03) 100%)"
+                                : (isFebrileOrHighRisk
+                                    ? "linear-gradient(145deg, rgba(255,214,10,0.04) 0%, rgba(59,126,255,0.03) 100%)"
+                                    : undefined)
+                            }}>
                               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 10, gap: 12 }}>
                                 <div>
-                                  <div style={{ fontSize: 10.5, color: isEmergency ? DANGER : TEXT3, letterSpacing: "0.06em", marginBottom: 4, fontWeight: 700 }}>
+                                  <div style={{ fontSize: 10.5, color: isEmergency ? DANGER : (isFebrileOrHighRisk ? WARNING : TEXT3), letterSpacing: "0.06em", marginBottom: 4, fontWeight: 700 }}>
                                     {t(lang, "primaryDiagnosis")}
                                   </div>
                                   <div style={{ display: "flex", alignItems: "center", gap: 9, flexWrap: "wrap" }}>
-                                    <div style={{ fontSize: isEmergency ? 19 : 22, fontWeight: 800, letterSpacing: "-0.3px", color: isEmergency ? "#ff453a" : TEXT, lineHeight: 1.3 }}>
-                                      {isEmergency ? t(lang, "emergencyPrimaryTitle") : result.treatment.predicted_disease}
+                                    <div style={{ fontSize: isEmergency ? 19 : (isFebrileOrHighRisk ? 20 : 22), fontWeight: 800, letterSpacing: "-0.3px", color: isEmergency ? "#ff453a" : TEXT, lineHeight: 1.3 }}>
+                                      {isEmergency
+                                        ? t(lang, "emergencyPrimaryTitle")
+                                        : (isFebrileOrHighRisk
+                                            ? t(lang, "febrilePrimaryTitle")
+                                            : (result.treatment.predicted_disease === "Normal Fever" ? "Acute Febrile Presentation" : result.treatment.predicted_disease))}
                                     </div>
-                                    {/* Confidence rating badge */}
+                                    {/* Confidence / Clinical Workup Badge */}
                                     {isEmergency ? (
                                       <span style={{
                                         fontSize: 10.5, fontWeight: 700, padding: "3px 9px", borderRadius: 14,
@@ -1987,78 +2098,162 @@ function AppInner() {
                                       }}>
                                         🚨 Urgent Clinical Workup Required
                                       </span>
+                                    ) : isFebrileOrHighRisk ? (
+                                      <span style={{
+                                        fontSize: 10.5, fontWeight: 700, padding: "3px 9px", borderRadius: 14,
+                                        background: "rgba(255,214,10,0.15)", border: "1px solid rgba(255,214,10,0.35)", color: WARNING
+                                      }}>
+                                        🏥 Hospital Visit & Blood Test Advised
+                                      </span>
                                     ) : (
                                       <span style={{
                                         fontSize: 10.5, fontWeight: 700, padding: "3px 9px", borderRadius: 14,
-                                        background: result.confidence_score >= 0.7 ? "rgba(48,209,88,0.12)" : result.confidence_score >= 0.4 ? "rgba(255,214,10,0.12)" : "rgba(255,69,58,0.12)",
-                                        border: `1px solid ${result.confidence_score >= 0.7 ? "rgba(48,209,88,0.28)" : result.confidence_score >= 0.4 ? "rgba(255,214,10,0.28)" : "rgba(255,69,58,0.28)"}`,
-                                        color: result.confidence_score >= 0.7 ? SUCCESS : result.confidence_score >= 0.4 ? WARNING : DANGER
+                                        background: confScore >= 0.7 ? "rgba(48,209,88,0.12)" : confScore >= 0.4 ? "rgba(255,214,10,0.12)" : "rgba(255,69,58,0.12)",
+                                        border: `1px solid ${confScore >= 0.7 ? "rgba(48,209,88,0.28)" : confScore >= 0.4 ? "rgba(255,214,10,0.28)" : "rgba(255,69,58,0.28)"}`,
+                                        color: confScore >= 0.7 ? SUCCESS : confScore >= 0.4 ? WARNING : DANGER
                                       }}>
-                                        {result.confidence_score >= 0.7 ? "● High Confidence" : result.confidence_score >= 0.4 ? "● Moderate Confidence" : "● Low Confidence"}
+                                        {confScore >= 0.7 ? "● High Confidence" : confScore >= 0.4 ? "● Moderate Confidence" : "● Low Confidence"}
                                       </span>
                                     )}
                                   </div>
                                 </div>
-                                <TriageBadge level={result.triage.level} />
+                                <TriageBadge level={isEmergency ? "HIGH" : (result.triage?.level || "LOW")} />
                               </div>
                               <div style={{ fontSize: 13, color: isEmergency ? "rgba(242,242,247,0.85)" : TEXT2, lineHeight: 1.55 }}>
                                 {isEmergency
-                                  ? `${t(lang, "emergencyPrimarySub")} High-risk physiological indicators present. A single definitive disease label is withheld to prevent delayed emergency triage; attending physician must conduct immediate stabilization and diagnostic workup.`
-                                  : result.triage.recommendation}
+                                  ? `${t(lang, "emergencyPrimarySub")} High-risk physiological indicators present. Immediate in-person hospital evaluation required. Do not attempt self-treatment.`
+                                  : (isFebrileOrHighRisk
+                                      ? t(lang, "febrilePrimarySub")
+                                      : (result.triage?.level === "LOW" && result.homecare_scope?.home_care_eligible === true && result.treatment_outcome === "TREATMENT_GUIDANCE_ALLOWED"
+                                          ? (result.triage?.recommendation || "✅ Home care possible with close symptom monitoring.")
+                                          : (result.triage?.recommendation && !result.triage.recommendation.includes("Home care")
+                                              ? result.triage.recommendation
+                                              : (result.triage?.level === "HIGH"
+                                                  ? "🚨 Urgent in-person medical evaluation recommended."
+                                                  : "⚠️ Medical consultation advised for clinical assessment."))))}
                               </div>
 
-                              {isEmergency && (
+                              {/* Recommended Diagnostic Blood Tests Box for Febrile / High Risk Presentation */}
+                              {isFebrileOrHighRisk && !isEmergency && (
+                                <div style={{
+                                  marginTop: 14,
+                                  padding: "13px 16px",
+                                  borderRadius: 12,
+                                  background: "rgba(59,126,255,0.06)",
+                                  border: "1px solid rgba(59,126,255,0.22)"
+                                }}>
+                                  <div style={{ fontSize: 11, fontWeight: 700, color: "#60a5fa", marginBottom: 8, display: "flex", alignItems: "center", gap: 6, letterSpacing: "0.03em" }}>
+                                    <span>🧪</span>
+                                    <span>{t(lang, "bloodTestRequiredTitle")}</span>
+                                    <span style={{ fontSize: 10, color: TEXT3, fontWeight: 500 }}>— Essential for differential confirmation</span>
+                                  </div>
+                                  <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 10 }}>
+                                    {(Array.isArray(result.diagnostic_tests?.tests) && result.diagnostic_tests.tests.length > 0
+                                      ? result.diagnostic_tests.tests
+                                      : ["Complete Blood Count (CBC) with Platelets", "Dengue NS1 Antigen & IgM/IgG", "Peripheral Blood Smear for Malaria", "Widal / Typhoid Test"]
+                                    ).map((testName, tidx) => (
+                                      <span key={tidx} style={{
+                                        fontSize: 11.5,
+                                        fontWeight: 600,
+                                        padding: "4px 10px",
+                                        borderRadius: 7,
+                                        background: "rgba(255,255,255,0.05)",
+                                        border: "1px solid rgba(255,255,255,0.12)",
+                                        color: TEXT
+                                      }}>
+                                        🩸 {testName}
+                                      </span>
+                                    ))}
+                                  </div>
+                                  <div style={{ fontSize: 12, color: TEXT2, lineHeight: 1.45 }}>
+                                    {t(lang, "bloodTestAdvice")}
+                                  </div>
+                                </div>
+                              )}
+
+                              {/* Interactive Navigation Action Buttons */}
+                              {(isEmergency || isFebrileOrHighRisk) && (
                                 <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 14 }}>
-                                  <a
-                                    href="https://www.google.com/maps/search/emergency+room+hospital+near+me"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    style={{
-                                      flex: 1,
-                                      minWidth: 220,
-                                      display: "inline-flex",
-                                      alignItems: "center",
-                                      justifyContent: "center",
-                                      gap: 8,
-                                      padding: "11px 18px",
-                                      borderRadius: 12,
-                                      background: "linear-gradient(135deg, #ff453a 0%, #b91c1c 100%)",
-                                      color: "#ffffff",
-                                      fontSize: 13,
-                                      fontWeight: 800,
-                                      textDecoration: "none",
-                                      boxShadow: "0 4px 16px rgba(255,69,58,0.4)",
-                                      cursor: "pointer"
-                                    }}
-                                  >
-                                    <span>🚨</span>
-                                    <span>Navigate to Nearest Emergency Room (Google Maps)</span>
-                                  </a>
+                                  {isEmergency && (
+                                    <a
+                                      href="https://www.google.com/maps/search/emergency+room+hospital+near+me"
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      style={{
+                                        flex: 1,
+                                        minWidth: 220,
+                                        display: "inline-flex",
+                                        alignItems: "center",
+                                        justifyContent: "center",
+                                        gap: 8,
+                                        padding: "11px 18px",
+                                        borderRadius: 12,
+                                        background: "linear-gradient(135deg, #ff453a 0%, #b91c1c 100%)",
+                                        color: "#ffffff",
+                                        fontSize: 13,
+                                        fontWeight: 800,
+                                        textDecoration: "none",
+                                        boxShadow: "0 4px 16px rgba(255,69,58,0.4)",
+                                        cursor: "pointer"
+                                      }}
+                                    >
+                                      <span>🚨</span>
+                                      <span>Navigate to Nearest Emergency Room (Google Maps)</span>
+                                    </a>
+                                  )}
                                   <a
                                     href="https://www.google.com/maps/search/blood+test+labs+near+me"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     style={{
                                       flex: 1,
-                                      minWidth: 180,
+                                      minWidth: 190,
                                       display: "inline-flex",
                                       alignItems: "center",
                                       justifyContent: "center",
                                       gap: 8,
                                       padding: "11px 18px",
                                       borderRadius: 12,
-                                      background: "rgba(255,255,255,0.08)",
-                                      color: TEXT,
+                                      background: isFebrileOrHighRisk && !isEmergency ? "linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)" : "rgba(255,255,255,0.08)",
+                                      color: "#ffffff",
                                       border: "1px solid rgba(255,255,255,0.18)",
                                       fontSize: 13,
-                                      fontWeight: 600,
+                                      fontWeight: 700,
                                       textDecoration: "none",
+                                      boxShadow: isFebrileOrHighRisk && !isEmergency ? "0 4px 16px rgba(37,99,235,0.35)" : undefined,
                                       cursor: "pointer"
                                     }}
                                   >
                                     <span>📍</span>
-                                    <span>Find Nearby Blood Test Labs</span>
+                                    <span>{t(lang, "findNearbyLabs")}</span>
                                   </a>
+                                  {isFebrileOrHighRisk && !isEmergency && (
+                                    <a
+                                      href="https://www.google.com/maps/search/hospitals+clinics+near+me"
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      style={{
+                                        flex: 1,
+                                        minWidth: 190,
+                                        display: "inline-flex",
+                                        alignItems: "center",
+                                        justifyContent: "center",
+                                        gap: 8,
+                                        padding: "11px 18px",
+                                        borderRadius: 12,
+                                        background: "rgba(255,255,255,0.08)",
+                                        color: TEXT,
+                                        border: "1px solid rgba(255,255,255,0.18)",
+                                        fontSize: 13,
+                                        fontWeight: 600,
+                                        textDecoration: "none",
+                                        cursor: "pointer"
+                                      }}
+                                    >
+                                      <span>🏥</span>
+                                      <span>{t(lang, "findNearbyHospital")}</span>
+                                    </a>
+                                  )}
                                 </div>
                               )}
                             </div>
@@ -2072,40 +2267,99 @@ function AppInner() {
                                 <span style={{ color: TEXT3 }}>·</span>
                                 <span style={{ color: TEXT2 }}>{result.patient_profile?.gender || "Unknown"}</span>
                                 <span style={{ color: TEXT3 }}>·</span>
-                                <span style={{ color: TEXT2 }}>{result.patient_profile?.age ? `${result.patient_profile.age} yrs` : "Age not specified"}</span>
+                                <span style={{ color: TEXT2 }}>{result.patient_profile?.age != null && Number(result.patient_profile.age) >= 0 ? `${result.patient_profile.age} yrs` : "Age not specified"}</span>
                               </div>
                               {result.patient_profile?.allergies && result.patient_profile.allergies !== "none" && (
                                 <span style={{ fontSize: 11, color: WARNING, fontWeight: 600 }}>⚠️ Allergy: {result.patient_profile.allergies}</span>
                               )}
                             </div>
 
+                            {/* Clinical Pain Characterization Card */}
+                            {(result.patient_profile?.structured_symptoms?.pain_sensations?.length > 0 || result.patient_profile?.structured_symptoms?.pain_sub_sites?.length > 0) && (
+                              <div className="glass" style={{
+                                padding: "12px 18px",
+                                display: "flex",
+                                flexDirection: "column",
+                                gap: 8,
+                                border: "1px solid rgba(0,240,255,0.2)",
+                                background: "rgba(0,240,255,0.02)",
+                                animation: "slideIn 0.4s ease 0.06s both"
+                              }}>
+                                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 6 }}>
+                                  <span style={{ fontSize: 10.5, fontWeight: 700, color: "#00f0ff", letterSpacing: "0.05em", textTransform: "uppercase" }}>
+                                    🩺 Clinical Pain Taxonomy Analysis
+                                  </span>
+                                  {result.patient_profile?.structured_symptoms?.pain_chronicity && (
+                                    <span style={{ fontSize: 9.5, padding: "2px 8px", borderRadius: 10, background: result.patient_profile.structured_symptoms.pain_chronicity === "chronic" ? "rgba(255,149,0,0.15)" : "rgba(48,209,88,0.15)", color: result.patient_profile.structured_symptoms.pain_chronicity === "chronic" ? "#ff9500" : "#30d158", fontWeight: 700 }}>
+                                      {result.patient_profile.structured_symptoms.pain_chronicity.toUpperCase()} DURATION
+                                    </span>
+                                  )}
+                                </div>
+                                <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
+                                  {result.patient_profile?.structured_symptoms?.pain_sensations?.map((sens, idx) => {
+                                    const labels = {
+                                      dull_aching: "🔨 Dull / Aching",
+                                      sharp_stabbing: "🗡️ Sharp / Stabbing",
+                                      burning: "🔥 Burning",
+                                      throbbing: "💓 Throbbing",
+                                      cramping: "🌀 Cramping",
+                                      shooting: "⚡ Shooting / Radiating",
+                                      tingling_numbness: "🪡 Tingling / Numbness",
+                                      electric_shock: "⚡ Electric-Shock",
+                                      pressure_tightness: "🛑 Pressure / Tightness"
+                                    };
+                                    return (
+                                      <span key={idx} style={{ fontSize: 11, padding: "3px 8px", borderRadius: 6, background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)", color: TEXT, fontWeight: 600 }}>
+                                        {labels[sens] || sens}
+                                      </span>
+                                    );
+                                  })}
+                                  {result.patient_profile?.structured_symptoms?.pain_sub_sites?.map((site, idx) => (
+                                    <span key={idx} style={{ fontSize: 11, padding: "3px 8px", borderRadius: 6, background: "rgba(59,130,246,0.12)", border: "1px solid rgba(59,130,246,0.25)", color: "#60a5fa", fontWeight: 600 }}>
+                                      📍 {site.charAt(0).toUpperCase() + site.slice(1)}
+                                    </span>
+                                  ))}
+                                  {result.patient_profile?.structured_symptoms?.pain_mechanism && (
+                                    <span style={{ fontSize: 10, padding: "3px 8px", borderRadius: 6, background: "rgba(168,85,247,0.12)", border: "1px solid rgba(168,85,247,0.25)", color: "#c084fc", fontWeight: 600 }}>
+                                      🧠 {result.patient_profile.structured_symptoms.pain_mechanism.replace(/_/g, " ").toUpperCase()}
+                                    </span>
+                                  )}
+                                </div>
+                              </div>
+                            )}
+
                             {/* Differential Diagnoses Card */}
                             {Array.isArray(result.differential_diagnoses) && result.differential_diagnoses.length > 0 && (
                               <div className="glass" style={{ padding: "16px 18px", animation: "slideIn 0.4s ease 0.08s both" }}>
-                                <div style={{ fontSize: 10.5, fontWeight: 700, color: isEmergency ? "#ffd60a" : TEXT3, letterSpacing: "0.06em", marginBottom: 6 }}>
+                                <div style={{ fontSize: 10.5, fontWeight: 700, color: isEmergency ? "#ffd60a" : (isFebrileOrHighRisk ? "#60a5fa" : TEXT3), letterSpacing: "0.06em", marginBottom: 6 }}>
                                   {isEmergency ? t(lang, "emergencyDifferentialTitle") : t(lang, "differentialCandidates")}
                                 </div>
-                                {isEmergency && (
-                                  <div style={{ fontSize: 11, color: TEXT2, marginBottom: 8 }}>
-                                    Preliminary diagnostic possibilities for emergency medical team to investigate:
-                                  </div>
-                                )}
+                                <div style={{ fontSize: 11, color: TEXT2, marginBottom: 8 }}>
+                                  {isEmergency
+                                    ? "Preliminary diagnostic possibilities for emergency medical team to investigate:"
+                                    : (isFebrileOrHighRisk
+                                        ? t(lang, "differentialCandidatesSubtitle")
+                                        : "Ranked differential possibilities based on reported symptom patterns:")}
+                                </div>
                                 <div style={{ display: "flex", flexDirection: "column", gap: 7 }}>
-                                  {result.differential_diagnoses.slice(0, 4).map((diff, i) => (
-                                    <div key={i} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "6px 10px", borderRadius: 8, background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.05)", fontSize: 12.5 }}>
-                                      <span style={{ fontWeight: i === 0 && !isEmergency ? 700 : 500, color: i === 0 && !isEmergency ? TEXT : TEXT2 }}>
-                                        {diff.disease}
-                                      </span>
-                                      <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                                        <div style={{ width: 60, height: 5, borderRadius: 3, background: "rgba(255,255,255,0.1)", overflow: "hidden" }}>
-                                          <div style={{ width: `${Math.round((diff.probability || 0) * 100)}%`, height: "100%", background: i === 0 && !isEmergency ? ACCENT : "rgba(255,255,255,0.35)", borderRadius: 3 }} />
-                                        </div>
-                                        <span style={{ fontSize: 11, color: TEXT3, width: 32, textAlign: "right" }}>
-                                          {Math.round((diff.probability || 0) * 100)}%
+                                  {result.differential_diagnoses.slice(0, 5).map((diff, i) => {
+                                    const cleanName = diff.disease === "Normal Fever" ? "Acute Febrile Illness" : diff.disease;
+                                    return (
+                                      <div key={i} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "6px 10px", borderRadius: 8, background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.05)", fontSize: 12.5 }}>
+                                        <span style={{ fontWeight: i === 0 && !isEmergency && !isFebrileOrHighRisk ? 700 : 500, color: i === 0 && !isEmergency && !isFebrileOrHighRisk ? TEXT : TEXT2 }}>
+                                          {cleanName}
                                         </span>
+                                        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                                          <div style={{ width: 60, height: 5, borderRadius: 3, background: "rgba(255,255,255,0.1)", overflow: "hidden" }}>
+                                            <div style={{ width: `${Math.round((diff.probability || 0) * 100)}%`, height: "100%", background: i === 0 && !isEmergency && !isFebrileOrHighRisk ? ACCENT : (isFebrileOrHighRisk ? "#3b82f6" : "rgba(255,255,255,0.35)"), borderRadius: 3 }} />
+                                          </div>
+                                          <span style={{ fontSize: 11, color: TEXT3, width: 32, textAlign: "right" }}>
+                                            {Math.round((diff.probability || 0) * 100)}%
+                                          </span>
+                                        </div>
                                       </div>
-                                    </div>
-                                  ))}
+                                    );
+                                  })}
                                 </div>
                               </div>
                             )}
@@ -2119,7 +2373,10 @@ function AppInner() {
                                       result.treatment_outcome === "TREATMENT_BLOCKED" ? "🚫 PHARMACOTHERAPY WITHHELD" :
                                       result.treatment_outcome === "TREATMENT_REQUIRES_CLINICIAN" ? "👨‍⚕️ PHYSICIAN PRESCRIPTION REQUIRED" :
                                       result.treatment_outcome === "TREATMENT_GUIDANCE_LIMITED" ? "ℹ️ SUPPORTIVE CARE GUIDANCE" :
-                                      t(lang, "pharmacotherapyPrescription")
+                                      (Array.isArray(result.treatment?.symptom_targeted_medications) && result.treatment.symptom_targeted_medications.length > 1
+                                        ? "💊 MULTI-SYMPTOM PHARMACOTHERAPY REGIMEN"
+                                        : t(lang, "pharmacotherapyPrescription")
+                                      )
                                     )}
                                   </div>
                                   {result.treatment_outcome && (
@@ -2158,6 +2415,58 @@ function AppInner() {
                                   <div style={{ padding: "12px 14px", borderRadius: 10, background: "rgba(255,214,10,0.08)", border: "1px solid rgba(255,214,10,0.25)", color: "#ffd60a", fontSize: 12.5, lineHeight: 1.55 }}>
                                     👨‍⚕️ <strong>Prescription Verification Required:</strong> Pharmacotherapy for this condition requires an authorized medical prescription, exact pediatric weight calibration, or laboratory monitoring.
                                   </div>
+                                ) : Array.isArray(result.treatment?.symptom_targeted_medications) && result.treatment.symptom_targeted_medications.length > 0 ? (
+                                  <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+                                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", paddingBottom: 6, borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
+                                      <span style={{ fontSize: 11, fontWeight: 700, color: "#30d158", letterSpacing: "0.04em", display: "flex", alignItems: "center", gap: 5 }}>
+                                        <span>💊</span> Multi-Symptom Coverage ({result.treatment.symptom_targeted_medications.length} Symptoms Addressed)
+                                      </span>
+                                      <span style={{ fontSize: 10, color: TEXT3 }}>Itemized Regimen</span>
+                                    </div>
+                                    <div style={{ display: "flex", flexDirection: "column", gap: 8, maxHeight: 320, overflowY: "auto", paddingRight: 4 }}>
+                                      {result.treatment.symptom_targeted_medications.map((item, idx) => (
+                                        <div key={idx} style={{
+                                          padding: "10px 12px",
+                                          borderRadius: 8,
+                                          background: "rgba(255,255,255,0.025)",
+                                          border: "1px solid rgba(255,255,255,0.07)",
+                                          borderLeft: "3px solid #3b82f6",
+                                          display: "flex",
+                                          flexDirection: "column",
+                                          gap: 4
+                                        }}>
+                                          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 6 }}>
+                                            <div style={{ fontSize: 11.5, fontWeight: 700, color: TEXT, display: "flex", alignItems: "center", gap: 6 }}>
+                                              <span>{item.icon || "🎯"}</span>
+                                              <span>{item.symptom}</span>
+                                            </div>
+                                            {item.category && (
+                                              <span style={{ fontSize: 9.5, padding: "2px 6px", borderRadius: 4, background: "rgba(59,130,246,0.15)", color: "#60a5fa", whiteSpace: "nowrap" }}>
+                                                {item.category}
+                                              </span>
+                                            )}
+                                          </div>
+                                          <div style={{ display: "flex", alignItems: "baseline", gap: 6, marginTop: 2 }}>
+                                            <span style={{ fontSize: 10, color: TEXT3, minWidth: 46 }}>Drug:</span>
+                                            <span style={{ fontSize: 13, fontWeight: 700, color: ACCENT }}>{item.drug}</span>
+                                          </div>
+                                          <div style={{ display: "flex", alignItems: "baseline", gap: 6 }}>
+                                            <span style={{ fontSize: 10, color: TEXT3, minWidth: 46 }}>Dosage:</span>
+                                            <span style={{ fontSize: 12, color: TEXT }}>{item.dosage}</span>
+                                          </div>
+                                          {item.purpose && (
+                                            <div style={{ fontSize: 11, color: TEXT2, fontStyle: "italic", marginTop: 2 }}>
+                                              💡 {item.purpose}
+                                            </div>
+                                          )}
+                                        </div>
+                                      ))}
+                                    </div>
+                                    <div style={{ display: "flex", gap: 8, alignItems: "center", paddingTop: 6, borderTop: `1px solid rgba(255,255,255,0.05)` }}>
+                                      <span style={{ fontSize: 10, color: TEXT3, minWidth: 62, letterSpacing: "0.04em" }}>{t(lang, "duration")}</span>
+                                      <span style={{ fontSize: 12.5, color: TEXT }}>{result.treatment.duration || "3 to 5 days, or until clinically resolved"}</span>
+                                    </div>
+                                  </div>
                                 ) : (
                                   [[t(lang, "drug"), result.treatment.recommended_drug, ACCENT],[t(lang, "dosage"), result.treatment.dosage, TEXT],[t(lang, "duration"), result.treatment.duration, TEXT]].map(([k,v,c]) => (
                                     <div key={k} style={{ display: "flex", gap: 8, alignItems: "center", padding: "6px 0", borderBottom: k!==t(lang, "duration") ? `1px solid rgba(255,255,255,0.05)` : "none" }}>
@@ -2168,7 +2477,11 @@ function AppInner() {
                                 )}
                               </div>
                               <div className="glass" style={{ padding: 16, display: "flex", alignItems: "center" }}>
-                                <Gauge score={typeof result.triage.score === "number" && result.triage.score > 0 ? result.triage.score : (result.drug_safety?.risk_score || (result.triage.level === "HIGH" ? 75 : result.triage.level === "MODERATE" ? 45 : 25))} />
+                                <Gauge score={isEmergency
+                                  ? Math.max(result.triage?.score || 0, 88)
+                                  : (typeof result.triage?.score === "number" && result.triage.score > 0
+                                      ? (result.triage.level === "HIGH" && result.triage.score < 60 ? 80 : (result.triage.level === "MODERATE" && result.triage.score < 35 ? 45 : result.triage.score))
+                                      : (result.drug_safety?.risk_score || (result.triage?.level === "HIGH" ? 80 : result.triage?.level === "MODERATE" ? 45 : 20)))} />
                               </div>
                             </div>
                           </>
@@ -2423,12 +2736,14 @@ function AppInner() {
                   {(explainLoading || aiExplain) && (
                     <div className="glass" style={{ padding: 0, overflow: "hidden", border: "1px solid rgba(94,92,230,0.3)", background: "rgba(94,92,230,0.04)", animation: "fadeUp 0.5s ease" }}>
                       {/* Card Header */}
-                      <div style={{ padding: "16px 20px 12px", borderBottom: "1px solid rgba(94,92,230,0.12)", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                      <div style={{ padding: "16px 20px 12px", borderBottom: "1px solid rgba(94,92,230,0.12)", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 10 }}>
                         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                           <div style={{ width: 30, height: 30, borderRadius: 9, background: "linear-gradient(135deg,#5e5ce6,#3b7eff)", display: "flex", alignItems: "center", justifyContent: "center" }}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="3"/><path d="M6.3 6.3A8 8 0 0 0 4 12"/><path d="M17.7 6.3A8 8 0 0 1 20 12"/><path d="M6.3 17.7A8 8 0 0 0 12 20"/><path d="M17.7 17.7A8 8 0 0 1 12 20"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg></div>
                           <div>
                             <div style={{ fontSize: 13, fontWeight: 700, color: TEXT }}>{t(lang, "aiAnalysis")}</div>
-                            <div style={{ fontSize: 10.5, color: "rgba(94,92,230,0.8)", marginTop: 1 }}>{t(lang, "poweredByGroq")}</div>
+                            <div style={{ fontSize: 10.5, color: "rgba(94,92,230,0.8)", marginTop: 1 }}>
+                              {aiExplain?.model ? `Powered by Groq · ${aiExplain.model}` : t(lang, "poweredByGroq")}
+                            </div>
                           </div>
                         </div>
                         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
@@ -2444,7 +2759,7 @@ function AppInner() {
                             />
                           )}
                           {!explainLoading && (
-                            <button onClick={regenerateExplain}
+                            <button onClick={() => regenerateExplain()}
                               style={{ padding: "6px 13px", borderRadius: 9, border: "1px solid rgba(94,92,230,0.3)", background: "rgba(94,92,230,0.08)", color: "#8b8be8", fontSize: 11.5, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", gap: 5, transition: "all 0.2s" }}
                               onMouseEnter={e => e.currentTarget.style.background = "rgba(94,92,230,0.16)"}
                               onMouseLeave={e => e.currentTarget.style.background = "rgba(94,92,230,0.08)"}
@@ -2460,7 +2775,7 @@ function AppInner() {
                         <div style={{ padding: 20 }}>
                           <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 18 }}>
                             <div style={{ width: 20, height: 20, border: "2px solid rgba(94,92,230,0.25)", borderTopColor: "#5e5ce6", borderRadius: "50%", animation: "spin 0.7s linear infinite", flexShrink: 0 }} />
-                            <span style={{ fontSize: 12.5, color: "rgba(94,92,230,0.7)" }}>Dr. MedAI is analysing your symptoms...</span>
+                            <span style={{ fontSize: 12.5, color: "rgba(94,92,230,0.7)" }}>Dr. MedAI is analysing your symptoms via live Groq API...</span>
                           </div>
                           {[80, 60, 90, 55, 72].map((w, i) => (
                             <div key={i} className="skeleton" style={{ height: 11, width: `${w}%`, marginBottom: 10, borderRadius: 6 }} />
@@ -2507,13 +2822,18 @@ function AppInner() {
                             <div>
                               <div style={{ fontSize: 10, color: "rgba(59,126,255,0.9)", fontWeight: 700, letterSpacing: "0.06em", marginBottom: 10 }}><svg style={{display:"inline",verticalAlign:"middle",marginRight:5}} width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="rgba(59,126,255,0.9)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>RECOMMENDED MEDICINES</div>
                               <div style={{ display: "flex", flexDirection: "column", gap: 9 }}>
-                                {aiExplain.medicines.map((med, i) => (
-                                  <div key={i} style={{ padding: "11px 14px", borderRadius: 11, background: "rgba(59,126,255,0.05)", border: "1px solid rgba(59,126,255,0.12)" }}>
-                                    <div style={{ fontSize: 13.5, fontWeight: 700, color: ACCENT, marginBottom: 3 }}>{med.name}</div>
-                                    <div style={{ fontSize: 12.5, color: TEXT2, marginBottom: 2 }}>{med.purpose}</div>
-                                    <div style={{ fontSize: 11.5, color: TEXT3, fontStyle: "italic" }}><svg style={{display:"inline",verticalAlign:"middle",marginRight:4}} width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="rgba(242,242,247,0.3)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>{med.timing}</div>
-                                  </div>
-                                ))}
+                                {aiExplain.medicines.map((med, i) => {
+                                  const medName = typeof med === "object" ? (med.name || med.drug || "Medication") : String(med);
+                                  const medPurpose = typeof med === "object" ? (med.purpose || med.description || "Therapeutic symptom relief") : "Therapeutic symptom relief";
+                                  const medTiming = typeof med === "object" ? (med.timing || med.dosage || "Follow clinician directions") : "Follow clinician directions";
+                                  return (
+                                    <div key={i} style={{ padding: "11px 14px", borderRadius: 11, background: "rgba(59,126,255,0.05)", border: "1px solid rgba(59,126,255,0.12)" }}>
+                                      <div style={{ fontSize: 13.5, fontWeight: 700, color: ACCENT, marginBottom: 3 }}>{medName}</div>
+                                      <div style={{ fontSize: 12.5, color: TEXT2, marginBottom: 2 }}>{medPurpose}</div>
+                                      <div style={{ fontSize: 11.5, color: TEXT3, fontStyle: "italic" }}><svg style={{display:"inline",verticalAlign:"middle",marginRight:4}} width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="rgba(242,242,247,0.3)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>{medTiming}</div>
+                                    </div>
+                                  );
+                                })}
                               </div>
                             </div>
                           )}
@@ -2574,11 +2894,10 @@ function AppInner() {
                     </div>
                   )}
 
-                  {/* Longitudinal Recovery & Medication Adherence Tracker */}
-                  <MedTracker
-                    drugName={result.treatment?.recommended_drug || "Prescribed Medication"}
-                    dosage={result.treatment?.dosage || "As directed"}
-                    lang={lang}
+                  {/* ── HOME-CARE VISUAL RECOVERY GUIDE (HORIZONTAL ORDER AT BOTTOM) ── */}
+                  <HorizontalRecoveryGallery
+                    conditionName={result.treatment?.predicted_disease || ""}
+                    symptoms={result.patient_profile?.symptoms || ""}
                   />
 
                   {/* ── AUTHORISED HEALTHCARE GUIDELINES & DIAGNOSIS PROTOCOL CARD (AT END OF RESPONSE) ── */}
@@ -2874,6 +3193,31 @@ function AppInner() {
                             </div>
                           ) : <div style={{ fontSize: 13, color: TEXT3 }}>No lifestyle data</div>}
                         </div>
+                      </div>
+
+                      {/* Action buttons inside selHistory */}
+                      <div style={{ display: "flex", gap: 10, flexWrap: "wrap", justifyContent: "flex-end", marginTop: 14 }}>
+                        <button
+                          className="btn btn-secondary"
+                          onClick={() => {
+                            if (selHistory.symptoms) setSymptoms(selHistory.symptoms);
+                            if (selHistory.age) setAge(String(selHistory.age));
+                            if (selHistory.gender) setGender(selHistory.gender);
+                            setTab("diagnose");
+                            toast.success("Loaded consultation symptoms into intake form.");
+                          }}
+                          style={{ fontSize: 12.5, padding: "8px 16px" }}
+                        >
+                          🩺 Re-diagnose with these Symptoms
+                        </button>
+                        <button
+                          className="btn btn-primary"
+                          onClick={() => downloadHistoryPdf(selHistory)}
+                          disabled={downloadingHistoryPdf}
+                          style={{ fontSize: 12.5, padding: "8px 18px" }}
+                        >
+                          {downloadingHistoryPdf ? "Generating PDF..." : "📄 Download PDF Report"}
+                        </button>
                       </div>
                     </div>
                   )}

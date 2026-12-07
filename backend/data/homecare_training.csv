@@ -1,0 +1,981 @@
+condition_id,disease,symptoms,icd10_code,data_source
+common_cold,Common Cold,runny nose nasal congestion sneezing,J00,WHO ICD-10 | NICE Guidelines | CDC Respiratory Tract Infections
+common_cold,Common Cold,sore throat mild cough nasal discharge,J00,WHO ICD-10 | NICE Guidelines | CDC Respiratory Tract Infections
+common_cold,Common Cold,blocked nose sneezing mild headache,J00,WHO ICD-10 | NICE Guidelines | CDC Respiratory Tract Infections
+common_cold,Common Cold,watery eyes nasal congestion fatigue,J00,WHO ICD-10 | NICE Guidelines | CDC Respiratory Tract Infections
+common_cold,Common Cold,mild cough sore throat runny nose,J00,WHO ICD-10 | NICE Guidelines | CDC Respiratory Tract Infections
+common_cold,Common Cold,nasal discharge mild fever sneezing,J00,WHO ICD-10 | NICE Guidelines | CDC Respiratory Tract Infections
+common_cold,Common Cold,cold with sneezing throat irritation,J00,WHO ICD-10 | NICE Guidelines | CDC Respiratory Tract Infections
+common_cold,Common Cold,runny nose low grade fever cough,J00,WHO ICD-10 | NICE Guidelines | CDC Respiratory Tract Infections
+common_cold,Common Cold,runny nose sneezing sore throat,J00,WHO ICD-10 | NICE Guidelines | CDC Respiratory Tract Infections
+common_cold,Common Cold,blocked nose sneezing cough,J00,WHO ICD-10 | NICE Guidelines | CDC Respiratory Tract Infections
+common_cold,Common Cold,runny nose mild fever sneezing,J00,WHO ICD-10 | NICE Guidelines | CDC Respiratory Tract Infections
+common_cold,Common Cold,nasal congestion sore throat cough cold,J00,WHO ICD-10 | NICE Guidelines | CDC Respiratory Tract Infections
+common_cold,Common Cold,cold with sneezing runny nose,J00,WHO ICD-10 | NICE Guidelines | CDC Respiratory Tract Infections
+tension_headache,Tension Headache,bilateral band like head pressure tension headache,G44.209,WHO ICD-10 | ICHD-3 | NICE CKS
+tension_headache,Tension Headache,bilateral tight squeezing headache scalp tenderness,G44.209,WHO ICD-10 | ICHD-3 | NICE CKS
+tension_headache,Tension Headache,stress headache bilateral pressure dull ache,G44.209,WHO ICD-10 | ICHD-3 | NICE CKS
+tension_headache,Tension Headache,tension type headache muscle contraction scalp,G44.209,WHO ICD-10 | ICHD-3 | NICE CKS
+tension_headache,Tension Headache,chronic daily headache tension type bilateral,G44.209,WHO ICD-10 | ICHD-3 | NICE CKS
+tension_headache,Tension Headache,headache from stress neck muscle tightness,G44.209,WHO ICD-10 | ICHD-3 | NICE CKS
+tension_headache,Tension Headache,bilateral dull headache no nausea no aura tension,G44.209,WHO ICD-10 | ICHD-3 | NICE CKS
+tension_headache,Tension Headache,tension headache mild to moderate bilateral pressing,G44.209,WHO ICD-10 | ICHD-3 | NICE CKS
+tension_headache,Tension Headache,headache both sides forehead neck stiffness stress,G44.209,WHO ICD-10 | ICHD-3 | NICE CKS
+tension_headache,Tension Headache,tension headache worsens with stress poor posture,G44.209,WHO ICD-10 | ICHD-3 | NICE CKS
+tension_headache,Tension Headache,pressure type headache both sides mild tension,G44.209,WHO ICD-10 | ICHD-3 | NICE CKS
+tension_headache,Tension Headache,daily headache bilateral pressing non pulsating,G44.209,WHO ICD-10 | ICHD-3 | NICE CKS
+tension_headache,Tension Headache,tension headache no vomiting bilateral mild,G44.209,WHO ICD-10 | ICHD-3 | NICE CKS
+tension_headache,Tension Headache,scalp tenderness neck pain bilateral headache tension,G44.209,WHO ICD-10 | ICHD-3 | NICE CKS
+tension_headache,Tension Headache,headache from screen work stress neck tension,G44.209,WHO ICD-10 | ICHD-3 | NICE CKS
+sinus_headache,Sinus Headache,facial pain nasal congestion sinusitis headache,J32.9 / G44.1,WHO ICD-10 | AAO-HNS guidelines | ICHD-3
+sinus_headache,Sinus Headache,sinus pressure forehead cheeks pain blocked nose,J32.9 / G44.1,WHO ICD-10 | AAO-HNS guidelines | ICHD-3
+sinus_headache,Sinus Headache,sinusitis facial pain frontal sinus pressure headache,J32.9 / G44.1,WHO ICD-10 | AAO-HNS guidelines | ICHD-3
+sinus_headache,Sinus Headache,maxillary sinus headache cheek tenderness blocked,J32.9 / G44.1,WHO ICD-10 | AAO-HNS guidelines | ICHD-3
+sinus_headache,Sinus Headache,sinus headache worse bending forward nasal,J32.9 / G44.1,WHO ICD-10 | AAO-HNS guidelines | ICHD-3
+sinus_headache,Sinus Headache,sinusitis headache post nasal drip facial pain,J32.9 / G44.1,WHO ICD-10 | AAO-HNS guidelines | ICHD-3
+sinus_headache,Sinus Headache,frontal sinusitis headache nasal discharge pain,J32.9 / G44.1,WHO ICD-10 | AAO-HNS guidelines | ICHD-3
+sinus_headache,Sinus Headache,allergic sinusitis facial headache nasal block,J32.9 / G44.1,WHO ICD-10 | AAO-HNS guidelines | ICHD-3
+sinus_headache,Sinus Headache,chronic sinusitis headache loss of smell nasal,J32.9 / G44.1,WHO ICD-10 | AAO-HNS guidelines | ICHD-3
+sinus_headache,Sinus Headache,sinus pressure headache nasal congestion purulent,J32.9 / G44.1,WHO ICD-10 | AAO-HNS guidelines | ICHD-3
+sinus_headache,Sinus Headache,sinus headache fever nasal discharge purulent,J32.9 / G44.1,WHO ICD-10 | AAO-HNS guidelines | ICHD-3
+sinus_headache,Sinus Headache,sinusitis pain cheekbone forehead eye socket,J32.9 / G44.1,WHO ICD-10 | AAO-HNS guidelines | ICHD-3
+skin_allergy,Skin Allergy,skin rash itching urticaria hives allergy,L23.9 / L50.9,WHO ICD-10 | AAAAI guidelines | FDA OTC monograph
+skin_allergy,Skin Allergy,contact dermatitis red itchy rash skin,L23.9 / L50.9,WHO ICD-10 | AAAAI guidelines | FDA OTC monograph
+skin_allergy,Skin Allergy,allergic skin reaction redness pruritus,L23.9 / L50.9,WHO ICD-10 | AAAAI guidelines | FDA OTC monograph
+skin_allergy,Skin Allergy,urticaria hives wheals itching skin,L23.9 / L50.9,WHO ICD-10 | AAAAI guidelines | FDA OTC monograph
+skin_allergy,Skin Allergy,eczema atopic dermatitis dry itchy skin,L23.9 / L50.9,WHO ICD-10 | AAAAI guidelines | FDA OTC monograph
+skin_allergy,Skin Allergy,skin allergy food drug contact reaction,L23.9 / L50.9,WHO ICD-10 | AAAAI guidelines | FDA OTC monograph
+skin_allergy,Skin Allergy,maculopapular rash allergy antihistamine,L23.9 / L50.9,WHO ICD-10 | AAAAI guidelines | FDA OTC monograph
+skin_allergy,Skin Allergy,pruritus urticaria angioedema allergy,L23.9 / L50.9,WHO ICD-10 | AAAAI guidelines | FDA OTC monograph
+skin_allergy,Skin Allergy,allergic dermatitis contact rash itching,L23.9 / L50.9,WHO ICD-10 | AAAAI guidelines | FDA OTC monograph
+skin_allergy,Skin Allergy,drug rash maculopapular pruritic allergy,L23.9 / L50.9,WHO ICD-10 | AAAAI guidelines | FDA OTC monograph
+lower_back_pain,Lower Back Pain,lower back pain,M54.50,WHO ICD-10 | ACP Guidelines | NASS
+lower_back_pain,Lower Back Pain,low back pain,M54.50,WHO ICD-10 | ACP Guidelines | NASS
+lower_back_pain,Lower Back Pain,backache lower,M54.50,WHO ICD-10 | ACP Guidelines | NASS
+lower_back_pain,Lower Back Pain,lumbar pain,M54.50,WHO ICD-10 | ACP Guidelines | NASS
+lower_back_pain,Lower Back Pain,back pain cannot stand,M54.50,WHO ICD-10 | ACP Guidelines | NASS
+lower_back_pain,Lower Back Pain,back pain after lifting,M54.50,WHO ICD-10 | ACP Guidelines | NASS
+lower_back_pain,Lower Back Pain,lower back pain radiating to leg,M54.50,WHO ICD-10 | ACP Guidelines | NASS
+lower_back_pain,Lower Back Pain,lower back pain morning stiffness,M54.50,WHO ICD-10 | ACP Guidelines | NASS
+lower_back_pain,Lower Back Pain,dull ache lower spine,M54.50,WHO ICD-10 | ACP Guidelines | NASS
+lower_back_pain,Lower Back Pain,lower back muscle pain,M54.50,WHO ICD-10 | ACP Guidelines | NASS
+lower_back_pain,Lower Back Pain,back pain with leg numbness,M54.50,WHO ICD-10 | ACP Guidelines | NASS
+lower_back_pain,Lower Back Pain,waist pain,M54.50,WHO ICD-10 | ACP Guidelines | NASS
+lower_back_pain,Lower Back Pain,back pain sitting long hours,M54.50,WHO ICD-10 | ACP Guidelines | NASS
+lower_back_pain,Lower Back Pain,back pain office worker,M54.50,WHO ICD-10 | ACP Guidelines | NASS
+lower_back_pain,Lower Back Pain,coccyx pain,M54.50,WHO ICD-10 | ACP Guidelines | NASS
+lower_back_pain,Lower Back Pain,sacrum pain,M54.50,WHO ICD-10 | ACP Guidelines | NASS
+lower_back_pain,Lower Back Pain,lumbar spasm,M54.50,WHO ICD-10 | ACP Guidelines | NASS
+lower_back_pain,Lower Back Pain,back stiffness morning,M54.50,WHO ICD-10 | ACP Guidelines | NASS
+lower_back_pain,Lower Back Pain,back pain radiates buttock,M54.50,WHO ICD-10 | ACP Guidelines | NASS
+lower_back_pain,Lower Back Pain,cannot bend back,M54.50,WHO ICD-10 | ACP Guidelines | NASS
+neck_pain,Neck Pain,neck pain,M54.2,WHO ICD-10 | NICE Guidelines | Bone & Joint Decade
+neck_pain,Neck Pain,stiff neck,M54.2,WHO ICD-10 | NICE Guidelines | Bone & Joint Decade
+neck_pain,Neck Pain,neck stiffness,M54.2,WHO ICD-10 | NICE Guidelines | Bone & Joint Decade
+neck_pain,Neck Pain,pain in neck,M54.2,WHO ICD-10 | NICE Guidelines | Bone & Joint Decade
+neck_pain,Neck Pain,neck ache,M54.2,WHO ICD-10 | NICE Guidelines | Bone & Joint Decade
+neck_pain,Neck Pain,cervical pain,M54.2,WHO ICD-10 | NICE Guidelines | Bone & Joint Decade
+neck_pain,Neck Pain,cannot turn neck,M54.2,WHO ICD-10 | NICE Guidelines | Bone & Joint Decade
+neck_pain,Neck Pain,neck pain headache,M54.2,WHO ICD-10 | NICE Guidelines | Bone & Joint Decade
+neck_pain,Neck Pain,whiplash,M54.2,WHO ICD-10 | NICE Guidelines | Bone & Joint Decade
+neck_pain,Neck Pain,neck pain after sleeping,M54.2,WHO ICD-10 | NICE Guidelines | Bone & Joint Decade
+neck_pain,Neck Pain,neck muscle spasm,M54.2,WHO ICD-10 | NICE Guidelines | Bone & Joint Decade
+neck_pain,Neck Pain,neck pain radiates arm,M54.2,WHO ICD-10 | NICE Guidelines | Bone & Joint Decade
+neck_pain,Neck Pain,pain from neck to shoulder,M54.2,WHO ICD-10 | NICE Guidelines | Bone & Joint Decade
+neck_pain,Neck Pain,cervical spondylosis,M54.2,WHO ICD-10 | NICE Guidelines | Bone & Joint Decade
+neck_pain,Neck Pain,desk work neck pain,M54.2,WHO ICD-10 | NICE Guidelines | Bone & Joint Decade
+ankle_sprain,Ankle Sprain,ankle sprain,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,sprained ankle,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,twisted ankle,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,ankle pain after twist,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,ankle swelling pain,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,rolled ankle,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,ankle cannot bear weight,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,ankle bruise swelling,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,ankle injury playing sport,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,lateral ankle pain,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+muscle_strain,Muscle Strain,muscle strain,M62.60,WHO ICD-10 | NICE Guidelines | British Journal of Sports Medicine
+muscle_strain,Muscle Strain,pulled muscle,M62.60,WHO ICD-10 | NICE Guidelines | British Journal of Sports Medicine
+muscle_strain,Muscle Strain,muscle tear,M62.60,WHO ICD-10 | NICE Guidelines | British Journal of Sports Medicine
+muscle_strain,Muscle Strain,strained muscle,M62.60,WHO ICD-10 | NICE Guidelines | British Journal of Sports Medicine
+muscle_strain,Muscle Strain,hamstring strain,M62.60,WHO ICD-10 | NICE Guidelines | British Journal of Sports Medicine
+muscle_strain,Muscle Strain,calf strain,M62.60,WHO ICD-10 | NICE Guidelines | British Journal of Sports Medicine
+muscle_strain,Muscle Strain,thigh muscle pain,M62.60,WHO ICD-10 | NICE Guidelines | British Journal of Sports Medicine
+muscle_strain,Muscle Strain,muscle pain after exercise,M62.60,WHO ICD-10 | NICE Guidelines | British Journal of Sports Medicine
+muscle_strain,Muscle Strain,soreness after workout,M62.60,WHO ICD-10 | NICE Guidelines | British Journal of Sports Medicine
+muscle_strain,Muscle Strain,muscle cramp calf,M62.60,WHO ICD-10 | NICE Guidelines | British Journal of Sports Medicine
+muscle_strain,Muscle Strain,muscle cramping legs,M62.60,WHO ICD-10 | NICE Guidelines | British Journal of Sports Medicine
+muscle_strain,Muscle Strain,leg cramp night,M62.60,WHO ICD-10 | NICE Guidelines | British Journal of Sports Medicine
+muscle_strain,Muscle Strain,sports muscle injury,M62.60,WHO ICD-10 | NICE Guidelines | British Journal of Sports Medicine
+muscle_strain,Muscle Strain,overuse muscle pain,M62.60,WHO ICD-10 | NICE Guidelines | British Journal of Sports Medicine
+muscle_strain,Muscle Strain,forearm muscle pain,M62.60,WHO ICD-10 | NICE Guidelines | British Journal of Sports Medicine
+muscle_strain,Muscle Strain,hip flexor strain,M62.60,WHO ICD-10 | NICE Guidelines | British Journal of Sports Medicine
+tennis_elbow,Tennis Elbow,tennis elbow,M77.10,WHO ICD-10 | NICE Guidelines | Cochrane reviews
+tennis_elbow,Tennis Elbow,elbow pain,M77.10,WHO ICD-10 | NICE Guidelines | Cochrane reviews
+tennis_elbow,Tennis Elbow,lateral elbow pain,M77.10,WHO ICD-10 | NICE Guidelines | Cochrane reviews
+tennis_elbow,Tennis Elbow,elbow ache gripping,M77.10,WHO ICD-10 | NICE Guidelines | Cochrane reviews
+tennis_elbow,Tennis Elbow,elbow pain lifting,M77.10,WHO ICD-10 | NICE Guidelines | Cochrane reviews
+tennis_elbow,Tennis Elbow,forearm elbow pain,M77.10,WHO ICD-10 | NICE Guidelines | Cochrane reviews
+tennis_elbow,Tennis Elbow,outer elbow pain,M77.10,WHO ICD-10 | NICE Guidelines | Cochrane reviews
+tennis_elbow,Tennis Elbow,golfers elbow,M77.10,WHO ICD-10 | NICE Guidelines | Cochrane reviews
+tennis_elbow,Tennis Elbow,elbow stiffness pain,M77.10,WHO ICD-10 | NICE Guidelines | Cochrane reviews
+plantar_fasciitis,Plantar Fasciitis,heel pain,M72.2,WHO ICD-10 | AOFAS guidelines | NICE CKS
+plantar_fasciitis,Plantar Fasciitis,plantar fasciitis,M72.2,WHO ICD-10 | AOFAS guidelines | NICE CKS
+plantar_fasciitis,Plantar Fasciitis,foot pain heel morning,M72.2,WHO ICD-10 | AOFAS guidelines | NICE CKS
+plantar_fasciitis,Plantar Fasciitis,pain under foot,M72.2,WHO ICD-10 | AOFAS guidelines | NICE CKS
+plantar_fasciitis,Plantar Fasciitis,arch pain foot,M72.2,WHO ICD-10 | AOFAS guidelines | NICE CKS
+plantar_fasciitis,Plantar Fasciitis,heel pain when walking,M72.2,WHO ICD-10 | AOFAS guidelines | NICE CKS
+plantar_fasciitis,Plantar Fasciitis,heel pain after long standing,M72.2,WHO ICD-10 | AOFAS guidelines | NICE CKS
+plantar_fasciitis,Plantar Fasciitis,foot sole pain,M72.2,WHO ICD-10 | AOFAS guidelines | NICE CKS
+plantar_fasciitis,Plantar Fasciitis,pain first step morning foot,M72.2,WHO ICD-10 | AOFAS guidelines | NICE CKS
+sinusitis,Sinusitis,sinusitis,J32.9,WHO ICD-10 | AAO-HNS guidelines | NICE guidelines
+sinusitis,Sinusitis,sinus pain,J32.9,WHO ICD-10 | AAO-HNS guidelines | NICE guidelines
+sinusitis,Sinusitis,blocked nose facial pain,J32.9,WHO ICD-10 | AAO-HNS guidelines | NICE guidelines
+sinusitis,Sinusitis,sinus congestion pressure,J32.9,WHO ICD-10 | AAO-HNS guidelines | NICE guidelines
+sinusitis,Sinusitis,facial pressure nose blocked,J32.9,WHO ICD-10 | AAO-HNS guidelines | NICE guidelines
+sinusitis,Sinusitis,pain around eyes nose,J32.9,WHO ICD-10 | AAO-HNS guidelines | NICE guidelines
+sinusitis,Sinusitis,thick nasal discharge headache,J32.9,WHO ICD-10 | AAO-HNS guidelines | NICE guidelines
+sinusitis,Sinusitis,post nasal drip headache,J32.9,WHO ICD-10 | AAO-HNS guidelines | NICE guidelines
+sinusitis,Sinusitis,sinus headache facial pain,J32.9,WHO ICD-10 | AAO-HNS guidelines | NICE guidelines
+sinusitis,Sinusitis,forehead pressure blocked nose,J32.9,WHO ICD-10 | AAO-HNS guidelines | NICE guidelines
+sinusitis,Sinusitis,chronic sinusitis,J32.9,WHO ICD-10 | AAO-HNS guidelines | NICE guidelines
+sinusitis,Sinusitis,nasal congestion facial pain headache,J32.9,WHO ICD-10 | AAO-HNS guidelines | NICE guidelines
+acid_reflux,Acid Reflux,acid reflux,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,heartburn,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,GERD,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,burning chest after eating,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,acid indigestion,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,regurgitation sour taste,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,burning throat acid,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,chest burn lying down,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,heartburn at night,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,sour belching,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,discomfort after spicy food,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,burning stomach after meal,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,food coming back up,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,esophageal reflux,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,bloating heartburn,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+constipation,Constipation,constipation,K59.00,WHO ICD-10 | AGA guidelines | FDA OTC Drug monographs
+constipation,Constipation,no bowel movement,K59.00,WHO ICD-10 | AGA guidelines | FDA OTC Drug monographs
+constipation,Constipation,hard stools difficult to pass,K59.00,WHO ICD-10 | AGA guidelines | FDA OTC Drug monographs
+constipation,Constipation,infrequent bowel movements,K59.00,WHO ICD-10 | AGA guidelines | FDA OTC Drug monographs
+constipation,Constipation,bloating constipation,K59.00,WHO ICD-10 | AGA guidelines | FDA OTC Drug monographs
+constipation,Constipation,stomach feels full cannot poop,K59.00,WHO ICD-10 | AGA guidelines | FDA OTC Drug monographs
+constipation,Constipation,straining at toilet,K59.00,WHO ICD-10 | AGA guidelines | FDA OTC Drug monographs
+constipation,Constipation,pellet like hard stools,K59.00,WHO ICD-10 | AGA guidelines | FDA OTC Drug monographs
+constipation,Constipation,constipation abdominal pain,K59.00,WHO ICD-10 | AGA guidelines | FDA OTC Drug monographs
+constipation,Constipation,not passed stool 3 days,K59.00,WHO ICD-10 | AGA guidelines | FDA OTC Drug monographs
+acid_reflux,Acid Reflux,burning chest,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,regurgitation,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,sour taste,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,burning throat,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,chest pain after meal,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,dysphagia acid,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,heartburn and acid reflux,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,heartburn and gerd,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,heartburn and burning chest,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,heartburn and acid indigestion,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,patient presents with heartburn,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,complains of heartburn,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,reports heartburn,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,acid reflux and gerd,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,acid reflux and burning chest,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,acid reflux and acid indigestion,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,acid reflux and regurgitation,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,patient presents with acid reflux,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,complains of acid reflux,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,reports acid reflux,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,gerd and burning chest,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,gerd and acid indigestion,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,gerd and regurgitation,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,gerd and sour taste,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,patient presents with gerd,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,complains of gerd,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,reports gerd,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,burning chest and acid indigestion,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,burning chest and regurgitation,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,burning chest and sour taste,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,burning chest and burning throat,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,patient presents with burning chest,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,complains of burning chest,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,reports burning chest,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,acid indigestion and regurgitation,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,acid indigestion and sour taste,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,acid indigestion and burning throat,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,acid indigestion and esophageal reflux,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,patient presents with acid indigestion,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,complains of acid indigestion,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,reports acid indigestion,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,regurgitation and sour taste,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,regurgitation and burning throat,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,regurgitation and esophageal reflux,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,regurgitation and sour belching,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,patient presents with regurgitation,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,complains of regurgitation,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,reports regurgitation,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,sour taste and burning throat,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,sour taste and esophageal reflux,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,sour taste and sour belching,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,sour taste and chest pain after meal,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,patient presents with sour taste,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,complains of sour taste,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,reports sour taste,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,burning throat and esophageal reflux,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,burning throat and sour belching,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,burning throat and chest pain after meal,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,burning throat and dysphagia acid,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,patient presents with burning throat,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,complains of burning throat,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,reports burning throat,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,esophageal reflux and sour belching,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,esophageal reflux and chest pain after meal,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,esophageal reflux and dysphagia acid,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,patient presents with esophageal reflux,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,complains of esophageal reflux,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,reports esophageal reflux,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,sour belching and chest pain after meal,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,sour belching and dysphagia acid,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,patient presents with sour belching,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,complains of sour belching,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,reports sour belching,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,chest pain after meal and dysphagia acid,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,patient presents with chest pain after meal,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,complains of chest pain after meal,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,reports chest pain after meal,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,patient presents with dysphagia acid,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,complains of dysphagia acid,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+acid_reflux,Acid Reflux,reports dysphagia acid,K21.9,WHO ICD-10 | ACG guidelines | FDA Approved Label
+ankle_sprain,Ankle Sprain,ankle pain,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,ankle swelling,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,lateral ligament pain,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,inversion injury,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,bruising ankle,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,difficulty weight-bearing ankle,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,ankle instability,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,ankle sprain and twisted ankle,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,ankle sprain and ankle pain,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,ankle sprain and ankle swelling,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,ankle sprain and rolled ankle,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,patient presents with ankle sprain,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,complains of ankle sprain,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,reports ankle sprain,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,twisted ankle and ankle pain,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,twisted ankle and ankle swelling,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,twisted ankle and rolled ankle,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,twisted ankle and lateral ligament pain,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,patient presents with twisted ankle,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,complains of twisted ankle,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,reports twisted ankle,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,ankle pain and ankle swelling,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,ankle pain and rolled ankle,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,ankle pain and lateral ligament pain,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,ankle pain and inversion injury,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,patient presents with ankle pain,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,complains of ankle pain,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,reports ankle pain,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,ankle swelling and rolled ankle,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,ankle swelling and lateral ligament pain,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,ankle swelling and inversion injury,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,ankle swelling and bruising ankle,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,patient presents with ankle swelling,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,complains of ankle swelling,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,reports ankle swelling,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,rolled ankle and lateral ligament pain,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,rolled ankle and inversion injury,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,rolled ankle and bruising ankle,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,rolled ankle and difficulty weight-bearing ankle,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,patient presents with rolled ankle,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,complains of rolled ankle,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,reports rolled ankle,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,lateral ligament pain and inversion injury,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,lateral ligament pain and bruising ankle,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,lateral ligament pain and difficulty weight-bearing ankle,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,lateral ligament pain and ankle instability,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,patient presents with lateral ligament pain,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,complains of lateral ligament pain,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,reports lateral ligament pain,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,inversion injury and bruising ankle,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,inversion injury and difficulty weight-bearing ankle,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,inversion injury and ankle instability,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,patient presents with inversion injury,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,complains of inversion injury,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,reports inversion injury,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,bruising ankle and difficulty weight-bearing ankle,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,bruising ankle and ankle instability,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,patient presents with bruising ankle,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,complains of bruising ankle,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,reports bruising ankle,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,difficulty weight-bearing ankle and ankle instability,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,patient presents with difficulty weight-bearing ankle,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,complains of difficulty weight-bearing ankle,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,reports difficulty weight-bearing ankle,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,patient presents with ankle instability,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,complains of ankle instability,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+ankle_sprain,Ankle Sprain,reports ankle instability,S93.40,WHO ICD-10 | NICE Guidelines | AAOS
+common_cold,Common Cold,runny nose rhinorrhea,J00,WHO ICD-10 | NICE Guidelines | CDC Respiratory Tract Infections
+common_cold,Common Cold,sneezing sore throat,J00,WHO ICD-10 | NICE Guidelines | CDC Respiratory Tract Infections
+common_cold,Common Cold,nasal congestion blocked nose,J00,WHO ICD-10 | NICE Guidelines | CDC Respiratory Tract Infections
+common_cold,Common Cold,watery eyes sneezing,J00,WHO ICD-10 | NICE Guidelines | CDC Respiratory Tract Infections
+common_cold,Common Cold,post-nasal drip mild cough,J00,WHO ICD-10 | NICE Guidelines | CDC Respiratory Tract Infections
+common_cold,Common Cold,mild headache low-grade fever cold,J00,WHO ICD-10 | NICE Guidelines | CDC Respiratory Tract Infections
+common_cold,Common Cold,runny nose rhinorrhea and sneezing sore throat,J00,WHO ICD-10 | NICE Guidelines | CDC Respiratory Tract Infections
+common_cold,Common Cold,runny nose rhinorrhea and nasal congestion blocked nose,J00,WHO ICD-10 | NICE Guidelines | CDC Respiratory Tract Infections
+common_cold,Common Cold,runny nose rhinorrhea and watery eyes sneezing,J00,WHO ICD-10 | NICE Guidelines | CDC Respiratory Tract Infections
+common_cold,Common Cold,runny nose rhinorrhea and post-nasal drip mild cough,J00,WHO ICD-10 | NICE Guidelines | CDC Respiratory Tract Infections
+common_cold,Common Cold,patient presents with runny nose rhinorrhea,J00,WHO ICD-10 | NICE Guidelines | CDC Respiratory Tract Infections
+common_cold,Common Cold,complains of runny nose rhinorrhea,J00,WHO ICD-10 | NICE Guidelines | CDC Respiratory Tract Infections
+common_cold,Common Cold,reports runny nose rhinorrhea,J00,WHO ICD-10 | NICE Guidelines | CDC Respiratory Tract Infections
+common_cold,Common Cold,sneezing sore throat and nasal congestion blocked nose,J00,WHO ICD-10 | NICE Guidelines | CDC Respiratory Tract Infections
+common_cold,Common Cold,sneezing sore throat and watery eyes sneezing,J00,WHO ICD-10 | NICE Guidelines | CDC Respiratory Tract Infections
+common_cold,Common Cold,sneezing sore throat and post-nasal drip mild cough,J00,WHO ICD-10 | NICE Guidelines | CDC Respiratory Tract Infections
+common_cold,Common Cold,sneezing sore throat and mild headache low-grade fever cold,J00,WHO ICD-10 | NICE Guidelines | CDC Respiratory Tract Infections
+common_cold,Common Cold,patient presents with sneezing sore throat,J00,WHO ICD-10 | NICE Guidelines | CDC Respiratory Tract Infections
+common_cold,Common Cold,complains of sneezing sore throat,J00,WHO ICD-10 | NICE Guidelines | CDC Respiratory Tract Infections
+common_cold,Common Cold,reports sneezing sore throat,J00,WHO ICD-10 | NICE Guidelines | CDC Respiratory Tract Infections
+common_cold,Common Cold,nasal congestion blocked nose and watery eyes sneezing,J00,WHO ICD-10 | NICE Guidelines | CDC Respiratory Tract Infections
+common_cold,Common Cold,nasal congestion blocked nose and post-nasal drip mild cough,J00,WHO ICD-10 | NICE Guidelines | CDC Respiratory Tract Infections
+common_cold,Common Cold,nasal congestion blocked nose and mild headache low-grade fever cold,J00,WHO ICD-10 | NICE Guidelines | CDC Respiratory Tract Infections
+common_cold,Common Cold,patient presents with nasal congestion blocked nose,J00,WHO ICD-10 | NICE Guidelines | CDC Respiratory Tract Infections
+common_cold,Common Cold,complains of nasal congestion blocked nose,J00,WHO ICD-10 | NICE Guidelines | CDC Respiratory Tract Infections
+common_cold,Common Cold,reports nasal congestion blocked nose,J00,WHO ICD-10 | NICE Guidelines | CDC Respiratory Tract Infections
+common_cold,Common Cold,watery eyes sneezing and post-nasal drip mild cough,J00,WHO ICD-10 | NICE Guidelines | CDC Respiratory Tract Infections
+common_cold,Common Cold,watery eyes sneezing and mild headache low-grade fever cold,J00,WHO ICD-10 | NICE Guidelines | CDC Respiratory Tract Infections
+common_cold,Common Cold,patient presents with watery eyes sneezing,J00,WHO ICD-10 | NICE Guidelines | CDC Respiratory Tract Infections
+common_cold,Common Cold,complains of watery eyes sneezing,J00,WHO ICD-10 | NICE Guidelines | CDC Respiratory Tract Infections
+common_cold,Common Cold,reports watery eyes sneezing,J00,WHO ICD-10 | NICE Guidelines | CDC Respiratory Tract Infections
+common_cold,Common Cold,post-nasal drip mild cough and mild headache low-grade fever cold,J00,WHO ICD-10 | NICE Guidelines | CDC Respiratory Tract Infections
+common_cold,Common Cold,patient presents with post-nasal drip mild cough,J00,WHO ICD-10 | NICE Guidelines | CDC Respiratory Tract Infections
+common_cold,Common Cold,complains of post-nasal drip mild cough,J00,WHO ICD-10 | NICE Guidelines | CDC Respiratory Tract Infections
+common_cold,Common Cold,reports post-nasal drip mild cough,J00,WHO ICD-10 | NICE Guidelines | CDC Respiratory Tract Infections
+common_cold,Common Cold,patient presents with mild headache low-grade fever cold,J00,WHO ICD-10 | NICE Guidelines | CDC Respiratory Tract Infections
+common_cold,Common Cold,complains of mild headache low-grade fever cold,J00,WHO ICD-10 | NICE Guidelines | CDC Respiratory Tract Infections
+common_cold,Common Cold,reports mild headache low-grade fever cold,J00,WHO ICD-10 | NICE Guidelines | CDC Respiratory Tract Infections
+constipation,Constipation,hard stools,K59.00,WHO ICD-10 | AGA guidelines | FDA OTC Drug monographs
+constipation,Constipation,straining at defecation,K59.00,WHO ICD-10 | AGA guidelines | FDA OTC Drug monographs
+constipation,Constipation,difficulty passing stool,K59.00,WHO ICD-10 | AGA guidelines | FDA OTC Drug monographs
+constipation,Constipation,bloating abdominal fullness,K59.00,WHO ICD-10 | AGA guidelines | FDA OTC Drug monographs
+constipation,Constipation,pellet-like stools,K59.00,WHO ICD-10 | AGA guidelines | FDA OTC Drug monographs
+constipation,Constipation,incomplete evacuation feeling,K59.00,WHO ICD-10 | AGA guidelines | FDA OTC Drug monographs
+constipation,Constipation,hard stools and straining at defecation,K59.00,WHO ICD-10 | AGA guidelines | FDA OTC Drug monographs
+constipation,Constipation,hard stools and infrequent bowel movements,K59.00,WHO ICD-10 | AGA guidelines | FDA OTC Drug monographs
+constipation,Constipation,hard stools and difficulty passing stool,K59.00,WHO ICD-10 | AGA guidelines | FDA OTC Drug monographs
+constipation,Constipation,hard stools and bloating abdominal fullness,K59.00,WHO ICD-10 | AGA guidelines | FDA OTC Drug monographs
+constipation,Constipation,patient presents with hard stools,K59.00,WHO ICD-10 | AGA guidelines | FDA OTC Drug monographs
+constipation,Constipation,complains of hard stools,K59.00,WHO ICD-10 | AGA guidelines | FDA OTC Drug monographs
+constipation,Constipation,reports hard stools,K59.00,WHO ICD-10 | AGA guidelines | FDA OTC Drug monographs
+constipation,Constipation,straining at defecation and infrequent bowel movements,K59.00,WHO ICD-10 | AGA guidelines | FDA OTC Drug monographs
+constipation,Constipation,straining at defecation and difficulty passing stool,K59.00,WHO ICD-10 | AGA guidelines | FDA OTC Drug monographs
+constipation,Constipation,straining at defecation and bloating abdominal fullness,K59.00,WHO ICD-10 | AGA guidelines | FDA OTC Drug monographs
+constipation,Constipation,straining at defecation and pellet-like stools,K59.00,WHO ICD-10 | AGA guidelines | FDA OTC Drug monographs
+constipation,Constipation,patient presents with straining at defecation,K59.00,WHO ICD-10 | AGA guidelines | FDA OTC Drug monographs
+constipation,Constipation,complains of straining at defecation,K59.00,WHO ICD-10 | AGA guidelines | FDA OTC Drug monographs
+constipation,Constipation,reports straining at defecation,K59.00,WHO ICD-10 | AGA guidelines | FDA OTC Drug monographs
+constipation,Constipation,infrequent bowel movements and difficulty passing stool,K59.00,WHO ICD-10 | AGA guidelines | FDA OTC Drug monographs
+constipation,Constipation,infrequent bowel movements and bloating abdominal fullness,K59.00,WHO ICD-10 | AGA guidelines | FDA OTC Drug monographs
+constipation,Constipation,infrequent bowel movements and pellet-like stools,K59.00,WHO ICD-10 | AGA guidelines | FDA OTC Drug monographs
+constipation,Constipation,infrequent bowel movements and incomplete evacuation feeling,K59.00,WHO ICD-10 | AGA guidelines | FDA OTC Drug monographs
+constipation,Constipation,patient presents with infrequent bowel movements,K59.00,WHO ICD-10 | AGA guidelines | FDA OTC Drug monographs
+constipation,Constipation,complains of infrequent bowel movements,K59.00,WHO ICD-10 | AGA guidelines | FDA OTC Drug monographs
+constipation,Constipation,reports infrequent bowel movements,K59.00,WHO ICD-10 | AGA guidelines | FDA OTC Drug monographs
+constipation,Constipation,difficulty passing stool and bloating abdominal fullness,K59.00,WHO ICD-10 | AGA guidelines | FDA OTC Drug monographs
+constipation,Constipation,difficulty passing stool and pellet-like stools,K59.00,WHO ICD-10 | AGA guidelines | FDA OTC Drug monographs
+constipation,Constipation,difficulty passing stool and incomplete evacuation feeling,K59.00,WHO ICD-10 | AGA guidelines | FDA OTC Drug monographs
+constipation,Constipation,patient presents with difficulty passing stool,K59.00,WHO ICD-10 | AGA guidelines | FDA OTC Drug monographs
+constipation,Constipation,complains of difficulty passing stool,K59.00,WHO ICD-10 | AGA guidelines | FDA OTC Drug monographs
+constipation,Constipation,reports difficulty passing stool,K59.00,WHO ICD-10 | AGA guidelines | FDA OTC Drug monographs
+constipation,Constipation,bloating abdominal fullness and pellet-like stools,K59.00,WHO ICD-10 | AGA guidelines | FDA OTC Drug monographs
+constipation,Constipation,bloating abdominal fullness and incomplete evacuation feeling,K59.00,WHO ICD-10 | AGA guidelines | FDA OTC Drug monographs
+constipation,Constipation,patient presents with bloating abdominal fullness,K59.00,WHO ICD-10 | AGA guidelines | FDA OTC Drug monographs
+constipation,Constipation,complains of bloating abdominal fullness,K59.00,WHO ICD-10 | AGA guidelines | FDA OTC Drug monographs
+constipation,Constipation,reports bloating abdominal fullness,K59.00,WHO ICD-10 | AGA guidelines | FDA OTC Drug monographs
+constipation,Constipation,pellet-like stools and incomplete evacuation feeling,K59.00,WHO ICD-10 | AGA guidelines | FDA OTC Drug monographs
+constipation,Constipation,patient presents with pellet-like stools,K59.00,WHO ICD-10 | AGA guidelines | FDA OTC Drug monographs
+constipation,Constipation,complains of pellet-like stools,K59.00,WHO ICD-10 | AGA guidelines | FDA OTC Drug monographs
+constipation,Constipation,reports pellet-like stools,K59.00,WHO ICD-10 | AGA guidelines | FDA OTC Drug monographs
+constipation,Constipation,patient presents with incomplete evacuation feeling,K59.00,WHO ICD-10 | AGA guidelines | FDA OTC Drug monographs
+constipation,Constipation,complains of incomplete evacuation feeling,K59.00,WHO ICD-10 | AGA guidelines | FDA OTC Drug monographs
+constipation,Constipation,reports incomplete evacuation feeling,K59.00,WHO ICD-10 | AGA guidelines | FDA OTC Drug monographs
+lower_back_pain,Lower Back Pain,lumbar spine pain,M54.50,WHO ICD-10 | ACP Guidelines | NASS
+lower_back_pain,Lower Back Pain,lower back muscle spasm,M54.50,WHO ICD-10 | ACP Guidelines | NASS
+lower_back_pain,Lower Back Pain,lumbago stiffness,M54.50,WHO ICD-10 | ACP Guidelines | NASS
+lower_back_pain,Lower Back Pain,backache cannot stand,M54.50,WHO ICD-10 | ACP Guidelines | NASS
+lower_back_pain,Lower Back Pain,dull back pain sitting long,M54.50,WHO ICD-10 | ACP Guidelines | NASS
+lower_back_pain,Lower Back Pain,mechanical back pain posture,M54.50,WHO ICD-10 | ACP Guidelines | NASS
+lower_back_pain,Lower Back Pain,lumbar spine pain and lower back muscle spasm,M54.50,WHO ICD-10 | ACP Guidelines | NASS
+lower_back_pain,Lower Back Pain,lumbar spine pain and lumbago stiffness,M54.50,WHO ICD-10 | ACP Guidelines | NASS
+lower_back_pain,Lower Back Pain,lumbar spine pain and backache cannot stand,M54.50,WHO ICD-10 | ACP Guidelines | NASS
+lower_back_pain,Lower Back Pain,lumbar spine pain and dull back pain sitting long,M54.50,WHO ICD-10 | ACP Guidelines | NASS
+lower_back_pain,Lower Back Pain,patient presents with lumbar spine pain,M54.50,WHO ICD-10 | ACP Guidelines | NASS
+lower_back_pain,Lower Back Pain,complains of lumbar spine pain,M54.50,WHO ICD-10 | ACP Guidelines | NASS
+lower_back_pain,Lower Back Pain,reports lumbar spine pain,M54.50,WHO ICD-10 | ACP Guidelines | NASS
+lower_back_pain,Lower Back Pain,lower back muscle spasm and lumbago stiffness,M54.50,WHO ICD-10 | ACP Guidelines | NASS
+lower_back_pain,Lower Back Pain,lower back muscle spasm and backache cannot stand,M54.50,WHO ICD-10 | ACP Guidelines | NASS
+lower_back_pain,Lower Back Pain,lower back muscle spasm and dull back pain sitting long,M54.50,WHO ICD-10 | ACP Guidelines | NASS
+lower_back_pain,Lower Back Pain,lower back muscle spasm and mechanical back pain posture,M54.50,WHO ICD-10 | ACP Guidelines | NASS
+lower_back_pain,Lower Back Pain,patient presents with lower back muscle spasm,M54.50,WHO ICD-10 | ACP Guidelines | NASS
+lower_back_pain,Lower Back Pain,complains of lower back muscle spasm,M54.50,WHO ICD-10 | ACP Guidelines | NASS
+lower_back_pain,Lower Back Pain,reports lower back muscle spasm,M54.50,WHO ICD-10 | ACP Guidelines | NASS
+lower_back_pain,Lower Back Pain,lumbago stiffness and backache cannot stand,M54.50,WHO ICD-10 | ACP Guidelines | NASS
+lower_back_pain,Lower Back Pain,lumbago stiffness and dull back pain sitting long,M54.50,WHO ICD-10 | ACP Guidelines | NASS
+lower_back_pain,Lower Back Pain,lumbago stiffness and mechanical back pain posture,M54.50,WHO ICD-10 | ACP Guidelines | NASS
+lower_back_pain,Lower Back Pain,patient presents with lumbago stiffness,M54.50,WHO ICD-10 | ACP Guidelines | NASS
+lower_back_pain,Lower Back Pain,complains of lumbago stiffness,M54.50,WHO ICD-10 | ACP Guidelines | NASS
+lower_back_pain,Lower Back Pain,reports lumbago stiffness,M54.50,WHO ICD-10 | ACP Guidelines | NASS
+lower_back_pain,Lower Back Pain,backache cannot stand and dull back pain sitting long,M54.50,WHO ICD-10 | ACP Guidelines | NASS
+lower_back_pain,Lower Back Pain,backache cannot stand and mechanical back pain posture,M54.50,WHO ICD-10 | ACP Guidelines | NASS
+lower_back_pain,Lower Back Pain,patient presents with backache cannot stand,M54.50,WHO ICD-10 | ACP Guidelines | NASS
+lower_back_pain,Lower Back Pain,complains of backache cannot stand,M54.50,WHO ICD-10 | ACP Guidelines | NASS
+lower_back_pain,Lower Back Pain,reports backache cannot stand,M54.50,WHO ICD-10 | ACP Guidelines | NASS
+lower_back_pain,Lower Back Pain,dull back pain sitting long and mechanical back pain posture,M54.50,WHO ICD-10 | ACP Guidelines | NASS
+lower_back_pain,Lower Back Pain,patient presents with dull back pain sitting long,M54.50,WHO ICD-10 | ACP Guidelines | NASS
+lower_back_pain,Lower Back Pain,complains of dull back pain sitting long,M54.50,WHO ICD-10 | ACP Guidelines | NASS
+lower_back_pain,Lower Back Pain,reports dull back pain sitting long,M54.50,WHO ICD-10 | ACP Guidelines | NASS
+lower_back_pain,Lower Back Pain,patient presents with mechanical back pain posture,M54.50,WHO ICD-10 | ACP Guidelines | NASS
+lower_back_pain,Lower Back Pain,complains of mechanical back pain posture,M54.50,WHO ICD-10 | ACP Guidelines | NASS
+lower_back_pain,Lower Back Pain,reports mechanical back pain posture,M54.50,WHO ICD-10 | ACP Guidelines | NASS
+muscle_strain,Muscle Strain,pulled muscle hamstring calf,M62.60,WHO ICD-10 | NICE Guidelines | British Journal of Sports Medicine
+muscle_strain,Muscle Strain,muscle tear fiber damage,M62.60,WHO ICD-10 | NICE Guidelines | British Journal of Sports Medicine
+muscle_strain,Muscle Strain,myalgia after sports activity,M62.60,WHO ICD-10 | NICE Guidelines | British Journal of Sports Medicine
+muscle_strain,Muscle Strain,muscle swelling tenderness strain,M62.60,WHO ICD-10 | NICE Guidelines | British Journal of Sports Medicine
+muscle_strain,Muscle Strain,acute muscle pain spasm after lifting,M62.60,WHO ICD-10 | NICE Guidelines | British Journal of Sports Medicine
+muscle_strain,Muscle Strain,pulled muscle hamstring calf and muscle tear fiber damage,M62.60,WHO ICD-10 | NICE Guidelines | British Journal of Sports Medicine
+muscle_strain,Muscle Strain,pulled muscle hamstring calf and myalgia after sports activity,M62.60,WHO ICD-10 | NICE Guidelines | British Journal of Sports Medicine
+muscle_strain,Muscle Strain,pulled muscle hamstring calf and muscle swelling tenderness strain,M62.60,WHO ICD-10 | NICE Guidelines | British Journal of Sports Medicine
+muscle_strain,Muscle Strain,pulled muscle hamstring calf and acute muscle pain spasm after lifting,M62.60,WHO ICD-10 | NICE Guidelines | British Journal of Sports Medicine
+muscle_strain,Muscle Strain,patient presents with pulled muscle hamstring calf,M62.60,WHO ICD-10 | NICE Guidelines | British Journal of Sports Medicine
+muscle_strain,Muscle Strain,complains of pulled muscle hamstring calf,M62.60,WHO ICD-10 | NICE Guidelines | British Journal of Sports Medicine
+muscle_strain,Muscle Strain,reports pulled muscle hamstring calf,M62.60,WHO ICD-10 | NICE Guidelines | British Journal of Sports Medicine
+muscle_strain,Muscle Strain,muscle tear fiber damage and myalgia after sports activity,M62.60,WHO ICD-10 | NICE Guidelines | British Journal of Sports Medicine
+muscle_strain,Muscle Strain,muscle tear fiber damage and muscle swelling tenderness strain,M62.60,WHO ICD-10 | NICE Guidelines | British Journal of Sports Medicine
+muscle_strain,Muscle Strain,muscle tear fiber damage and acute muscle pain spasm after lifting,M62.60,WHO ICD-10 | NICE Guidelines | British Journal of Sports Medicine
+muscle_strain,Muscle Strain,patient presents with muscle tear fiber damage,M62.60,WHO ICD-10 | NICE Guidelines | British Journal of Sports Medicine
+muscle_strain,Muscle Strain,complains of muscle tear fiber damage,M62.60,WHO ICD-10 | NICE Guidelines | British Journal of Sports Medicine
+muscle_strain,Muscle Strain,reports muscle tear fiber damage,M62.60,WHO ICD-10 | NICE Guidelines | British Journal of Sports Medicine
+muscle_strain,Muscle Strain,myalgia after sports activity and muscle swelling tenderness strain,M62.60,WHO ICD-10 | NICE Guidelines | British Journal of Sports Medicine
+muscle_strain,Muscle Strain,myalgia after sports activity and acute muscle pain spasm after lifting,M62.60,WHO ICD-10 | NICE Guidelines | British Journal of Sports Medicine
+muscle_strain,Muscle Strain,patient presents with myalgia after sports activity,M62.60,WHO ICD-10 | NICE Guidelines | British Journal of Sports Medicine
+muscle_strain,Muscle Strain,complains of myalgia after sports activity,M62.60,WHO ICD-10 | NICE Guidelines | British Journal of Sports Medicine
+muscle_strain,Muscle Strain,reports myalgia after sports activity,M62.60,WHO ICD-10 | NICE Guidelines | British Journal of Sports Medicine
+muscle_strain,Muscle Strain,muscle swelling tenderness strain and acute muscle pain spasm after lifting,M62.60,WHO ICD-10 | NICE Guidelines | British Journal of Sports Medicine
+muscle_strain,Muscle Strain,patient presents with muscle swelling tenderness strain,M62.60,WHO ICD-10 | NICE Guidelines | British Journal of Sports Medicine
+muscle_strain,Muscle Strain,complains of muscle swelling tenderness strain,M62.60,WHO ICD-10 | NICE Guidelines | British Journal of Sports Medicine
+muscle_strain,Muscle Strain,reports muscle swelling tenderness strain,M62.60,WHO ICD-10 | NICE Guidelines | British Journal of Sports Medicine
+muscle_strain,Muscle Strain,patient presents with acute muscle pain spasm after lifting,M62.60,WHO ICD-10 | NICE Guidelines | British Journal of Sports Medicine
+muscle_strain,Muscle Strain,complains of acute muscle pain spasm after lifting,M62.60,WHO ICD-10 | NICE Guidelines | British Journal of Sports Medicine
+muscle_strain,Muscle Strain,reports acute muscle pain spasm after lifting,M62.60,WHO ICD-10 | NICE Guidelines | British Journal of Sports Medicine
+neck_pain,Neck Pain,cervicalgia neck stiffness,M54.2,WHO ICD-10 | NICE Guidelines | Bone & Joint Decade
+neck_pain,Neck Pain,stiff neck muscle spasm,M54.2,WHO ICD-10 | NICE Guidelines | Bone & Joint Decade
+neck_pain,Neck Pain,pain turning neck,M54.2,WHO ICD-10 | NICE Guidelines | Bone & Joint Decade
+neck_pain,Neck Pain,neck pain radiating to shoulder,M54.2,WHO ICD-10 | NICE Guidelines | Bone & Joint Decade
+neck_pain,Neck Pain,whiplash injury cervical spondylosis,M54.2,WHO ICD-10 | NICE Guidelines | Bone & Joint Decade
+neck_pain,Neck Pain,cervicalgia neck stiffness and stiff neck muscle spasm,M54.2,WHO ICD-10 | NICE Guidelines | Bone & Joint Decade
+neck_pain,Neck Pain,cervicalgia neck stiffness and pain turning neck,M54.2,WHO ICD-10 | NICE Guidelines | Bone & Joint Decade
+neck_pain,Neck Pain,cervicalgia neck stiffness and neck pain radiating to shoulder,M54.2,WHO ICD-10 | NICE Guidelines | Bone & Joint Decade
+neck_pain,Neck Pain,cervicalgia neck stiffness and whiplash injury cervical spondylosis,M54.2,WHO ICD-10 | NICE Guidelines | Bone & Joint Decade
+neck_pain,Neck Pain,patient presents with cervicalgia neck stiffness,M54.2,WHO ICD-10 | NICE Guidelines | Bone & Joint Decade
+neck_pain,Neck Pain,complains of cervicalgia neck stiffness,M54.2,WHO ICD-10 | NICE Guidelines | Bone & Joint Decade
+neck_pain,Neck Pain,reports cervicalgia neck stiffness,M54.2,WHO ICD-10 | NICE Guidelines | Bone & Joint Decade
+neck_pain,Neck Pain,stiff neck muscle spasm and pain turning neck,M54.2,WHO ICD-10 | NICE Guidelines | Bone & Joint Decade
+neck_pain,Neck Pain,stiff neck muscle spasm and neck pain radiating to shoulder,M54.2,WHO ICD-10 | NICE Guidelines | Bone & Joint Decade
+neck_pain,Neck Pain,stiff neck muscle spasm and whiplash injury cervical spondylosis,M54.2,WHO ICD-10 | NICE Guidelines | Bone & Joint Decade
+neck_pain,Neck Pain,patient presents with stiff neck muscle spasm,M54.2,WHO ICD-10 | NICE Guidelines | Bone & Joint Decade
+neck_pain,Neck Pain,complains of stiff neck muscle spasm,M54.2,WHO ICD-10 | NICE Guidelines | Bone & Joint Decade
+neck_pain,Neck Pain,reports stiff neck muscle spasm,M54.2,WHO ICD-10 | NICE Guidelines | Bone & Joint Decade
+neck_pain,Neck Pain,pain turning neck and neck pain radiating to shoulder,M54.2,WHO ICD-10 | NICE Guidelines | Bone & Joint Decade
+neck_pain,Neck Pain,pain turning neck and whiplash injury cervical spondylosis,M54.2,WHO ICD-10 | NICE Guidelines | Bone & Joint Decade
+neck_pain,Neck Pain,patient presents with pain turning neck,M54.2,WHO ICD-10 | NICE Guidelines | Bone & Joint Decade
+neck_pain,Neck Pain,complains of pain turning neck,M54.2,WHO ICD-10 | NICE Guidelines | Bone & Joint Decade
+neck_pain,Neck Pain,reports pain turning neck,M54.2,WHO ICD-10 | NICE Guidelines | Bone & Joint Decade
+neck_pain,Neck Pain,neck pain radiating to shoulder and whiplash injury cervical spondylosis,M54.2,WHO ICD-10 | NICE Guidelines | Bone & Joint Decade
+neck_pain,Neck Pain,patient presents with neck pain radiating to shoulder,M54.2,WHO ICD-10 | NICE Guidelines | Bone & Joint Decade
+neck_pain,Neck Pain,complains of neck pain radiating to shoulder,M54.2,WHO ICD-10 | NICE Guidelines | Bone & Joint Decade
+neck_pain,Neck Pain,reports neck pain radiating to shoulder,M54.2,WHO ICD-10 | NICE Guidelines | Bone & Joint Decade
+neck_pain,Neck Pain,patient presents with whiplash injury cervical spondylosis,M54.2,WHO ICD-10 | NICE Guidelines | Bone & Joint Decade
+neck_pain,Neck Pain,complains of whiplash injury cervical spondylosis,M54.2,WHO ICD-10 | NICE Guidelines | Bone & Joint Decade
+neck_pain,Neck Pain,reports whiplash injury cervical spondylosis,M54.2,WHO ICD-10 | NICE Guidelines | Bone & Joint Decade
+normal_fever,Normal Fever,mild temperature elevation,R50.9,WHO ICD-10 | AAP Guidelines
+normal_fever,Normal Fever,fever malaise,R50.9,WHO ICD-10 | AAP Guidelines
+normal_fever,Normal Fever,pyrexia feverishness,R50.9,WHO ICD-10 | AAP Guidelines
+normal_fever,Normal Fever,body warm skin flushed,R50.9,WHO ICD-10 | AAP Guidelines
+normal_fever,Normal Fever,elevated temperature fever as defensive response,R50.9,WHO ICD-10 | AAP Guidelines
+normal_fever,Normal Fever,mild temperature elevation and fever malaise,R50.9,WHO ICD-10 | AAP Guidelines
+normal_fever,Normal Fever,mild temperature elevation and pyrexia feverishness,R50.9,WHO ICD-10 | AAP Guidelines
+normal_fever,Normal Fever,mild temperature elevation and body warm skin flushed,R50.9,WHO ICD-10 | AAP Guidelines
+normal_fever,Normal Fever,mild temperature elevation and elevated temperature fever as defensive response,R50.9,WHO ICD-10 | AAP Guidelines
+normal_fever,Normal Fever,patient presents with mild temperature elevation,R50.9,WHO ICD-10 | AAP Guidelines
+normal_fever,Normal Fever,complains of mild temperature elevation,R50.9,WHO ICD-10 | AAP Guidelines
+normal_fever,Normal Fever,reports mild temperature elevation,R50.9,WHO ICD-10 | AAP Guidelines
+normal_fever,Normal Fever,fever malaise and pyrexia feverishness,R50.9,WHO ICD-10 | AAP Guidelines
+normal_fever,Normal Fever,fever malaise and body warm skin flushed,R50.9,WHO ICD-10 | AAP Guidelines
+normal_fever,Normal Fever,fever malaise and elevated temperature fever as defensive response,R50.9,WHO ICD-10 | AAP Guidelines
+normal_fever,Normal Fever,patient presents with fever malaise,R50.9,WHO ICD-10 | AAP Guidelines
+normal_fever,Normal Fever,complains of fever malaise,R50.9,WHO ICD-10 | AAP Guidelines
+normal_fever,Normal Fever,reports fever malaise,R50.9,WHO ICD-10 | AAP Guidelines
+normal_fever,Normal Fever,pyrexia feverishness and body warm skin flushed,R50.9,WHO ICD-10 | AAP Guidelines
+normal_fever,Normal Fever,pyrexia feverishness and elevated temperature fever as defensive response,R50.9,WHO ICD-10 | AAP Guidelines
+normal_fever,Normal Fever,patient presents with pyrexia feverishness,R50.9,WHO ICD-10 | AAP Guidelines
+normal_fever,Normal Fever,complains of pyrexia feverishness,R50.9,WHO ICD-10 | AAP Guidelines
+normal_fever,Normal Fever,reports pyrexia feverishness,R50.9,WHO ICD-10 | AAP Guidelines
+normal_fever,Normal Fever,body warm skin flushed and elevated temperature fever as defensive response,R50.9,WHO ICD-10 | AAP Guidelines
+normal_fever,Normal Fever,patient presents with body warm skin flushed,R50.9,WHO ICD-10 | AAP Guidelines
+normal_fever,Normal Fever,complains of body warm skin flushed,R50.9,WHO ICD-10 | AAP Guidelines
+normal_fever,Normal Fever,reports body warm skin flushed,R50.9,WHO ICD-10 | AAP Guidelines
+normal_fever,Normal Fever,patient presents with elevated temperature fever as defensive response,R50.9,WHO ICD-10 | AAP Guidelines
+normal_fever,Normal Fever,complains of elevated temperature fever as defensive response,R50.9,WHO ICD-10 | AAP Guidelines
+normal_fever,Normal Fever,reports elevated temperature fever as defensive response,R50.9,WHO ICD-10 | AAP Guidelines
+plantar_fasciitis,Plantar Fasciitis,heel pain first step morning,M72.2,WHO ICD-10 | AOFAS guidelines | NICE CKS
+plantar_fasciitis,Plantar Fasciitis,plantar fascia tenderness,M72.2,WHO ICD-10 | AOFAS guidelines | NICE CKS
+plantar_fasciitis,Plantar Fasciitis,heel spur foot pain,M72.2,WHO ICD-10 | AOFAS guidelines | NICE CKS
+plantar_fasciitis,Plantar Fasciitis,burning pain under heel sole,M72.2,WHO ICD-10 | AOFAS guidelines | NICE CKS
+plantar_fasciitis,Plantar Fasciitis,heel pain after prolonged standing walking,M72.2,WHO ICD-10 | AOFAS guidelines | NICE CKS
+plantar_fasciitis,Plantar Fasciitis,heel pain first step morning and plantar fascia tenderness,M72.2,WHO ICD-10 | AOFAS guidelines | NICE CKS
+plantar_fasciitis,Plantar Fasciitis,heel pain first step morning and heel spur foot pain,M72.2,WHO ICD-10 | AOFAS guidelines | NICE CKS
+plantar_fasciitis,Plantar Fasciitis,heel pain first step morning and burning pain under heel sole,M72.2,WHO ICD-10 | AOFAS guidelines | NICE CKS
+plantar_fasciitis,Plantar Fasciitis,heel pain first step morning and heel pain after prolonged standing walking,M72.2,WHO ICD-10 | AOFAS guidelines | NICE CKS
+plantar_fasciitis,Plantar Fasciitis,patient presents with heel pain first step morning,M72.2,WHO ICD-10 | AOFAS guidelines | NICE CKS
+plantar_fasciitis,Plantar Fasciitis,complains of heel pain first step morning,M72.2,WHO ICD-10 | AOFAS guidelines | NICE CKS
+plantar_fasciitis,Plantar Fasciitis,reports heel pain first step morning,M72.2,WHO ICD-10 | AOFAS guidelines | NICE CKS
+plantar_fasciitis,Plantar Fasciitis,plantar fascia tenderness and heel spur foot pain,M72.2,WHO ICD-10 | AOFAS guidelines | NICE CKS
+plantar_fasciitis,Plantar Fasciitis,plantar fascia tenderness and burning pain under heel sole,M72.2,WHO ICD-10 | AOFAS guidelines | NICE CKS
+plantar_fasciitis,Plantar Fasciitis,plantar fascia tenderness and heel pain after prolonged standing walking,M72.2,WHO ICD-10 | AOFAS guidelines | NICE CKS
+plantar_fasciitis,Plantar Fasciitis,patient presents with plantar fascia tenderness,M72.2,WHO ICD-10 | AOFAS guidelines | NICE CKS
+plantar_fasciitis,Plantar Fasciitis,complains of plantar fascia tenderness,M72.2,WHO ICD-10 | AOFAS guidelines | NICE CKS
+plantar_fasciitis,Plantar Fasciitis,reports plantar fascia tenderness,M72.2,WHO ICD-10 | AOFAS guidelines | NICE CKS
+plantar_fasciitis,Plantar Fasciitis,heel spur foot pain and burning pain under heel sole,M72.2,WHO ICD-10 | AOFAS guidelines | NICE CKS
+plantar_fasciitis,Plantar Fasciitis,heel spur foot pain and heel pain after prolonged standing walking,M72.2,WHO ICD-10 | AOFAS guidelines | NICE CKS
+plantar_fasciitis,Plantar Fasciitis,patient presents with heel spur foot pain,M72.2,WHO ICD-10 | AOFAS guidelines | NICE CKS
+plantar_fasciitis,Plantar Fasciitis,complains of heel spur foot pain,M72.2,WHO ICD-10 | AOFAS guidelines | NICE CKS
+plantar_fasciitis,Plantar Fasciitis,reports heel spur foot pain,M72.2,WHO ICD-10 | AOFAS guidelines | NICE CKS
+plantar_fasciitis,Plantar Fasciitis,burning pain under heel sole and heel pain after prolonged standing walking,M72.2,WHO ICD-10 | AOFAS guidelines | NICE CKS
+plantar_fasciitis,Plantar Fasciitis,patient presents with burning pain under heel sole,M72.2,WHO ICD-10 | AOFAS guidelines | NICE CKS
+plantar_fasciitis,Plantar Fasciitis,complains of burning pain under heel sole,M72.2,WHO ICD-10 | AOFAS guidelines | NICE CKS
+plantar_fasciitis,Plantar Fasciitis,reports burning pain under heel sole,M72.2,WHO ICD-10 | AOFAS guidelines | NICE CKS
+plantar_fasciitis,Plantar Fasciitis,patient presents with heel pain after prolonged standing walking,M72.2,WHO ICD-10 | AOFAS guidelines | NICE CKS
+plantar_fasciitis,Plantar Fasciitis,complains of heel pain after prolonged standing walking,M72.2,WHO ICD-10 | AOFAS guidelines | NICE CKS
+plantar_fasciitis,Plantar Fasciitis,reports heel pain after prolonged standing walking,M72.2,WHO ICD-10 | AOFAS guidelines | NICE CKS
+sinus_headache,Sinus Headache,frontal facial sinus pressure,J32.9 / G44.1,WHO ICD-10 | AAO-HNS guidelines | ICHD-3
+sinus_headache,Sinus Headache,headache worse bending forward,J32.9 / G44.1,WHO ICD-10 | AAO-HNS guidelines | ICHD-3
+sinus_headache,Sinus Headache,sinusitis facial pain cheek forehead,J32.9 / G44.1,WHO ICD-10 | AAO-HNS guidelines | ICHD-3
+sinus_headache,Sinus Headache,nasal congestion sinus headache,J32.9 / G44.1,WHO ICD-10 | AAO-HNS guidelines | ICHD-3
+sinus_headache,Sinus Headache,frontal facial sinus pressure and headache worse bending forward,J32.9 / G44.1,WHO ICD-10 | AAO-HNS guidelines | ICHD-3
+sinus_headache,Sinus Headache,frontal facial sinus pressure and sinusitis facial pain cheek forehead,J32.9 / G44.1,WHO ICD-10 | AAO-HNS guidelines | ICHD-3
+sinus_headache,Sinus Headache,frontal facial sinus pressure and nasal congestion sinus headache,J32.9 / G44.1,WHO ICD-10 | AAO-HNS guidelines | ICHD-3
+sinus_headache,Sinus Headache,patient presents with frontal facial sinus pressure,J32.9 / G44.1,WHO ICD-10 | AAO-HNS guidelines | ICHD-3
+sinus_headache,Sinus Headache,complains of frontal facial sinus pressure,J32.9 / G44.1,WHO ICD-10 | AAO-HNS guidelines | ICHD-3
+sinus_headache,Sinus Headache,reports frontal facial sinus pressure,J32.9 / G44.1,WHO ICD-10 | AAO-HNS guidelines | ICHD-3
+sinus_headache,Sinus Headache,headache worse bending forward and sinusitis facial pain cheek forehead,J32.9 / G44.1,WHO ICD-10 | AAO-HNS guidelines | ICHD-3
+sinus_headache,Sinus Headache,headache worse bending forward and nasal congestion sinus headache,J32.9 / G44.1,WHO ICD-10 | AAO-HNS guidelines | ICHD-3
+sinus_headache,Sinus Headache,patient presents with headache worse bending forward,J32.9 / G44.1,WHO ICD-10 | AAO-HNS guidelines | ICHD-3
+sinus_headache,Sinus Headache,complains of headache worse bending forward,J32.9 / G44.1,WHO ICD-10 | AAO-HNS guidelines | ICHD-3
+sinus_headache,Sinus Headache,reports headache worse bending forward,J32.9 / G44.1,WHO ICD-10 | AAO-HNS guidelines | ICHD-3
+sinus_headache,Sinus Headache,sinusitis facial pain cheek forehead and nasal congestion sinus headache,J32.9 / G44.1,WHO ICD-10 | AAO-HNS guidelines | ICHD-3
+sinus_headache,Sinus Headache,patient presents with sinusitis facial pain cheek forehead,J32.9 / G44.1,WHO ICD-10 | AAO-HNS guidelines | ICHD-3
+sinus_headache,Sinus Headache,complains of sinusitis facial pain cheek forehead,J32.9 / G44.1,WHO ICD-10 | AAO-HNS guidelines | ICHD-3
+sinus_headache,Sinus Headache,reports sinusitis facial pain cheek forehead,J32.9 / G44.1,WHO ICD-10 | AAO-HNS guidelines | ICHD-3
+sinus_headache,Sinus Headache,patient presents with nasal congestion sinus headache,J32.9 / G44.1,WHO ICD-10 | AAO-HNS guidelines | ICHD-3
+sinus_headache,Sinus Headache,complains of nasal congestion sinus headache,J32.9 / G44.1,WHO ICD-10 | AAO-HNS guidelines | ICHD-3
+sinus_headache,Sinus Headache,reports nasal congestion sinus headache,J32.9 / G44.1,WHO ICD-10 | AAO-HNS guidelines | ICHD-3
+sinusitis,Sinusitis,thick yellow green nasal discharge,J32.9,WHO ICD-10 | AAO-HNS guidelines | NICE guidelines
+sinusitis,Sinusitis,nasal block facial pain congestion,J32.9,WHO ICD-10 | AAO-HNS guidelines | NICE guidelines
+sinusitis,Sinusitis,post-nasal drip sinusitis,J32.9,WHO ICD-10 | AAO-HNS guidelines | NICE guidelines
+sinusitis,Sinusitis,maxillary frontal sinus inflammation,J32.9,WHO ICD-10 | AAO-HNS guidelines | NICE guidelines
+sinusitis,Sinusitis,thick yellow green nasal discharge and nasal block facial pain congestion,J32.9,WHO ICD-10 | AAO-HNS guidelines | NICE guidelines
+sinusitis,Sinusitis,thick yellow green nasal discharge and post-nasal drip sinusitis,J32.9,WHO ICD-10 | AAO-HNS guidelines | NICE guidelines
+sinusitis,Sinusitis,thick yellow green nasal discharge and maxillary frontal sinus inflammation,J32.9,WHO ICD-10 | AAO-HNS guidelines | NICE guidelines
+sinusitis,Sinusitis,patient presents with thick yellow green nasal discharge,J32.9,WHO ICD-10 | AAO-HNS guidelines | NICE guidelines
+sinusitis,Sinusitis,complains of thick yellow green nasal discharge,J32.9,WHO ICD-10 | AAO-HNS guidelines | NICE guidelines
+sinusitis,Sinusitis,reports thick yellow green nasal discharge,J32.9,WHO ICD-10 | AAO-HNS guidelines | NICE guidelines
+sinusitis,Sinusitis,nasal block facial pain congestion and post-nasal drip sinusitis,J32.9,WHO ICD-10 | AAO-HNS guidelines | NICE guidelines
+sinusitis,Sinusitis,nasal block facial pain congestion and maxillary frontal sinus inflammation,J32.9,WHO ICD-10 | AAO-HNS guidelines | NICE guidelines
+sinusitis,Sinusitis,patient presents with nasal block facial pain congestion,J32.9,WHO ICD-10 | AAO-HNS guidelines | NICE guidelines
+sinusitis,Sinusitis,complains of nasal block facial pain congestion,J32.9,WHO ICD-10 | AAO-HNS guidelines | NICE guidelines
+sinusitis,Sinusitis,reports nasal block facial pain congestion,J32.9,WHO ICD-10 | AAO-HNS guidelines | NICE guidelines
+sinusitis,Sinusitis,post-nasal drip sinusitis and maxillary frontal sinus inflammation,J32.9,WHO ICD-10 | AAO-HNS guidelines | NICE guidelines
+sinusitis,Sinusitis,patient presents with post-nasal drip sinusitis,J32.9,WHO ICD-10 | AAO-HNS guidelines | NICE guidelines
+sinusitis,Sinusitis,complains of post-nasal drip sinusitis,J32.9,WHO ICD-10 | AAO-HNS guidelines | NICE guidelines
+sinusitis,Sinusitis,reports post-nasal drip sinusitis,J32.9,WHO ICD-10 | AAO-HNS guidelines | NICE guidelines
+sinusitis,Sinusitis,patient presents with maxillary frontal sinus inflammation,J32.9,WHO ICD-10 | AAO-HNS guidelines | NICE guidelines
+sinusitis,Sinusitis,complains of maxillary frontal sinus inflammation,J32.9,WHO ICD-10 | AAO-HNS guidelines | NICE guidelines
+sinusitis,Sinusitis,reports maxillary frontal sinus inflammation,J32.9,WHO ICD-10 | AAO-HNS guidelines | NICE guidelines
+skin_allergy,Skin Allergy,pruritus itchy skin rash,L23.9 / L50.9,WHO ICD-10 | AAAAI guidelines | FDA OTC monograph
+skin_allergy,Skin Allergy,urticaria hives wheals,L23.9 / L50.9,WHO ICD-10 | AAAAI guidelines | FDA OTC monograph
+skin_allergy,Skin Allergy,contact dermatitis allergic reaction,L23.9 / L50.9,WHO ICD-10 | AAAAI guidelines | FDA OTC monograph
+skin_allergy,Skin Allergy,erythematous macular rash,L23.9 / L50.9,WHO ICD-10 | AAAAI guidelines | FDA OTC monograph
+skin_allergy,Skin Allergy,eczema skin inflammation,L23.9 / L50.9,WHO ICD-10 | AAAAI guidelines | FDA OTC monograph
+skin_allergy,Skin Allergy,pruritus itchy skin rash and urticaria hives wheals,L23.9 / L50.9,WHO ICD-10 | AAAAI guidelines | FDA OTC monograph
+skin_allergy,Skin Allergy,pruritus itchy skin rash and contact dermatitis allergic reaction,L23.9 / L50.9,WHO ICD-10 | AAAAI guidelines | FDA OTC monograph
+skin_allergy,Skin Allergy,pruritus itchy skin rash and erythematous macular rash,L23.9 / L50.9,WHO ICD-10 | AAAAI guidelines | FDA OTC monograph
+skin_allergy,Skin Allergy,pruritus itchy skin rash and eczema skin inflammation,L23.9 / L50.9,WHO ICD-10 | AAAAI guidelines | FDA OTC monograph
+skin_allergy,Skin Allergy,patient presents with pruritus itchy skin rash,L23.9 / L50.9,WHO ICD-10 | AAAAI guidelines | FDA OTC monograph
+skin_allergy,Skin Allergy,complains of pruritus itchy skin rash,L23.9 / L50.9,WHO ICD-10 | AAAAI guidelines | FDA OTC monograph
+skin_allergy,Skin Allergy,reports pruritus itchy skin rash,L23.9 / L50.9,WHO ICD-10 | AAAAI guidelines | FDA OTC monograph
+skin_allergy,Skin Allergy,urticaria hives wheals and contact dermatitis allergic reaction,L23.9 / L50.9,WHO ICD-10 | AAAAI guidelines | FDA OTC monograph
+skin_allergy,Skin Allergy,urticaria hives wheals and erythematous macular rash,L23.9 / L50.9,WHO ICD-10 | AAAAI guidelines | FDA OTC monograph
+skin_allergy,Skin Allergy,urticaria hives wheals and eczema skin inflammation,L23.9 / L50.9,WHO ICD-10 | AAAAI guidelines | FDA OTC monograph
+skin_allergy,Skin Allergy,patient presents with urticaria hives wheals,L23.9 / L50.9,WHO ICD-10 | AAAAI guidelines | FDA OTC monograph
+skin_allergy,Skin Allergy,complains of urticaria hives wheals,L23.9 / L50.9,WHO ICD-10 | AAAAI guidelines | FDA OTC monograph
+skin_allergy,Skin Allergy,reports urticaria hives wheals,L23.9 / L50.9,WHO ICD-10 | AAAAI guidelines | FDA OTC monograph
+skin_allergy,Skin Allergy,contact dermatitis allergic reaction and erythematous macular rash,L23.9 / L50.9,WHO ICD-10 | AAAAI guidelines | FDA OTC monograph
+skin_allergy,Skin Allergy,contact dermatitis allergic reaction and eczema skin inflammation,L23.9 / L50.9,WHO ICD-10 | AAAAI guidelines | FDA OTC monograph
+skin_allergy,Skin Allergy,patient presents with contact dermatitis allergic reaction,L23.9 / L50.9,WHO ICD-10 | AAAAI guidelines | FDA OTC monograph
+skin_allergy,Skin Allergy,complains of contact dermatitis allergic reaction,L23.9 / L50.9,WHO ICD-10 | AAAAI guidelines | FDA OTC monograph
+skin_allergy,Skin Allergy,reports contact dermatitis allergic reaction,L23.9 / L50.9,WHO ICD-10 | AAAAI guidelines | FDA OTC monograph
+skin_allergy,Skin Allergy,erythematous macular rash and eczema skin inflammation,L23.9 / L50.9,WHO ICD-10 | AAAAI guidelines | FDA OTC monograph
+skin_allergy,Skin Allergy,patient presents with erythematous macular rash,L23.9 / L50.9,WHO ICD-10 | AAAAI guidelines | FDA OTC monograph
+skin_allergy,Skin Allergy,complains of erythematous macular rash,L23.9 / L50.9,WHO ICD-10 | AAAAI guidelines | FDA OTC monograph
+skin_allergy,Skin Allergy,reports erythematous macular rash,L23.9 / L50.9,WHO ICD-10 | AAAAI guidelines | FDA OTC monograph
+skin_allergy,Skin Allergy,patient presents with eczema skin inflammation,L23.9 / L50.9,WHO ICD-10 | AAAAI guidelines | FDA OTC monograph
+skin_allergy,Skin Allergy,complains of eczema skin inflammation,L23.9 / L50.9,WHO ICD-10 | AAAAI guidelines | FDA OTC monograph
+skin_allergy,Skin Allergy,reports eczema skin inflammation,L23.9 / L50.9,WHO ICD-10 | AAAAI guidelines | FDA OTC monograph
+tennis_elbow,Tennis Elbow,lateral epicondylitis elbow pain,M77.10,WHO ICD-10 | NICE Guidelines | Cochrane reviews
+tennis_elbow,Tennis Elbow,elbow pain gripping lifting,M77.10,WHO ICD-10 | NICE Guidelines | Cochrane reviews
+tennis_elbow,Tennis Elbow,outer elbow tenderness tennis,M77.10,WHO ICD-10 | NICE Guidelines | Cochrane reviews
+tennis_elbow,Tennis Elbow,repetitive strain injury elbow forearm,M77.10,WHO ICD-10 | NICE Guidelines | Cochrane reviews
+tennis_elbow,Tennis Elbow,lateral epicondylitis elbow pain and elbow pain gripping lifting,M77.10,WHO ICD-10 | NICE Guidelines | Cochrane reviews
+tennis_elbow,Tennis Elbow,lateral epicondylitis elbow pain and outer elbow tenderness tennis,M77.10,WHO ICD-10 | NICE Guidelines | Cochrane reviews
+tennis_elbow,Tennis Elbow,lateral epicondylitis elbow pain and repetitive strain injury elbow forearm,M77.10,WHO ICD-10 | NICE Guidelines | Cochrane reviews
+tennis_elbow,Tennis Elbow,patient presents with lateral epicondylitis elbow pain,M77.10,WHO ICD-10 | NICE Guidelines | Cochrane reviews
+tennis_elbow,Tennis Elbow,complains of lateral epicondylitis elbow pain,M77.10,WHO ICD-10 | NICE Guidelines | Cochrane reviews
+tennis_elbow,Tennis Elbow,reports lateral epicondylitis elbow pain,M77.10,WHO ICD-10 | NICE Guidelines | Cochrane reviews
+tennis_elbow,Tennis Elbow,elbow pain gripping lifting and outer elbow tenderness tennis,M77.10,WHO ICD-10 | NICE Guidelines | Cochrane reviews
+tennis_elbow,Tennis Elbow,elbow pain gripping lifting and repetitive strain injury elbow forearm,M77.10,WHO ICD-10 | NICE Guidelines | Cochrane reviews
+tennis_elbow,Tennis Elbow,patient presents with elbow pain gripping lifting,M77.10,WHO ICD-10 | NICE Guidelines | Cochrane reviews
+tennis_elbow,Tennis Elbow,complains of elbow pain gripping lifting,M77.10,WHO ICD-10 | NICE Guidelines | Cochrane reviews
+tennis_elbow,Tennis Elbow,reports elbow pain gripping lifting,M77.10,WHO ICD-10 | NICE Guidelines | Cochrane reviews
+tennis_elbow,Tennis Elbow,outer elbow tenderness tennis and repetitive strain injury elbow forearm,M77.10,WHO ICD-10 | NICE Guidelines | Cochrane reviews
+tennis_elbow,Tennis Elbow,patient presents with outer elbow tenderness tennis,M77.10,WHO ICD-10 | NICE Guidelines | Cochrane reviews
+tennis_elbow,Tennis Elbow,complains of outer elbow tenderness tennis,M77.10,WHO ICD-10 | NICE Guidelines | Cochrane reviews
+tennis_elbow,Tennis Elbow,reports outer elbow tenderness tennis,M77.10,WHO ICD-10 | NICE Guidelines | Cochrane reviews
+tennis_elbow,Tennis Elbow,patient presents with repetitive strain injury elbow forearm,M77.10,WHO ICD-10 | NICE Guidelines | Cochrane reviews
+tennis_elbow,Tennis Elbow,complains of repetitive strain injury elbow forearm,M77.10,WHO ICD-10 | NICE Guidelines | Cochrane reviews
+tennis_elbow,Tennis Elbow,reports repetitive strain injury elbow forearm,M77.10,WHO ICD-10 | NICE Guidelines | Cochrane reviews
+tension_headache,Tension Headache,bilateral band-like squeezing head pressure,G44.209,WHO ICD-10 | ICHD-3 | NICE CKS
+tension_headache,Tension Headache,tension headache scalp neck tightness,G44.209,WHO ICD-10 | ICHD-3 | NICE CKS
+tension_headache,Tension Headache,dull non-pulsating head pain,G44.209,WHO ICD-10 | ICHD-3 | NICE CKS
+tension_headache,Tension Headache,stress induced daily headache both sides,G44.209,WHO ICD-10 | ICHD-3 | NICE CKS
+tension_headache,Tension Headache,bilateral band-like squeezing head pressure and tension headache scalp neck tightness,G44.209,WHO ICD-10 | ICHD-3 | NICE CKS
+tension_headache,Tension Headache,bilateral band-like squeezing head pressure and dull non-pulsating head pain,G44.209,WHO ICD-10 | ICHD-3 | NICE CKS
+tension_headache,Tension Headache,bilateral band-like squeezing head pressure and stress induced daily headache both sides,G44.209,WHO ICD-10 | ICHD-3 | NICE CKS
+tension_headache,Tension Headache,patient presents with bilateral band-like squeezing head pressure,G44.209,WHO ICD-10 | ICHD-3 | NICE CKS
+tension_headache,Tension Headache,complains of bilateral band-like squeezing head pressure,G44.209,WHO ICD-10 | ICHD-3 | NICE CKS
+tension_headache,Tension Headache,reports bilateral band-like squeezing head pressure,G44.209,WHO ICD-10 | ICHD-3 | NICE CKS
+tension_headache,Tension Headache,tension headache scalp neck tightness and dull non-pulsating head pain,G44.209,WHO ICD-10 | ICHD-3 | NICE CKS
+tension_headache,Tension Headache,tension headache scalp neck tightness and stress induced daily headache both sides,G44.209,WHO ICD-10 | ICHD-3 | NICE CKS
+tension_headache,Tension Headache,patient presents with tension headache scalp neck tightness,G44.209,WHO ICD-10 | ICHD-3 | NICE CKS
+tension_headache,Tension Headache,complains of tension headache scalp neck tightness,G44.209,WHO ICD-10 | ICHD-3 | NICE CKS
+tension_headache,Tension Headache,reports tension headache scalp neck tightness,G44.209,WHO ICD-10 | ICHD-3 | NICE CKS
+tension_headache,Tension Headache,dull non-pulsating head pain and stress induced daily headache both sides,G44.209,WHO ICD-10 | ICHD-3 | NICE CKS
+tension_headache,Tension Headache,patient presents with dull non-pulsating head pain,G44.209,WHO ICD-10 | ICHD-3 | NICE CKS
+tension_headache,Tension Headache,complains of dull non-pulsating head pain,G44.209,WHO ICD-10 | ICHD-3 | NICE CKS
+tension_headache,Tension Headache,reports dull non-pulsating head pain,G44.209,WHO ICD-10 | ICHD-3 | NICE CKS
+tension_headache,Tension Headache,patient presents with stress induced daily headache both sides,G44.209,WHO ICD-10 | ICHD-3 | NICE CKS
+tension_headache,Tension Headache,complains of stress induced daily headache both sides,G44.209,WHO ICD-10 | ICHD-3 | NICE CKS
+tension_headache,Tension Headache,reports stress induced daily headache both sides,G44.209,WHO ICD-10 | ICHD-3 | NICE CKS
+normal_fever,Normal Fever,mild fever no other symptoms feeling okay,R50.9,WHO ICD-10 | AAP Guidelines
+normal_fever,Normal Fever,slightly raised temperature otherwise well,R50.9,WHO ICD-10 | AAP Guidelines
+normal_fever,Normal Fever,low grade temperature no body ache no cough,R50.9,WHO ICD-10 | AAP Guidelines
+normal_fever,Normal Fever,normal fever resolves on its own,R50.9,WHO ICD-10 | AAP Guidelines
+normal_fever,Normal Fever,mild warm body temperature no other complaints,R50.9,WHO ICD-10 | AAP Guidelines
+common_cold,Common Cold,I have cold,R69,Clinical Reference
+common_cold,Common Cold,I have a runny nose,R69,Clinical Reference
+common_cold,Common Cold,I have a blocked nose,R69,Clinical Reference
+common_cold,Common Cold,My nose is stuffy,R69,Clinical Reference
+common_cold,Common Cold,I keep sneezing,R69,Clinical Reference
+common_cold,Common Cold,I have a dry cough,R69,Clinical Reference
+common_cold,Common Cold,I have cold and cough,R69,Clinical Reference
+common_cold,Common Cold,I have cold and headache,R69,Clinical Reference
+common_cold,Common Cold,I have cold and sore throat,R69,Clinical Reference
+common_cold,Common Cold,I have cold and sneezing,R69,Clinical Reference
+common_cold,Common Cold,I have cough and sore throat,R69,Clinical Reference
+common_cold,Common Cold,I have cough and headache,R69,Clinical Reference
+common_cold,Common Cold,My throat is itchy,R69,Clinical Reference
+common_cold,Common Cold,My throat is dry,R69,Clinical Reference
+tension_headache,Tension Headache,I have headache,R69,Clinical Reference
+tension_headache,Tension Headache,I have mild headache,R69,Clinical Reference
+tension_headache,Tension Headache,My head hurts,R69,Clinical Reference
+tension_headache,Tension Headache,I have headache since morning,R69,Clinical Reference
+tension_headache,Tension Headache,I have frequent headaches,R69,Clinical Reference
+sinus_headache,Sinus Headache,I have headaches every morning,R69,Clinical Reference
+tension_headache,Tension Headache,I have headache with dizziness,R69,Clinical Reference
+tension_headache,Tension Headache,I have headache and dizziness,R69,Clinical Reference
+muscle_strain,Muscle Strain,I have muscle pain,R69,Clinical Reference
+muscle_strain,Muscle Strain,My muscles hurt,R69,Clinical Reference
+lower_back_pain,Lower Back Pain,I have back pain,R69,Clinical Reference
+lower_back_pain,Lower Back Pain,My lower back hurts,R69,Clinical Reference
+lower_back_pain,Lower Back Pain,My upper back hurts,R69,Clinical Reference
+neck_pain,Neck Pain,I have neck pain,R69,Clinical Reference
+neck_pain,Neck Pain,My neck is stiff,R69,Clinical Reference
+acid_reflux,Acid Reflux,I have chest pain,R69,Clinical Reference
+acid_reflux,Acid Reflux,My chest hurts,R69,Clinical Reference
+acid_reflux,Acid Reflux,I have chest discomfort,R69,Clinical Reference
+acid_reflux,Acid Reflux,I have chest pain and sweating,R69,Clinical Reference
+acid_reflux,Acid Reflux,I have chest pain and nausea,R69,Clinical Reference
+acid_reflux,Acid Reflux,I have chest pain and dizziness,R69,Clinical Reference
+acid_reflux,Acid Reflux,I have bloating,R69,Clinical Reference
+acid_reflux,Acid Reflux,My stomach is bloated,R69,Clinical Reference
+acid_reflux,Acid Reflux,I have gas,R69,Clinical Reference
+acid_reflux,Acid Reflux,I have indigestion,R69,Clinical Reference
+acid_reflux,Acid Reflux,I have acidity,R69,Clinical Reference
+acid_reflux,Acid Reflux,I have heartburn,R69,Clinical Reference
+constipation,Constipation,I have constipation,R69,Clinical Reference
+constipation,Constipation,I have difficulty passing stool,R69,Clinical Reference
+constipation,Constipation,I have hard stools,R69,Clinical Reference
+constipation,Constipation,I have not passed stool properly,R69,Clinical Reference
+constipation,Constipation,I have stomach pain and constipation,R69,Clinical Reference
+acid_reflux,Acid Reflux,I have stomach pain and gas,R69,Clinical Reference
+constipation,Constipation,I have constipation and bloating,R69,Clinical Reference
+constipation,Constipation,I have constipation and stomach pain,R69,Clinical Reference
+acid_reflux,Acid Reflux,"I have stomach pain, bloating, gas and indigestion",R69,Clinical Reference
+skin_allergy,Skin Allergy,I have skin rash,R69,Clinical Reference
+skin_allergy,Skin Allergy,I have a rash,R69,Clinical Reference
+skin_allergy,Skin Allergy,My skin is itchy,R69,Clinical Reference
+skin_allergy,Skin Allergy,I have itching all over my body,R69,Clinical Reference
+skin_allergy,Skin Allergy,I have red spots on my skin,R69,Clinical Reference
+skin_allergy,Skin Allergy,I have red patches on my skin,R69,Clinical Reference
+skin_allergy,Skin Allergy,I have small red bumps,R69,Clinical Reference
+skin_allergy,Skin Allergy,I have hives,R69,Clinical Reference
+skin_allergy,Skin Allergy,My skin is dry,R69,Clinical Reference
+skin_allergy,Skin Allergy,My skin is irritated,R69,Clinical Reference
+skin_allergy,Skin Allergy,I have blisters,R69,Clinical Reference
+skin_allergy,Skin Allergy,My skin is peeling,R69,Clinical Reference
+skin_allergy,Skin Allergy,I have swelling on my skin,R69,Clinical Reference
+skin_allergy,Skin Allergy,I have rash and fever,R69,Clinical Reference
+skin_allergy,Skin Allergy,I have rash and itching,R69,Clinical Reference
+skin_allergy,Skin Allergy,I have itchy skin and red rash,R69,Clinical Reference
+skin_allergy,Skin Allergy,"I have rash, itching and fever",R69,Clinical Reference
+sinusitis,Sinusitis,I have nasal congestion,R69,Clinical Reference
+sinusitis,Sinusitis,I have sinus pain,R69,Clinical Reference
+sinusitis,Sinusitis,I have pain around my nose,R69,Clinical Reference
+sinus_headache,Sinus Headache,I have pain around my forehead,R69,Clinical Reference
+sinusitis,Sinusitis,I have facial pain,R69,Clinical Reference
+sinusitis,Sinusitis,I have postnasal drip,R69,Clinical Reference
+common_cold,Common Cold,I have itchy eyes and sneezing,R69,Clinical Reference
+common_cold,Common Cold,I have runny nose and sneezing,R69,Clinical Reference
+common_cold,Common Cold,I have blocked nose and headache,R69,Clinical Reference
+sinus_headache,Sinus Headache,I have sinus pain and headache,R69,Clinical Reference
+tennis_elbow,Tennis Elbow,My elbow hurts,R69,Clinical Reference
+ankle_sprain,Ankle Sprain,My ankle hurts,R69,Clinical Reference
+plantar_fasciitis,Plantar Fasciitis,My feet hurt,R69,Clinical Reference
+muscle_strain,Muscle Strain,I have muscle cramps,R69,Clinical Reference
+muscle_strain,Muscle Strain,My muscles feel weak,R69,Clinical Reference
+muscle_strain,Muscle Strain,I have leg cramps,R69,Clinical Reference
+costochondritis,Costochondritis,localized anterior chest wall tenderness on pressing rib cartilage,M94.0,WHO ICD-10 | AAFP Guidelines
+costochondritis,Costochondritis,sharp rib cage tenderness reproduced on palpation no shortness of breath,M94.0,WHO ICD-10 | AAFP Guidelines
+costochondritis,Costochondritis,chest pain tender to touch and rib pain,M94.0,WHO ICD-10 | AAFP Guidelines
+costochondritis,Costochondritis,sharp pain in chest wall when breathing deeply,M94.0,WHO ICD-10 | AAFP Guidelines
+costochondritis,Costochondritis,sternal and rib cartilage pain tender to firm touch,M94.0,WHO ICD-10 | AAFP Guidelines
+costochondritis,Costochondritis,pain in chest and sternum tender to palpation,M94.0,WHO ICD-10 | AAFP Guidelines
+costochondritis,Costochondritis,costochondritis rib cartilage pain,M94.0,WHO ICD-10 | AAFP Guidelines
+costochondritis,Costochondritis,chest tightness and muscle soreness across chest,M94.0,WHO ICD-10 | AAFP Guidelines
+costochondritis,Costochondritis,anterior chest pain localized to rib joints,M94.0,WHO ICD-10 | AAFP Guidelines
+costochondritis,Costochondritis,stabbing chest pain worsened by movement or pressing,M94.0,WHO ICD-10 | AAFP Guidelines
+costochondritis,Costochondritis,localized rib joint tenderness without cough or shortness of breath,M94.0,WHO ICD-10 | AAFP Guidelines
+costochondritis,Costochondritis,tender sternocostal junction pain reproducible on touch,M94.0,WHO ICD-10 | AAFP Guidelines
+costochondritis,Costochondritis,severe chest discomfort and tenderness on sternum,M94.0,WHO ICD-10 | AAFP Guidelines
+costochondritis,Costochondritis,pain in chest wall and aching rib joints,M94.0,WHO ICD-10 | AAFP Guidelines
+costochondritis,Costochondritis,chest ache and body pain after physical exertion,M94.0,WHO ICD-10 | AAFP Guidelines
+costochondritis,Costochondritis,tender chest wall and upper torso body pain,M94.0,WHO ICD-10 | AAFP Guidelines
+costochondritis,Costochondritis,sharp localized chest pain worse with deep inspiration,M94.0,WHO ICD-10 | AAFP Guidelines
+costochondritis,Costochondritis,rib cage pain and chest soreness,M94.0,WHO ICD-10 | AAFP Guidelines
+costochondritis,Costochondritis,chest wall tenderness and body aching,M94.0,WHO ICD-10 | AAFP Guidelines
+costochondritis,Costochondritis,pain between ribs and sternum costochondral junction,M94.0,WHO ICD-10 | AAFP Guidelines
+costochondritis,Costochondritis,patient presents with anterior chest wall tenderness on palpating rib cartilage,M94.0,WHO ICD-10 | AAFP Guidelines
+costochondritis,Costochondritis,complains of rib cage soreness tender to touch on sternum,M94.0,WHO ICD-10 | AAFP Guidelines
+costochondritis,Costochondritis,reports tenderness in chest wall and body pain,M94.0,WHO ICD-10 | AAFP Guidelines
+costochondritis,Costochondritis,chest pain localized to breastbone and ribs,M94.0,WHO ICD-10 | AAFP Guidelines
+costochondritis,Costochondritis,stabbing pain in chest wall when coughing or twisting,M94.0,WHO ICD-10 | AAFP Guidelines
+costochondritis,Costochondritis,chest wall pain reproduced by pressing on ribs,M94.0,WHO ICD-10 | AAFP Guidelines
+costochondritis,Costochondritis,substernal chest ache and muscle soreness,M94.0,WHO ICD-10 | AAFP Guidelines
+costochondritis,Costochondritis,chest wall tenderness over ribs reproduced on movement and pressure,M94.0,WHO ICD-10 | AAFP Guidelines
+costochondritis,Costochondritis,sharp chest pain on left side tender to pressure,M94.0,WHO ICD-10 | AAFP Guidelines
+costochondritis,Costochondritis,intercostal muscle pain and chest discomfort,M94.0,WHO ICD-10 | AAFP Guidelines
+common_cold,Common Cold,mild cough,J00,WHO ICD-10 | NICE Guidelines
+common_cold,Common Cold,dry cough for two days,J00,WHO ICD-10 | NICE Guidelines
+common_cold,Common Cold,cough and runny nose,J00,WHO ICD-10 | NICE Guidelines
+common_cold,Common Cold,sneezing and runny nose,J00,WHO ICD-10 | NICE Guidelines
+common_cold,Common Cold,cold and runny nose,J00,WHO ICD-10 | NICE Guidelines
+common_cold,Common Cold,sore throat and mild cough,J00,WHO ICD-10 | NICE Guidelines
+common_cold,Common Cold,mild cough and throat irritation,J00,WHO ICD-10 | NICE Guidelines
+common_cold,Common Cold,dry cough and blocked nose,J00,WHO ICD-10 | NICE Guidelines
+common_cold,Common Cold,sneezing and mild headache,J00,WHO ICD-10 | NICE Guidelines
+common_cold,Common Cold,nasal congestion and runny nose,J00,WHO ICD-10 | NICE Guidelines
+common_cold,Common Cold,mild cough without breathlessness,J00,WHO ICD-10 | NICE Guidelines
+common_cold,Common Cold,scratchy throat and coughing,J00,WHO ICD-10 | NICE Guidelines
+common_cold,Common Cold,runny nose and sneezing for 2 days,J00,WHO ICD-10 | NICE Guidelines
+common_cold,Common Cold,dry cough without fever or shortness of breath,J00,WHO ICD-10 | NICE Guidelines
+acid_reflux,Acid Reflux,acid regurgitation and retrosternal burning after heavy meal,K21.9,WHO ICD-11 | ACG Guidelines | openFDA / RxNorm | NHP India
+acid_reflux,Acid Reflux,burning sensation in chest after eating worse lying flat,K21.9,WHO ICD-11 | ACG Guidelines | openFDA / RxNorm | NHP India
+acid_reflux,Acid Reflux,sour fluid rising in throat persistent heartburn,K21.9,WHO ICD-11 | ACG Guidelines | openFDA / RxNorm | NHP India
+acid_reflux,Acid Reflux,acid reflux heartburn epigastric burning water brash,K21.9,WHO ICD-11 | ACG Guidelines | openFDA / RxNorm | NHP India
+acid_reflux,Acid Reflux,chest burning without radiation to arm worse after spicy food,K21.9,WHO ICD-11 | ACG Guidelines | openFDA / RxNorm | NHP India
+acid_reflux,Acid Reflux,dyspepsia acid reflux belching throat irritation,K21.9,WHO ICD-11 | ACG Guidelines | openFDA / RxNorm | NHP India
+acid_reflux,Acid Reflux,postprandial heartburn sour taste globus sensation,K21.9,WHO ICD-11 | ACG Guidelines | openFDA / RxNorm | NHP India
+acid_reflux,Acid Reflux,substernal burning relieved by antacids nocturnal reflux,K21.9,WHO ICD-11 | ACG Guidelines | openFDA / RxNorm | NHP India
+acid_reflux,Acid Reflux,regurgitation of stomach acid heartburn chronic cough,K21.9,WHO ICD-11 | ACG Guidelines | openFDA / RxNorm | NHP India
+acid_reflux,Acid Reflux,acid taste in mouth retrosternal burning chest discomfort,K21.9,WHO ICD-11 | ACG Guidelines | openFDA / RxNorm | NHP India
+ankle_sprain,Ankle Sprain,twisted ankle sudden swelling acute pain inability to walk,S93.40,WHO ICD-11 | NICE Guidelines | AAOS | UCI Sports Medicine
+ankle_sprain,Ankle Sprain,lateral ankle pain swelling bruising after stepping awkwardly,S93.40,WHO ICD-11 | NICE Guidelines | AAOS | UCI Sports Medicine
+ankle_sprain,Ankle Sprain,painful swollen ankle following inversion injury tenderness over lateral ligament,S93.40,WHO ICD-11 | NICE Guidelines | AAOS | UCI Sports Medicine
+ankle_sprain,Ankle Sprain,ankle edema ecchymosis severe pain with weight bearing,S93.40,WHO ICD-11 | NICE Guidelines | AAOS | UCI Sports Medicine
+ankle_sprain,Ankle Sprain,acute ankle sprain tenderness over anterior talofibular ligament,S93.40,WHO ICD-11 | NICE Guidelines | AAOS | UCI Sports Medicine
+ankle_sprain,Ankle Sprain,rolling ankle sudden sharp pain immediate swelling bruising,S93.40,WHO ICD-11 | NICE Guidelines | AAOS | UCI Sports Medicine
+ankle_sprain,Ankle Sprain,inability to bear weight on twisted ankle swelling tenderness,S93.40,WHO ICD-11 | NICE Guidelines | AAOS | UCI Sports Medicine
+ankle_sprain,Ankle Sprain,soft tissue injury ankle swelling localized tenderness,S93.40,WHO ICD-11 | NICE Guidelines | AAOS | UCI Sports Medicine
+ankle_sprain,Ankle Sprain,ankle pain after running sudden twist swelling,S93.40,WHO ICD-11 | NICE Guidelines | AAOS | UCI Sports Medicine
+ankle_sprain,Ankle Sprain,severe ankle tenderness bruising limited range of motion,S93.40,WHO ICD-11 | NICE Guidelines | AAOS | UCI Sports Medicine
+common_cold,Common Cold,runny nose frequent sneezing scratchy sore throat mild congestion,J00,WHO ICD-11 | CDC | NICE Guidelines | NHP India
+common_cold,Common Cold,rhinorrhea nasal stuffiness mild tiredness sneezing clear discharge,J00,WHO ICD-11 | CDC | NICE Guidelines | NHP India
+common_cold,Common Cold,upper respiratory cold symptoms sore throat sniffling low fever,J00,WHO ICD-11 | CDC | NICE Guidelines | NHP India
+common_cold,Common Cold,nasal obstruction runny nose mild headache sneezing watery eyes,J00,WHO ICD-11 | CDC | NICE Guidelines | NHP India
+common_cold,Common Cold,scratchy throat clear nasal discharge sneezing malaise,J00,WHO ICD-11 | CDC | NICE Guidelines | NHP India
+common_cold,Common Cold,head cold blocked nose sneezing mild dry cough fatigue,J00,WHO ICD-11 | CDC | NICE Guidelines | NHP India
+common_cold,Common Cold,runny nose congested sinuses sneezing mild throat irritation,J00,WHO ICD-11 | CDC | NICE Guidelines | NHP India
+common_cold,Common Cold,acute viral rhinitis sneezing runny nose mild body aches,J00,WHO ICD-11 | CDC | NICE Guidelines | NHP India
+common_cold,Common Cold,nasal dripping sneezing itchy throat mild lethargy,J00,WHO ICD-11 | CDC | NICE Guidelines | NHP India
+common_cold,Common Cold,congested nostrils runny nose occasional sneeze scratchy throat,J00,WHO ICD-11 | CDC | NICE Guidelines | NHP India
+constipation,Constipation,hard dry stools straining during defecation bowel movement every 4 days,K59.00,WHO ICD-11 | AGA Guidelines | NHP India | openFDA
+constipation,Constipation,chronic constipation abdominal bloating difficulty passing stool,K59.00,WHO ICD-11 | AGA Guidelines | NHP India | openFDA
+constipation,Constipation,infrequent bowel movements painful defecation sensation of blockage,K59.00,WHO ICD-11 | AGA Guidelines | NHP India | openFDA
+constipation,Constipation,straining at stool lumpy hard bowel movements lower abdominal discomfort,K59.00,WHO ICD-11 | AGA Guidelines | NHP India | openFDA
+constipation,Constipation,less than three bowel movements per week fullness bloating,K59.00,WHO ICD-11 | AGA Guidelines | NHP India | openFDA
+constipation,Constipation,hard pellet-like stools tenesmus abdominal distension,K59.00,WHO ICD-11 | AGA Guidelines | NHP India | openFDA
+constipation,Constipation,severe straining hard stool incomplete evacuation bloating,K59.00,WHO ICD-11 | AGA Guidelines | NHP India | openFDA
+constipation,Constipation,constipation sensation of rectal fullness sluggish bowels,K59.00,WHO ICD-11 | AGA Guidelines | NHP India | openFDA
+constipation,Constipation,infrequent hard stools cramps abdominal heaviness,K59.00,WHO ICD-11 | AGA Guidelines | NHP India | openFDA
+constipation,Constipation,difficulty emptying bowels hard dry stool abdominal tightness,K59.00,WHO ICD-11 | AGA Guidelines | NHP India | openFDA
+costochondritis,Costochondritis,localized sharp chest wall pain tender when pressing on rib cartilage,M94.0,WHO ICD-11 | AAFP Guidelines | Mayo Clinic Guidelines
+costochondritis,Costochondritis,anterior chest pain worsened by deep inhalation and torso twisting tenderness to touch,M94.0,WHO ICD-11 | AAFP Guidelines | Mayo Clinic Guidelines
+costochondritis,Costochondritis,sharp aching pain at sternum rib junction reproducible on palpation,M94.0,WHO ICD-11 | AAFP Guidelines | Mayo Clinic Guidelines
+costochondritis,Costochondritis,costochondral tenderness sharp chest discomfort worse on coughing,M94.0,WHO ICD-11 | AAFP Guidelines | Mayo Clinic Guidelines
+costochondritis,Costochondritis,chest wall pain tenderness over costosternal joints no arm radiation,M94.0,WHO ICD-11 | AAFP Guidelines | Mayo Clinic Guidelines
+costochondritis,Costochondritis,stabbing chest pain localized over left ribs tender to direct pressure,M94.0,WHO ICD-11 | AAFP Guidelines | Mayo Clinic Guidelines
+costochondritis,Costochondritis,rib cage soreness sharp pain when taking deep breaths tender chest bone,M94.0,WHO ICD-11 | AAFP Guidelines | Mayo Clinic Guidelines
+costochondritis,Costochondritis,musculoskeletal chest wall pain reproducible on cartilage palpation,M94.0,WHO ICD-11 | AAFP Guidelines | Mayo Clinic Guidelines
+costochondritis,Costochondritis,sharp focal chest pain exacerbated by arm movement and pressure on sternum,M94.0,WHO ICD-11 | AAFP Guidelines | Mayo Clinic Guidelines
+costochondritis,Costochondritis,anterior chest tenderness rib cartilage inflammation sharp pain,M94.0,WHO ICD-11 | AAFP Guidelines | Mayo Clinic Guidelines
+lower_back_pain,Lower Back Pain,dull aching lower back pain muscle spasms stiffness aggravated by bending,M54.50,WHO ICD-11 | NICE Guidelines | ACP Guidelines | NHP India
+lower_back_pain,Lower Back Pain,lumbar strain stiffness difficulty standing up straight after heavy lifting,M54.50,WHO ICD-11 | NICE Guidelines | ACP Guidelines | NHP India
+lower_back_pain,Lower Back Pain,acute lower back ache muscle tightness localized lumbosacral discomfort,M54.50,WHO ICD-11 | NICE Guidelines | ACP Guidelines | NHP India
+lower_back_pain,Lower Back Pain,lumbago pain worsening with prolonged sitting or forward flexion stiffness,M54.50,WHO ICD-11 | NICE Guidelines | ACP Guidelines | NHP India
+lower_back_pain,Lower Back Pain,lower back soreness muscle tension restricted movement no leg weakness,M54.50,WHO ICD-11 | NICE Guidelines | ACP Guidelines | NHP India
+lower_back_pain,Lower Back Pain,lumbar muscle spasm aching lower spine stiffness upon waking,M54.50,WHO ICD-11 | NICE Guidelines | ACP Guidelines | NHP India
+lower_back_pain,Lower Back Pain,back pain in lumbar region worse with heavy lifting muscle stiffness,M54.50,WHO ICD-11 | NICE Guidelines | ACP Guidelines | NHP India
+lower_back_pain,Lower Back Pain,mechanical lower back pain aching stiffness eased by lying down,M54.50,WHO ICD-11 | NICE Guidelines | ACP Guidelines | NHP India
+lower_back_pain,Lower Back Pain,lumbosacral pain muscular tightness difficulty bending forward,M54.50,WHO ICD-11 | NICE Guidelines | ACP Guidelines | NHP India
+lower_back_pain,Lower Back Pain,lower back ache tightness in lumbar muscles restricted movement,M54.50,WHO ICD-11 | NICE Guidelines | ACP Guidelines | NHP India
+muscle_strain,Muscle Strain,sharp muscle soreness following heavy workout localized pain on movement stiffness,M62.838,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+muscle_strain,Muscle Strain,pulled muscle tenderness swelling pain when contracting muscle overexertion,M62.838,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+muscle_strain,Muscle Strain,acute muscle strain stiffness cramp localized ache after lifting weights,M62.838,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+muscle_strain,Muscle Strain,muscle tear sensation localized tenderness stiffness reduced mobility,M62.838,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+muscle_strain,Muscle Strain,strained muscle acute pain with movement localized soreness fatigue,M62.838,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+muscle_strain,Muscle Strain,post-workout muscle strain soreness tenderness stiffness spasm,M62.838,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+muscle_strain,Muscle Strain,muscle pull sharp localized ache swelling discomfort with contraction,M62.838,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+muscle_strain,Muscle Strain,painful muscle stiffness tender to touch following strenuous activity,M62.838,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+muscle_strain,Muscle Strain,acute muscular pain soreness swelling after sudden physical exertion,M62.838,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+muscle_strain,Muscle Strain,muscle strain tenderness localized stiffness pain with movement,M62.838,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+neck_pain,Neck Pain,stiff neck pain difficulty turning head cervical muscle spasm trapezius tightness,M54.2,WHO ICD-11 | NICE Guidelines | AAOS
+neck_pain,Neck Pain,cervical spine pain stiffness after sleeping awkwardly limited rotation,M54.2,WHO ICD-11 | NICE Guidelines | AAOS
+neck_pain,Neck Pain,neck muscle stiffness aching radiating to upper shoulders tension headache,M54.2,WHO ICD-11 | NICE Guidelines | AAOS
+neck_pain,Neck Pain,acute torticollis stiff painful neck restricted cervical range of motion,M54.2,WHO ICD-11 | NICE Guidelines | AAOS
+neck_pain,Neck Pain,neck soreness muscle tightness pain looking down or turning head,M54.2,WHO ICD-11 | NICE Guidelines | AAOS
+neck_pain,Neck Pain,cervical muscle ache stiffness poor posture computer work neck pain,M54.2,WHO ICD-11 | NICE Guidelines | AAOS
+neck_pain,Neck Pain,stiff painful neck limited movement trapezius soreness muscle knot,M54.2,WHO ICD-11 | NICE Guidelines | AAOS
+neck_pain,Neck Pain,neck pain cervical tension restricted rotation headache base of skull,M54.2,WHO ICD-11 | NICE Guidelines | AAOS
+neck_pain,Neck Pain,aching neck stiffness pain moving head tenderness in cervical muscles,M54.2,WHO ICD-11 | NICE Guidelines | AAOS
+neck_pain,Neck Pain,neck muscle spasm stiffness difficulty rotating neck shoulder ache,M54.2,WHO ICD-11 | NICE Guidelines | AAOS
+normal_fever,Normal Fever,mild elevated body temperature feeling warm slight fatigue mild headache,R50.9,WHO ICD-11 | NICE Guidelines | NHP India | openFDA
+normal_fever,Normal Fever,low grade fever body warmth mild malaise responding to paracetamol,R50.9,WHO ICD-11 | NICE Guidelines | NHP India | openFDA
+normal_fever,Normal Fever,isolated mild fever feeling hot tiredness without rash or breathing issue,R50.9,WHO ICD-11 | NICE Guidelines | NHP India | openFDA
+normal_fever,Normal Fever,slight temperature elevation feeling warm mild weakness no severe pain,R50.9,WHO ICD-11 | NICE Guidelines | NHP India | openFDA
+normal_fever,Normal Fever,mild feverish feeling warmth slight headache generalized tiredness,R50.9,WHO ICD-11 | NICE Guidelines | NHP India | openFDA
+normal_fever,Normal Fever,simple mild fever warm forehead tiredness relieved by rest,R50.9,WHO ICD-11 | NICE Guidelines | NHP India | openFDA
+normal_fever,Normal Fever,mild temperature spike feeling slightly feverish mild body warmth,R50.9,WHO ICD-11 | NICE Guidelines | NHP India | openFDA
+normal_fever,Normal Fever,mild isolated fever warmth tiredness good appetite no red flags,R50.9,WHO ICD-11 | NICE Guidelines | NHP India | openFDA
+normal_fever,Normal Fever,low grade temperature feeling warm fatigue no localizing signs,R50.9,WHO ICD-11 | NICE Guidelines | NHP India | openFDA
+normal_fever,Normal Fever,mild fever body warmth minor headache fatigue,R50.9,WHO ICD-11 | NICE Guidelines | NHP India | openFDA
+plantar_fasciitis,Plantar Fasciitis,sharp stabbing heel pain with first morning steps tenderness bottom of foot,M72.2,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+plantar_fasciitis,Plantar Fasciitis,inferior heel pain severe with first few steps out of bed easing with movement,M72.2,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+plantar_fasciitis,Plantar Fasciitis,plantar fasciitis heel tenderness arch pain after prolonged standing or running,M72.2,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+plantar_fasciitis,Plantar Fasciitis,stabbing pain in heel on waking stiffness bottom of foot arch soreness,M72.2,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+plantar_fasciitis,Plantar Fasciitis,heel pain upon taking first steps in morning focal tenderness at medial calcaneal tuberosity,M72.2,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+plantar_fasciitis,Plantar Fasciitis,sharp pain in sole of foot near heel worse in morning after rest,M72.2,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+plantar_fasciitis,Plantar Fasciitis,plantar heel pain throbbing after standing for hours morning stiffness,M72.2,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+plantar_fasciitis,Plantar Fasciitis,first step morning heel pain sharp tenderness under calcaneus,M72.2,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+plantar_fasciitis,Plantar Fasciitis,stabbing heel discomfort arch tension pain easing after walking,M72.2,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+plantar_fasciitis,Plantar Fasciitis,plantar fasciitis symptoms sharp heel pain morning stiffness,M72.2,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+sinus_headache,Sinus Headache,dull throbbing headache over forehead and cheekbones worse when bending forward nasal congestion,G44.841,WHO ICD-11 | AAO-HNS | ICHD-3 | openFDA
+sinus_headache,Sinus Headache,facial sinus pressure ache behind eyes and bridge of nose congested nasal passages,G44.841,WHO ICD-11 | AAO-HNS | ICHD-3 | openFDA
+sinus_headache,Sinus Headache,sinus headache frontal fullness facial tenderness thick nasal mucus,G44.841,WHO ICD-11 | AAO-HNS | ICHD-3 | openFDA
+sinus_headache,Sinus Headache,pressure sensation across cheeks and forehead headache worsened by bending down,G44.841,WHO ICD-11 | AAO-HNS | ICHD-3 | openFDA
+sinus_headache,Sinus Headache,frontal sinus pain facial heaviness nasal blockage throbbing pressure,G44.841,WHO ICD-11 | AAO-HNS | ICHD-3 | openFDA
+sinus_headache,Sinus Headache,sinus pressure headache tender cheekbones nasal stuffiness pain over eyebrows,G44.841,WHO ICD-11 | AAO-HNS | ICHD-3 | openFDA
+sinus_headache,Sinus Headache,facial pain pressure forehead ache congested sinuses bending forward hurts,G44.841,WHO ICD-11 | AAO-HNS | ICHD-3 | openFDA
+sinus_headache,Sinus Headache,sinus related headache tenderness over maxillary frontal sinuses nasal drip,G44.841,WHO ICD-11 | AAO-HNS | ICHD-3 | openFDA
+sinus_headache,Sinus Headache,headache in forehead and under eyes facial pressure congestion,G44.841,WHO ICD-11 | AAO-HNS | ICHD-3 | openFDA
+sinus_headache,Sinus Headache,throbbing sinus pressure across cheeks forehead blockage,G44.841,WHO ICD-11 | AAO-HNS | ICHD-3 | openFDA
+sinusitis,Sinusitis,thick yellow-green nasal discharge facial pain over sinuses nasal congestion reduced smell,J01.90,WHO ICD-11 | AAO-HNS | ICMR Guidelines | openFDA / RxNorm
+sinusitis,Sinusitis,acute rhinosinusitis facial pressure post-nasal drip cough fever toothache over upper jaw,J01.90,WHO ICD-11 | AAO-HNS | ICMR Guidelines | openFDA / RxNorm
+sinusitis,Sinusitis,sinus infection blocked nose discolored discharge throbbing facial tenderness,J01.90,WHO ICD-11 | AAO-HNS | ICMR Guidelines | openFDA / RxNorm
+sinusitis,Sinusitis,purulent rhinorrhea facial fullness congestion headache post-nasal mucus,J01.90,WHO ICD-11 | AAO-HNS | ICMR Guidelines | openFDA / RxNorm
+sinusitis,Sinusitis,sinusitis symptoms thick discolored mucus facial aching pressure behind eyes,J01.90,WHO ICD-11 | AAO-HNS | ICMR Guidelines | openFDA / RxNorm
+sinusitis,Sinusitis,blocked nasal passages greenish discharge facial pressure maxillary sinus tenderness,J01.90,WHO ICD-11 | AAO-HNS | ICMR Guidelines | openFDA / RxNorm
+sinusitis,Sinusitis,acute sinusitis throbbing facial pain yellow nasal mucus impaired smell,J01.90,WHO ICD-11 | AAO-HNS | ICMR Guidelines | openFDA / RxNorm
+sinusitis,Sinusitis,sinus congestion discolored nasal drainage facial heaviness fever,J01.90,WHO ICD-11 | AAO-HNS | ICMR Guidelines | openFDA / RxNorm
+sinusitis,Sinusitis,nasal obstruction thick purulent mucus tenderness over cheekbones,J01.90,WHO ICD-11 | AAO-HNS | ICMR Guidelines | openFDA / RxNorm
+sinusitis,Sinusitis,sinus infection post-nasal drip facial pain greenish nasal discharge,J01.90,WHO ICD-11 | AAO-HNS | ICMR Guidelines | openFDA / RxNorm
+skin_allergy,Skin Allergy,intense itching raised red wheals hives allergic skin rash swelling,L27.2 / L50.9,WHO ICD-11 | EAACI Guidelines | openFDA / RxNorm | NHP India
+skin_allergy,Skin Allergy,urticaria erythematous itchy welts spreading across body allergic reaction,L27.2 / L50.9,WHO ICD-11 | EAACI Guidelines | openFDA / RxNorm | NHP India
+skin_allergy,Skin Allergy,allergic dermatitis itchy red patches skin irritation wheals hives,L27.2 / L50.9,WHO ICD-11 | EAACI Guidelines | openFDA / RxNorm | NHP India
+skin_allergy,Skin Allergy,pruritic rash red hives burning sensation sudden onset after allergen contact,L27.2 / L50.9,WHO ICD-11 | EAACI Guidelines | openFDA / RxNorm | NHP India
+skin_allergy,Skin Allergy,skin allergy erythematous papules intense itching raised wheals,L27.2 / L50.9,WHO ICD-11 | EAACI Guidelines | openFDA / RxNorm | NHP India
+skin_allergy,Skin Allergy,acute urticaria itchy hives red skin welts swelling on contact,L27.2 / L50.9,WHO ICD-11 | EAACI Guidelines | openFDA / RxNorm | NHP India
+skin_allergy,Skin Allergy,itchy red rash raised welts allergic reaction across arms and torso,L27.2 / L50.9,WHO ICD-11 | EAACI Guidelines | openFDA / RxNorm | NHP India
+skin_allergy,Skin Allergy,allergic skin reaction pruritus widespread erythema raised wheals,L27.2 / L50.9,WHO ICD-11 | EAACI Guidelines | openFDA / RxNorm | NHP India
+skin_allergy,Skin Allergy,intense skin itching red blotches hives swelling burning sensation,L27.2 / L50.9,WHO ICD-11 | EAACI Guidelines | openFDA / RxNorm | NHP India
+skin_allergy,Skin Allergy,allergic dermatitis pruritic wheals red patches itchy skin,L27.2 / L50.9,WHO ICD-11 | EAACI Guidelines | openFDA / RxNorm | NHP India
+tennis_elbow,Tennis Elbow,sharp pain on outside of elbow tenderness over lateral epicondyle weak grip gripping hurts,M77.10,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+tennis_elbow,Tennis Elbow,lateral epicondylitis elbow pain with wrist extension and holding coffee cup,M77.10,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+tennis_elbow,Tennis Elbow,tennis elbow outer elbow aching tenderness weak forearm strength,M77.10,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+tennis_elbow,Tennis Elbow,painful lateral elbow joint pain when shaking hands or turning door knob,M77.10,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+tennis_elbow,Tennis Elbow,tenderness over lateral humerus epicondyle pain with resisted wrist extension,M77.10,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+tennis_elbow,Tennis Elbow,elbow pain on outer side forearm muscle ache weak grip tenderness,M77.10,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+tennis_elbow,Tennis Elbow,lateral epicondyle soreness pain with gripping objects stiffness,M77.10,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+tennis_elbow,Tennis Elbow,tennis elbow symptoms burning ache outside elbow weak wrist extension,M77.10,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+tennis_elbow,Tennis Elbow,outer elbow pain tenderness when pressing bone pain lifting objects,M77.10,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+tennis_elbow,Tennis Elbow,elbow joint soreness on lateral side gripping pain weakness,M77.10,WHO ICD-11 | AAOS Guidelines | NICE Guidelines
+tension_headache,Tension Headache,dull steady band-like tightness around forehead and scalp bilateral head pressure mild neck stiffness,G44.209,WHO ICD-11 | ICHD-3 | openFDA / RxNorm
+tension_headache,Tension Headache,tension headache pressing tight sensation around temples no nausea no vomiting,G44.209,WHO ICD-11 | ICHD-3 | openFDA / RxNorm
+tension_headache,Tension Headache,bilateral non-pulsating head ache constant vice-like pressure across forehead,G44.209,WHO ICD-11 | ICHD-3 | openFDA / RxNorm
+tension_headache,Tension Headache,mild to moderate dull head pressure tightening sensation across forehead and neck,G44.209,WHO ICD-11 | ICHD-3 | openFDA / RxNorm
+tension_headache,Tension Headache,band around head sensation scalp tenderness neck and shoulder tension,G44.209,WHO ICD-11 | ICHD-3 | openFDA / RxNorm
+tension_headache,Tension Headache,tension-type headache bilateral pressing pain stress-induced head fullness,G44.209,WHO ICD-11 | ICHD-3 | openFDA / RxNorm
+tension_headache,Tension Headache,dull constant head pressure tightness across eyebrows and occiput,G44.209,WHO ICD-11 | ICHD-3 | openFDA / RxNorm
+tension_headache,Tension Headache,pressing bilateral headache band-like tightening mild scalp soreness,G44.209,WHO ICD-11 | ICHD-3 | openFDA / RxNorm
+tension_headache,Tension Headache,tension headache dull non-throbbing pressure forehead tightness,G44.209,WHO ICD-11 | ICHD-3 | openFDA / RxNorm
+tension_headache,Tension Headache,tight band around head aching temples and neck muscle tension,G44.209,WHO ICD-11 | ICHD-3 | openFDA / RxNorm
+muscle_strain,Muscle Strain,severe muscle soreness and stiffness after heavy gym workout,M62.6,AAFP Guidelines
+muscle_strain,Muscle Strain,generalized body pain and muscle ache after lifting boxes without fever,M62.6,AAFP Guidelines
+muscle_strain,Muscle Strain,sore body and aching limbs after running marathon no fever,M62.6,AAFP Guidelines
+muscle_strain,Muscle Strain,muscle soreness joint aches stiffness physical fatigue after exercise,M62.6,AAFP Guidelines
+neck_pain,Neck Pain,acute neck and shoulder soreness after prolonged awkward posture,M54.2,AAFP Guidelines
+lower_back_pain,Lower Back Pain,low back stiffness and aching after gardening without numbness,M54.5,NICE NG59
+superficial_thermal_burn,Superficial Thermal Burn,i was playing with fire and i accidentally burnt my fingers,T30.1,WHO ICD-10 | ABA Guidelines | British Burn Association
+superficial_thermal_burn,Superficial Thermal Burn,burnt my fingers with fire flame hot redness pain,T30.1,WHO ICD-10 | ABA Guidelines | British Burn Association
+superficial_thermal_burn,Superficial Thermal Burn,accidentally burnt my hand with boiling water scald,T30.1,WHO ICD-10 | ABA Guidelines | British Burn Association
+superficial_thermal_burn,Superficial Thermal Burn,burnt fingers touching hot stove flame blister,T30.1,WHO ICD-10 | ABA Guidelines | British Burn Association
+superficial_thermal_burn,Superficial Thermal Burn,hot oil splash burn on hand skin redness pain,T30.1,WHO ICD-10 | ABA Guidelines | British Burn Association
+superficial_thermal_burn,Superficial Thermal Burn,playing with fire flame burnt thumb and finger,T30.1,WHO ICD-10 | ABA Guidelines | British Burn Association
+superficial_thermal_burn,Superficial Thermal Burn,scalded hand with boiling tea hot water burn,T30.1,WHO ICD-10 | ABA Guidelines | British Burn Association
+superficial_thermal_burn,Superficial Thermal Burn,burnt fingers accidentally touching hot iron,T30.1,WHO ICD-10 | ABA Guidelines | British Burn Association
+superficial_thermal_burn,Superficial Thermal Burn,thermal burn on finger with small fluid blister,T30.1,WHO ICD-10 | ABA Guidelines | British Burn Association
+superficial_thermal_burn,Superficial Thermal Burn,burned hand touching hot frying pan redness and stinging,T30.1,WHO ICD-10 | ABA Guidelines | British Burn Association
+superficial_thermal_burn,Superficial Thermal Burn,fire burn injury on fingers painful red skin,T30.1,WHO ICD-10 | ABA Guidelines | British Burn Association
+superficial_thermal_burn,Superficial Thermal Burn,accidental thermal burn from lighter flame on hand,T30.1,WHO ICD-10 | ABA Guidelines | British Burn Association
+superficial_thermal_burn,Superficial Thermal Burn,superficial thermal burn with redness and blister on finger,T30.1,WHO ICD-10 | ABA Guidelines | British Burn Association
+superficial_thermal_burn,Superficial Thermal Burn,scald burn from boiling soup splash on forearm,T30.1,WHO ICD-10 | ABA Guidelines | British Burn Association
+superficial_thermal_burn,Superficial Thermal Burn,burnt my fingers with hot vessel in kitchen,T30.1,WHO ICD-10 | ABA Guidelines | British Burn Association
+superficial_thermal_burn,Superficial Thermal Burn,accidentally touched hot silencer exhaust burned leg,T30.1,WHO ICD-10 | ABA Guidelines | British Burn Association
+superficial_thermal_burn,Superficial Thermal Burn,steam burn on hand while opening pressure cooker,T30.1,WHO ICD-10 | ABA Guidelines | British Burn Association
+superficial_thermal_burn,Superficial Thermal Burn,mild second degree burn with intact blister on palm,T30.1,WHO ICD-10 | ABA Guidelines | British Burn Association
+superficial_thermal_burn,Superficial Thermal Burn,fire flame burn on skin acute stinging redness,T30.1,WHO ICD-10 | ABA Guidelines | British Burn Association
+superficial_thermal_burn,Superficial Thermal Burn,burnt my fingers fire flame red tender skin,T30.1,WHO ICD-10 | ABA Guidelines | British Burn Association

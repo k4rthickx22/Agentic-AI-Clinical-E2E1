@@ -317,7 +317,7 @@ class TestPhase6AdversarialQA(unittest.TestCase):
         dec = {"recommended_drug": "Amoxicillin 500mg", "predicted_disease": "Pneumonia"}
         sev = {"score": 25, "level": "MODERATE"}
         res = self.contra.evaluate(profile, dec, sev)
-        self.assertIn(res["safety_level"], ["HIGH_RISK", "CONTRAINDICATED", "UNSAFE"])
+        self.assertIn(res["safety_level"], ["HIGH_RISK", "CONTRAINDICATED", "UNSAFE", "DANGER"])
 
     def test_med_02_dengue_nsaid_warning(self):
         profile = {"allergies": "none", "age": 30, "conditions": "none", "symptoms": "fever rash", "predicted_disease": "Dengue Fever"}

@@ -221,6 +221,71 @@ class QuestionAgent:
             "Does the pain shoot or radiate from your lower back down your buttock and leg to your foot?",
             "Do you feel numbness, tingling ('pins and needles'), or weakness in your leg/foot?",
             "Does sitting for long periods or coughing worsen the shooting leg pain?"
+        ],
+        "Toothache / Dental Pulpitis": [
+            "Is the tooth pain throbbing or triggered by hot, cold, or sweet foods and drinks?",
+            "Do you see any visible cavity, tooth crack, or gum swelling near the painful tooth?",
+            "Are you experiencing any facial swelling, fever, or difficulty swallowing or opening your mouth?"
+        ],
+        "Temporomandibular Joint (TMJ) Dysfunction": [
+            "Does your jaw pop, click, or feel locked when chewing, speaking, or yawning?",
+            "Do you catch yourself clenching your jaw or grinding your teeth during sleep or stress?",
+            "Is the soreness focused right in front of your ear or extending down the side of your face?"
+        ],
+        "Trigeminal Neuralgia": [
+            "Does the pain feel like sudden, brief electric shocks or lightning bolts across your cheek, jaw, or eye?",
+            "Is the pain triggered by gentle facial touch, shaving, brushing teeth, eating, or cold wind?",
+            "Are there periods of complete pain-free relief between the shock episodes?"
+        ],
+        "Shin Splints": [
+            "Is the ache situated along the inner or front edge of your shin bone after running or high-impact exercise?",
+            "Does the pain ease during rest and worsen when initiating physical activity?",
+            "Is there any localized point tenderness or swelling along the bone?"
+        ],
+        "Calf Muscle Cramp": [
+            "Did your calf muscle suddenly seize or lock into an intense, painful contraction?",
+            "Did the cramp occur during the night in bed, after heavy exertion, or with dehydration?",
+            "Does gently pulling your toes upward toward your knee help relieve the tightening?"
+        ],
+        "Achilles Tendinitis": [
+            "Is the pain and stiffness located directly behind the ankle at the back of your heel?",
+            "Is the discomfort worst during your first steps out of bed in the morning?",
+            "Did you hear any sudden loud pop or feel like you were kicked in the back of the leg?"
+        ],
+        "Rotator Cuff Tendinitis": [
+            "Does the shoulder ache or catch when reaching overhead, behind your back, or lifting your arm?",
+            "Does the pain keep you awake at night when lying on that shoulder?",
+            "Can you confirm you have no chest pressure, shortness of breath, or numbness down your arm?"
+        ],
+        "Tennis Elbow": [
+            "Is the tenderness located on the outer bony bump of your elbow?",
+            "Does lifting, gripping a cup, turning a doorknob, or typing aggravate the ache?",
+            "Have you noticed any weakness when squeezing objects?"
+        ],
+        "De Quervain Tenosynovitis": [
+            "Is the pain located on the thumb side of your wrist when pinching, grasping, or texting?",
+            "Does making a fist over your thumb and bending the wrist downward produce sharp pain?",
+            "Is there mild swelling or a tender bump near the base of your thumb?"
+        ],
+        "Dysmenorrhea": [
+            "Does the cramping lower abdominal or pelvic pain coincide with your monthly period?",
+            "Does applying warmth (heating pad) or taking ibuprofen provide noticeable relief?",
+            "Are you experiencing any severe dizziness, fainting, or unusually heavy clotting?"
+        ],
+        "Peripheral Neuropathy": [
+            "Does the burning, tingling, or pins and needles sensation affect both feet in a stocking-like pattern?",
+            "Do your feet feel abnormally numb, sensitive to bedsheets, or like you are walking on pebbles?",
+            "Do you have a history of diabetes, thyroid conditions, or vitamin deficiencies?"
+        ],
+        "Fibromyalgia": [
+            "Has the dull aching pain been present continuously across both upper and lower body for > 3 months?",
+            "Do you wake up feeling unrefreshed, fatigued, or with mental brain fog despite sleeping?",
+            "Are there sensitive tender points across your neck, shoulders, hips, and knees?"
+        ],
+        "Superficial Thermal Burn": [
+            "Did the burn injury occur from direct flame/fire, hot liquid splash (scald), or contact with a hot object/surface?",
+            "Have you already irrigated the burned skin under cool running tap water for 10 to 20 minutes?",
+            "Are there large fluid-filled blisters, or does the skin appear charred, waxy white, or feel numb and painless?"
         ]
     }
 
@@ -233,47 +298,75 @@ class QuestionAgent:
     def generate_questions(self, symptoms_text: str, disease_probs: List[Dict[str, Any]]) -> List[str]:
         st = str(symptoms_text).lower()
 
-        # 1. Isolated Blood Pressure Reading
+        # 1. Thermal Burns & Scalds (highest priority for acute trauma)
+        if any(w in st for w in ["burn", "burnt", "burned", "fire", "flame", "scald", "scalded", "boiling water", "hot oil", "hot pan", "hot stove", "தீக்காயம்", "जल गया"]):
+            return self.DISEASE_QUESTIONS["Superficial Thermal Burn"]
+
+        # 2. Isolated Blood Pressure Reading
         if "bp" in st or "blood pressure" in st or ("140" in st and "90" in st) or "/90" in st or "/80" in st or "/100" in st:
             return self.SYMPTOM_SPECIFIC_QUESTIONS["blood_pressure"]
 
-        # 2. Subjective Heat / Feeling Hot without measured fever
+        # 3. Specific Orofacial, Dental, and Anatomical Pain Taxonomy
+        if any(w in st for w in ["tooth", "teeth", "toothache", "gums", "dental"]):
+            return self.DISEASE_QUESTIONS["Toothache / Dental Pulpitis"]
+        if ("electric shock" in st or "electric-shock" in st or "stabbing facial" in st) and any(w in st for w in ["face", "facial", "cheek", "jaw", "chew", "trigeminal"]):
+            return self.DISEASE_QUESTIONS["Trigeminal Neuralgia"]
+        if any(w in st for w in ["jaw", "tmj", "jaw clicking", "chewing pain"]):
+            return self.DISEASE_QUESTIONS["Temporomandibular Joint (TMJ) Dysfunction"]
+        if any(w in st for w in ["period cramp", "period cramps", "menstrual cramp", "menstrual cramps", "dysmenorrhea", "with my period", "with her period"]):
+            return self.DISEASE_QUESTIONS["Dysmenorrhea"]
+        if any(w in st for w in ["shin", "shins", "shin splints", "pain along shin"]):
+            return self.DISEASE_QUESTIONS["Shin Splints"]
+        if any(w in st for w in ["calf cramp", "calf cramps", "cramp in calf", "cramp in my calf", "tightening calf"]):
+            return self.DISEASE_QUESTIONS["Calf Muscle Cramp"]
+        if any(w in st for w in ["heel", "achilles", "heel pain"]):
+            return self.DISEASE_QUESTIONS["Achilles Tendinitis"]
+        if any(w in st for w in ["tennis elbow", "golfer's elbow", "elbow pain", "lateral epicondyl"]):
+            return self.DISEASE_QUESTIONS["Tennis Elbow"]
+        if any(w in st for w in ["de quervain", "thumb pain", "wrist pain"]):
+            return self.DISEASE_QUESTIONS["De Quervain Tenosynovitis"]
+        if (any(w in st for w in ["neuropathy", "feet", "foot", "toes", "sole"]) and any(w in st for w in ["pins and needles", "tingling", "numbness"])) or "burning feet" in st:
+            return self.DISEASE_QUESTIONS["Peripheral Neuropathy"]
+        if any(w in st for w in ["fibromyalgia", "all over body pain", "widespread body", "widespread dull aching"]):
+            return self.DISEASE_QUESTIONS["Fibromyalgia"]
+
+        # 3. Subjective Heat / Feeling Hot without measured fever
         if ("feel hot" in st or "feeling hot" in st or "body feels hot" in st or "burning up" in st) and "cough" not in st and "vomit" not in st and "stomach" not in st:
             return self.SYMPTOM_SPECIFIC_QUESTIONS["subjective_heat"]
 
-        # 3. Exertional Leg / Musculoskeletal Symptoms
+        # 4. Exertional Leg / Musculoskeletal Symptoms
         if ("leg" in st or "legs" in st or "calf" in st or "feet" in st) and ("walk" in st or "stand" in st or "exercise" in st or "climb" in st):
             return self.SYMPTOM_SPECIFIC_QUESTIONS["exertional_legs"]
 
-        # 4. Excessive Thirst / Polydipsia
+        # 5. Excessive Thirst / Polydipsia
         if "thirst" in st or "thirsty" in st or "drink water" in st or "drinking a lot" in st:
             return self.SYMPTOM_SPECIFIC_QUESTIONS["polydipsia_thirst"]
 
-        # 5. Post-Prandial Discomfort / Spicy Food
+        # 6. Post-Prandial Discomfort / Spicy Food
         if ("spicy" in st or "after eating" in st or "after meals" in st) and ("stomach" in st or "uncomfortable" in st or "burn" in st or "heartburn" in st):
             return self.SYMPTOM_SPECIFIC_QUESTIONS["post_prandial"]
 
-        # 6. Combined Respiratory & Febrile
+        # 7. Combined Respiratory & Febrile
         if ("fever" in st or "temperature" in st or "chills" in st) and ("cough" in st or "phlegm" in st or "throat" in st):
             return self.SYMPTOM_SPECIFIC_QUESTIONS["fever_cough"]
         
-        # 7. Acute Febrile Sensation
+        # 8. Acute Febrile Sensation
         if "fever" in st or "temperature" in st or "chills" in st or "pyrexia" in st:
             return self.SYMPTOM_SPECIFIC_QUESTIONS["acute_febrile"]
         
-        # 8. Respiratory / Cough
+        # 9. Respiratory / Cough
         if "cough" in st or "phlegm" in st or "mucus" in st or "sputum" in st:
             return self.SYMPTOM_SPECIFIC_QUESTIONS["cough"]
         
-        # 9. Gastrointestinal / Abdominal
+        # 10. Gastrointestinal / Abdominal
         if any(w in st for w in ["stomach", "vomit", "diarrhea", "abdomen", "loose stool", "acid", "reflux", "belly"]):
             return self.SYMPTOM_SPECIFIC_QUESTIONS["stomach_pain"]
         
-        # 10. Urinary
-        if any(w in st for w in ["urin", "burning", "pee", "dysuria", "bladder"]):
+        # 11. Urinary
+        if any(w in st for w in ["urin", "pee", "peeing", "dysuria", "bladder"]) or any(w in st for w in ["burning urination", "burns to pee", "burn when i pee", "painful urination"]):
             return self.SYMPTOM_SPECIFIC_QUESTIONS["urinary"]
         
-        # 11. Chest Discomfort
+        # 12. Chest Discomfort
         if any(w in st for w in ["chest pain", "rib pain", "chest tightness", "chest pressure", "breastbone"]):
             return self.SYMPTOM_SPECIFIC_QUESTIONS["chest_pain"]
         

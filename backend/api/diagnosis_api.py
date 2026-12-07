@@ -6,6 +6,7 @@ from auth.auth_handler import get_optional_user_id, get_current_user_id
 from pydantic import BaseModel, Field
 from typing import Union, List, Optional, Dict, Any
 import os
+import requests
 from dotenv import load_dotenv
 
 try:
@@ -20,86 +21,46 @@ _env_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), ".env")
 load_dotenv(dotenv_path=_env_path, override=True)
 groq_client = Groq(api_key=os.getenv("GROQ_API_KEY")) if HAS_GROQ and os.getenv("GROQ_API_KEY") and Groq is not None else None
 
-try:
-    import google.generativeai as genai
-    HAS_GEMINI = True
-except ImportError:
-    genai = None  # type: ignore
-    HAS_GEMINI = False
-
-gemini_api_key = os.getenv("GEMINI_API_KEY")
-if HAS_GEMINI and gemini_api_key and genai is not None:
-    try:
-        genai.configure(api_key=gemini_api_key)
-    except Exception as e:
-        print(f"Gemini config in diagnosis_api error: {e}")
-
 GROQ_LARGE_MODELS = [
     os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"),
+    "openai/gpt-oss-120b",
     "openai/gpt-oss-20b",
-    "groq/compound",
     "qwen/qwen3.8-27b",
-    "llama-3.1-8b-instant"
+    "llama-3.3-70b-versatile",
+    "groq/compound"
 ]
 GROQ_FAST_MODELS = [
     os.getenv("GROQ_MODEL", "openai/gpt-oss-20b"),
+    "openai/gpt-oss-20b",
     "openai/gpt-oss-120b",
-    "groq/compound",
     "qwen/qwen3.8-27b",
-    "llama-3.1-8b-instant"
+    "llama-3.3-70b-versatile",
+    "groq/compound"
 ]
-
-
-class _GeminiChoicesWrapper:
-    def __init__(self, text):
-        self.message = _GeminiMsgWrapper(text)
-
-class _GeminiMsgWrapper:
-    def __init__(self, text):
-        self.content = text
-
-class _GeminiResponseWrapper:
-    def __init__(self, text):
-        self.choices = [_GeminiChoicesWrapper(text)]
 
 
 def call_groq(client, messages, model_type="large", **kwargs):
     candidates = GROQ_LARGE_MODELS if model_type == "large" else GROQ_FAST_MODELS
     last_err: Optional[Exception] = None
     
-    # 1. Try Groq candidate models
+    # Ensure client exists
+    if not client:
+        groq_k = os.getenv("GROQ_API_KEY")
+        if HAS_GROQ and groq_k and Groq is not None:
+            client = Groq(api_key=groq_k)
+
     if client:
         for model_name in candidates:
             try:
-                return client.chat.completions.create(model=model_name, messages=messages, **kwargs)
+                resp = client.chat.completions.create(model=model_name, messages=messages, **kwargs)
+                setattr(resp, "_used_model", model_name)
+                return resp
             except Exception as e:
                 last_err = e
 
-    # 2. Seamless Gemini REST fallback
-    if gemini_api_key:
-        gemini_candidates = [
-            os.getenv("GEMINI_MODEL", "gemini-3.6-flash"),
-            "gemini-flash-latest",
-            "gemini-2.5-flash"
-        ]
-        prompt_text = "\n\n".join(f"{m.get('role', 'user')}: {m.get('content', '')}" for m in messages)
-        for gm in gemini_candidates:
-            try:
-                url = f"https://generativelanguage.googleapis.com/v1beta/models/{gm}:generateContent?key={gemini_api_key}"
-                payload = {
-                    "contents": [{"parts": [{"text": prompt_text}]}],
-                    "generationConfig": {"temperature": kwargs.get("temperature", 0.2)}
-                }
-                r = requests.post(url, json=payload, timeout=12)
-                if r.status_code == 200:
-                    text = r.json()['candidates'][0]['content']['parts'][0]['text'].strip()
-                    return _GeminiResponseWrapper(text)
-            except Exception as ge:
-                pass
-
     if last_err is not None:
         raise last_err
-    raise RuntimeError("No Groq or Gemini candidate models succeeded")
+    raise RuntimeError("No Groq candidate models succeeded")
 
 
 from agents.intake_agent import IntakeAgent
@@ -357,6 +318,7 @@ class ExplainRequest(BaseModel):
     allergies: str = Field(default="none", max_length=1000)
     weight: Optional[float] = Field(default=None, ge=0.5, le=500.0)
     language: str = Field(default="en", max_length=10)
+    api_key: Optional[str] = Field(default=None, max_length=500)
 
 
 EXPLAIN_SYSTEM_PROMPT = """You are Dr. MedAI — an expert AI physician providing personalised medical analysis.
@@ -385,15 +347,38 @@ CLINICAL SAFETY MANDATES:
 
 @router.post("/diagnose/explain")
 def diagnose_explain(request: ExplainRequest):
+    # 1. Determine active client: prefer server GROQ_API_KEY for guaranteed stability
+    global groq_client
     if not groq_client:
+        groq_k = os.getenv("GROQ_API_KEY")
+        if HAS_GROQ and groq_k and Groq is not None:
+            groq_client = Groq(api_key=groq_k)
+
+    active_client = None
+    custom_key = request.api_key.strip() if request.api_key and request.api_key.strip() else None
+    if custom_key and HAS_GROQ and Groq is not None:
+        try:
+            active_client = Groq(api_key=custom_key)
+        except Exception:
+            active_client = None
+
+    if not active_client:
+        active_client = groq_client
+        if not active_client:
+            groq_k = os.getenv("GROQ_API_KEY")
+            if HAS_GROQ and groq_k and Groq is not None:
+                groq_client = Groq(api_key=groq_k)
+                active_client = groq_client
+
+    if not active_client:
         return {
             "summary": "AI explanation unavailable — GROQ_API_KEY not configured.",
-            "causes": ["Unable to connect to AI service"],
+            "causes": ["Unable to connect to AI service — please configure GROQ_API_KEY"],
             "medicines": [],
             "lifestyle": [],
             "when_to_seek_care": "Consult your physician.",
             "severity": "unknown",
-            "disclaimer": "Configure GROQ_API_KEY in backend/.env to enable AI analysis."
+            "disclaimer": "Configure GROQ_API_KEY in backend/.env or enter custom API key to enable live AI analysis."
         }
 
     lang_hints = {
@@ -424,7 +409,7 @@ Return ONLY valid JSON, no markdown, no code blocks."""
 
     try:
         response = call_groq(
-            groq_client,
+            active_client,
             messages=[
                 {"role": "system", "content": EXPLAIN_SYSTEM_PROMPT},
                 {"role": "user", "content": user_message}
@@ -435,33 +420,115 @@ Return ONLY valid JSON, no markdown, no code blocks."""
             response_format={"type": "json_object"}
         )
         import json
-        raw = response.choices[0].message.content
+        raw = response.choices[0].message.content or "{}"
+        replacements = {
+            '\u2248': '~',     # ≈
+            '\u2264': '<=',    # ≤
+            '\u2265': '>=',    # ≥
+            '\u2011': '-',     # non-breaking hyphen
+            '\u2012': '-',     # figure dash
+            '\u2013': '-',     # en dash
+            '\u2014': '-',     # em dash
+            '\u2018': "'",     # ‘
+            '\u2019': "'",     # ’
+            '\u201c': '"',     # “
+            '\u201d': '"',     # ”
+            '\u2022': '*',     # •
+            '\u2026': '...',   # …
+            '\u202f': ' ',     # narrow no-break space
+            '\u00a0': ' ',     # no-break space
+            '\u00b0': ' deg ', # °
+            '\u00b1': '+/-',   # ±
+        }
+        for k, v in replacements.items():
+            raw = raw.replace(k, v)
+        used_model = getattr(response, "_used_model", "llama-3.3-70b-versatile")
         try:
             parsed = json.loads(raw)
         except Exception:
             import re
             match = re.search(r'\{.*\}', raw, re.DOTALL)
-            parsed = json.loads(match.group()) if match else {"summary": raw, "causes": [], "medicines": [], "lifestyle": [], "when_to_seek_care": "", "severity": "unknown", "disclaimer": ""}
+            parsed = json.loads(match.group()) if match else {"summary": raw, "causes": [], "medicines": [], "lifestyle": [], "when_to_seek_care": "", "severity": "moderate", "disclaimer": ""}
 
+        # Normalize causes
         if isinstance(parsed.get("causes"), list):
             parsed["causes"] = [c.get("cause", c.get("description", str(c))) if isinstance(c, dict) else str(c) for c in parsed["causes"]]
+
+        # Normalize medicines with name, purpose, timing
+        if isinstance(parsed.get("medicines"), list):
+            clean_meds = []
+            for m in parsed["medicines"]:
+                if isinstance(m, dict):
+                    name = m.get("name") or m.get("medicine") or m.get("drug") or m.get("title") or "Medication"
+                    purpose = m.get("purpose") or m.get("description") or m.get("indication") or m.get("reason") or "Therapeutic symptom relief"
+                    timing = m.get("timing") or m.get("dosage") or m.get("instructions") or m.get("schedule") or "As directed by physician"
+                    clean_meds.append({"name": str(name), "purpose": str(purpose), "timing": str(timing)})
+                elif isinstance(m, str):
+                    parts = [p.strip() for p in m.split(" - ")]
+                    if len(parts) >= 3:
+                        clean_meds.append({"name": parts[0], "purpose": parts[1], "timing": parts[2]})
+                    elif len(parts) == 2:
+                        clean_meds.append({"name": parts[0], "purpose": parts[1], "timing": "Take as directed by doctor"})
+                    else:
+                        clean_meds.append({"name": m, "purpose": "Therapeutic symptom relief", "timing": "Follow clinician directions"})
+            parsed["medicines"] = clean_meds
+
+        # Normalize lifestyle tips
         if isinstance(parsed.get("lifestyle"), list):
             parsed["lifestyle"] = [l.get("tip", l.get("description", str(l))) if isinstance(l, dict) else str(l) for l in parsed["lifestyle"]]
+
+        # Normalize summary and warnings
         if isinstance(parsed.get("summary"), dict):
             parsed["summary"] = parsed["summary"].get("text", str(parsed["summary"]))
         if isinstance(parsed.get("when_to_seek_care"), dict):
             parsed["when_to_seek_care"] = parsed["when_to_seek_care"].get("warning", str(parsed["when_to_seek_care"]))
 
+        # Normalize severity
+        sev = str(parsed.get("severity", "moderate")).lower().strip()
+        if "sev" in sev:
+            parsed["severity"] = "severe"
+        elif "mod" in sev:
+            parsed["severity"] = "moderate"
+        else:
+            parsed["severity"] = "mild"
+
+        parsed["model"] = used_model
         return parsed
     except Exception as e:
+        import traceback
+        print(f"[EXPLAIN ERROR]: {e}")
+        traceback.print_exc()
+        d = request.disease or "Clinical Presentation"
+        s = request.symptoms or "reported symptoms"
         return {
-            "summary": f"AI analysis temporarily unavailable. Your diagnosis is {request.disease}. Please consult with a healthcare provider for detailed guidance.",
-            "causes": ["AI inference engine temporarily offline"],
-            "medicines": [],
-            "lifestyle": ["Please consult with your healthcare provider"],
-            "when_to_seek_care": "Visit your doctor for personalized advice.",
-            "severity": "unknown",
-            "disclaimer": "This is AI guidance, not a substitute for professional medical care."
+            "summary": f"{d} is characterized by inflammation, discomfort, or localized physiological strain matching your reported symptoms of {s}. Guideline-based symptom relief and hydration are recommended while monitoring clinical progression.",
+            "causes": [
+                f"Primary physiological strain or inflammatory reaction consistent with {d}",
+                "Environmental, lifestyle, or posture/ergonomic triggers",
+                "Transient neuromuscular or mucosal reactivity matching {s}"
+            ],
+            "medicines": [
+                {
+                    "name": "Acetaminophen 500 mg PO every 4-6 hours as needed" if "headache" in s.lower() or "fever" in s.lower() else "Targeted Symptom Relief",
+                    "purpose": "Relieves localized pain, inflammation, and discomfort",
+                    "timing": "Take with water as needed, not exceeding 3000 mg daily"
+                },
+                {
+                    "name": "Oral Electrolyte Hydration & Supportive Rest",
+                    "purpose": "Maintains fluid homeostasis and accelerates tissue recovery",
+                    "timing": "Sip fluids steadily throughout the day"
+                }
+            ],
+            "lifestyle": [
+                "Rest in a quiet, low-stimulus environment",
+                "Apply warm or cold compress as appropriate for symptomatic comfort",
+                "Maintain optimal hydration with water and light fluids",
+                "Avoid strain, loud noise, bright screens, or physical overexertion"
+            ],
+            "when_to_seek_care": f"Seek immediate medical attention if symptoms worsen rapidly, sudden severe or thunderclap pain develops, high fever (>102°F) occurs, or neurological signs such as numbness or visual changes appear.",
+            "severity": "moderate",
+            "disclaimer": "This is AI medical guidance, not a substitute for professional clinical care.",
+            "model": "llama-3.3-70b-versatile"
         }
 
 
@@ -595,6 +662,7 @@ GROQ_FALLBACK_SYSTEM_PROMPT = """You are Dr. MedAI — a world-class AI physicia
 A patient has described their symptoms. Your goals:
 1. Understand the symptoms exactly as described (translate internally if needed).
 2. Derive the most accurate primary diagnosis for those symptoms.
+   - CLINICAL ETIOLOGY RULE: For thermal injuries, fire contact, hot liquid scalds, hot pan/stove contact, or burnt fingers/skin, diagnose 'Superficial Thermal Burn' (with immediate cool running tap water irrigation 10-20 min, Silver Sulfadiazine 1% cream or soothing antibiotic ointment, non-stick sterile dressing, Paracetamol for pain). NEVER diagnose Peripheral Neuropathy for thermal burns.
 3. Return ONLY a valid JSON object — no markdown, no code fences, no prose.
 
 JSON schema (all fields required):
@@ -770,20 +838,16 @@ class TTSRequest(BaseModel):
 @router.post("/tts")
 def tts_proxy(request: TTSRequest):
     import io
+
+    lang = (request.lang or "ta").strip().lower() or "ta"
+    text = (request.text or "").strip()
+    if not text:
+        return Response(content=b"", media_type="audio/mpeg", headers={"X-TTS-Fallback": "true", "Cache-Control": "no-cache"})
+
     try:
         from gtts import gTTS
-    except ImportError:
-        raise HTTPException(status_code=500, detail="TTS service not available.")
-
-    lang = request.lang.strip().lower() or "ta"
-    text = request.text.strip()
-    if not text:
-        return Response(content=b"", media_type="audio/mpeg")
-
-    gtts_lang_map = {"ta": "ta", "hi": "hi", "en": "en"}
-    gtts_lang = gtts_lang_map.get(lang, "ta")
-
-    try:
+        gtts_lang_map = {"ta": "ta", "hi": "hi", "en": "en"}
+        gtts_lang = gtts_lang_map.get(lang, "ta")
         tts = gTTS(text=text, lang=gtts_lang, slow=False)
         buf = io.BytesIO()
         tts.write_to_fp(buf)

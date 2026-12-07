@@ -43,8 +43,22 @@ class HallucinationValidator:
         "Diabetes Type 2": {"excessive_thirst", "frequent_urination", "polydipsia", "fatigue", "elevated_glucose"},
         "Anemia": {"fatigue", "weakness", "dizziness", "pallor"},
         "Hypothyroidism": {"fatigue", "weight_gain", "cold_intolerance", "constipation"},
-        "Conjunctivitis": {"eye_redness", "eye_discharge", "eye_itching"},
-        "Ear Infection": {"ear_pain", "ear_fullness", "ear_discharge"}
+        "Conjunctivitis": {"eye_redness", "eye_discharge", "eye_itching", "eye_pain"},
+        "Eye Strain": {"eye_pain", "dry_eyes", "headache"},
+        "Ear Infection": {"ear_pain", "ear_fullness", "ear_discharge"},
+        "Toothache / Dental Pulpitis": {"toothache", "tooth_pain", "jaw_pain", "mouth_ulcers"},
+        "Temporomandibular Joint (TMJ) Dysfunction": {"jaw_pain", "jaw_clicking", "headache"},
+        "Trigeminal Neuralgia": {"facial_pain", "electric_shock_pain", "headache"},
+        "Shin Splints": {"shin_pain", "leg_pain", "body_pain"},
+        "Calf Muscle Cramp": {"calf_pain", "muscle_cramps", "leg_pain"},
+        "Achilles Tendinitis": {"heel_pain", "ankle_pain", "leg_pain"},
+        "Rotator Cuff Tendinitis": {"shoulder_pain", "joint_pain", "body_pain"},
+        "Tennis Elbow": {"elbow_pain", "joint_pain", "body_pain"},
+        "De Quervain Tenosynovitis": {"wrist_pain", "joint_pain"},
+        "Dysmenorrhea": {"menstrual_cramps", "abdominal_pain", "pelvic_pain"},
+        "Peripheral Neuropathy": {"foot_pain", "neuropathic_pain", "burning", "tingling_numbness"},
+        "Fibromyalgia": {"widespread_pain", "body_pain", "fatigue"},
+        "Superficial Thermal Burn": {"burn_injury", "thermal_burn", "scald", "skin_pain", "blister", "arm_hand"}
     }
 
     FABRICATED_LAB_PATTERNS = [
@@ -70,6 +84,7 @@ class HallucinationValidator:
         issues: List[str] = []
         is_supported = True
         hallucination_detected = False
+        norm_proposed = str(proposed_disease or "").lower().strip()
 
         if not proposed_disease or proposed_disease in ("Unknown", "Insufficient Information"):
             return {
@@ -87,9 +102,12 @@ class HallucinationValidator:
             if c_name:
                 diff_conditions.add(c_name.lower().strip())
 
-        norm_proposed = proposed_disease.lower().strip()
+        def _clean_name(name_str):
+            return re.sub(r"[^a-z0-9]", " ", str(name_str).lower()).replace("type", "").replace("acute", "").replace("chronic", "").replace("mild", "").strip()
+
+        clean_proposed = _clean_name(proposed_disease)
         in_diff = any(
-            norm_proposed == c or norm_proposed in c or c in norm_proposed
+            clean_proposed in _clean_name(c) or _clean_name(c) in clean_proposed or any(w in _clean_name(c) for w in clean_proposed.split() if len(w) >= 4)
             for c in diff_conditions
         ) if diff_conditions else True
 

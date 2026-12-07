@@ -346,6 +346,14 @@ body {
   font-family: inherit; outline: none; transition: all 0.2s;
 }
 .input:focus { border-color: ${ACCENT}; box-shadow: 0 0 0 3px rgba(59,126,255,0.16); background: rgba(255,255,255,0.07); }
+.pw-input-wrap { position: relative; display: flex; align-items: center; width: 100%; }
+.pw-input-wrap .input { padding-right: 44px; }
+.pw-toggle-btn {
+  position: absolute; right: 12px; background: transparent; border: none;
+  color: rgba(242,242,247,0.5); cursor: pointer; display: flex;
+  align-items: center; justify-content: center; padding: 4px; transition: color 0.2s;
+}
+.pw-toggle-btn:hover { color: #f2f2f7; }
 .modal-footer { text-align: center; margin-top: 20px; font-size: 13px; color: ${TEXT2}; }
 .modal-footer span { color: ${ACCENT}; cursor: pointer; font-weight: 600; }
 .modal-footer span:hover { text-decoration: underline; }
@@ -848,6 +856,22 @@ export default function LandingPage() {
   };
 
   const [forgotForm, setForgotForm] = useState({ email: "", newPassword: "", confirmNewPassword: "" });
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+
+  const renderEyeIcon = (shown) => (
+    shown ? (
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
+        <line x1="1" y1="1" x2="23" y2="23" />
+      </svg>
+    ) : (
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+        <circle cx="12" cy="12" r="3" />
+      </svg>
+    )
+  );
 
   const handleForgotPassword = async (e) => {
     e.preventDefault();
@@ -1261,7 +1285,25 @@ export default function LandingPage() {
                       Forgot?
                     </span>
                   </div>
-                  <input className="input" type="password" name="password" placeholder="••••••••" value={form.password} onChange={handleChange} />
+                  <div className="pw-input-wrap">
+                    <input
+                      className="input"
+                      type={showPassword ? "text" : "password"}
+                      name="password"
+                      placeholder="••••••••"
+                      value={form.password}
+                      onChange={handleChange}
+                      required
+                    />
+                    <button
+                      type="button"
+                      className="pw-toggle-btn"
+                      onClick={() => setShowPassword(!showPassword)}
+                      aria-label={showPassword ? "Hide password" : "Show password"}
+                    >
+                      {renderEyeIcon(showPassword)}
+                    </button>
+                  </div>
                 </div>
 
                 <button className="btn btn-primary btn-full btn-lg" type="submit" disabled={loading} style={{ marginTop: 10 }}>
@@ -1284,22 +1326,58 @@ export default function LandingPage() {
 
                 <div className="input-group">
                   <label className="input-label">Full Name</label>
-                  <input className="input" type="text" name="name" placeholder="John Doe" value={form.name} onChange={handleChange} autoFocus />
+                  <input className="input" type="text" name="name" placeholder="John Doe" value={form.name} onChange={handleChange} autoFocus required />
                 </div>
 
                 <div className="input-group">
                   <label className="input-label">Email Address</label>
-                  <input className="input" type="email" name="email" placeholder="john@example.com" value={form.email} onChange={handleChange} />
+                  <input className="input" type="email" name="email" placeholder="john@example.com" value={form.email} onChange={handleChange} required />
                 </div>
 
                 <div className="pw-grid input-group">
                   <div>
                     <label className="input-label">Password</label>
-                    <input className="input" type="password" name="password" placeholder="Min 8 chars" value={form.password} onChange={handleChange} />
+                    <div className="pw-input-wrap">
+                      <input
+                        className="input"
+                        type={showPassword ? "text" : "password"}
+                        name="password"
+                        placeholder="Min 8 chars"
+                        value={form.password}
+                        onChange={handleChange}
+                        required
+                      />
+                      <button
+                        type="button"
+                        className="pw-toggle-btn"
+                        onClick={() => setShowPassword(!showPassword)}
+                        aria-label={showPassword ? "Hide password" : "Show password"}
+                      >
+                        {renderEyeIcon(showPassword)}
+                      </button>
+                    </div>
                   </div>
                   <div>
                     <label className="input-label">Confirm Password</label>
-                    <input className="input" type="password" name="confirmPassword" placeholder="Repeat password" value={form.confirmPassword} onChange={handleChange} />
+                    <div className="pw-input-wrap">
+                      <input
+                        className="input"
+                        type={showConfirmPassword ? "text" : "password"}
+                        name="confirmPassword"
+                        placeholder="Repeat password"
+                        value={form.confirmPassword}
+                        onChange={handleChange}
+                        required
+                      />
+                      <button
+                        type="button"
+                        className="pw-toggle-btn"
+                        onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                        aria-label={showConfirmPassword ? "Hide confirm password" : "Show confirm password"}
+                      >
+                        {renderEyeIcon(showConfirmPassword)}
+                      </button>
+                    </div>
                   </div>
                 </div>
 
@@ -1323,17 +1401,51 @@ export default function LandingPage() {
 
                 <div className="input-group">
                   <label className="input-label">Registered Email</label>
-                  <input className="input" type="email" placeholder="your@email.com" value={forgotForm.email} onChange={e => setForgotForm({ ...forgotForm, email: e.target.value })} autoFocus />
+                  <input className="input" type="email" placeholder="your@email.com" value={forgotForm.email} onChange={e => setForgotForm({ ...forgotForm, email: e.target.value })} autoFocus required />
                 </div>
 
                 <div className="pw-grid input-group">
                   <div>
                     <label className="input-label">New Password</label>
-                    <input className="input" type="password" placeholder="Min 8 chars" value={forgotForm.newPassword} onChange={e => setForgotForm({ ...forgotForm, newPassword: e.target.value })} />
+                    <div className="pw-input-wrap">
+                      <input
+                        className="input"
+                        type={showPassword ? "text" : "password"}
+                        placeholder="Min 8 chars"
+                        value={forgotForm.newPassword}
+                        onChange={e => setForgotForm({ ...forgotForm, newPassword: e.target.value })}
+                        required
+                      />
+                      <button
+                        type="button"
+                        className="pw-toggle-btn"
+                        onClick={() => setShowPassword(!showPassword)}
+                        aria-label={showPassword ? "Hide new password" : "Show new password"}
+                      >
+                        {renderEyeIcon(showPassword)}
+                      </button>
+                    </div>
                   </div>
                   <div>
                     <label className="input-label">Confirm New Password</label>
-                    <input className="input" type="password" placeholder="Repeat password" value={forgotForm.confirmNewPassword} onChange={e => setForgotForm({ ...forgotForm, confirmNewPassword: e.target.value })} />
+                    <div className="pw-input-wrap">
+                      <input
+                        className="input"
+                        type={showConfirmPassword ? "text" : "password"}
+                        placeholder="Repeat password"
+                        value={forgotForm.confirmNewPassword}
+                        onChange={e => setForgotForm({ ...forgotForm, confirmNewPassword: e.target.value })}
+                        required
+                      />
+                      <button
+                        type="button"
+                        className="pw-toggle-btn"
+                        onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                        aria-label={showConfirmPassword ? "Hide confirm new password" : "Show confirm new password"}
+                      >
+                        {renderEyeIcon(showConfirmPassword)}
+                      </button>
+                    </div>
                   </div>
                 </div>
 

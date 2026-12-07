@@ -104,11 +104,13 @@ class ContraindicationAgent:
                 warnings.append("⚠️ Hepatic Precaution: Paracetamol dose must be restricted to maximum 2g/day in liver impairment; avoid in acute liver failure.")
 
         # ── 6. Active Peptic Ulcer Disease & GI Bleeding ──────────────────────
-        if any(w in conditions for w in ["peptic ulcer", "gastric ulcer", "gi bleeding", "melena", "stomach ulcer"]):
-            if any(ns in drug_lower for ns in ["ibuprofen", "aspirin", "naproxen", "diclofenac"]):
-                risk_score += 40
-                contraindications_found.append("NSAIDs contraindicated in active peptic ulcer disease or history of GI bleeding.")
-                warnings.append("⚠️ GI Precaution: NSAIDs aggravate peptic ulcers. Use Paracetamol + PPI or consult gastroenterologist.")
+        if any(w in conditions for w in ["peptic ulcer", "gastric ulcer", "gi bleeding", "melena", "stomach ulcer", "pud"]):
+            if any(ns in drug_lower for ns in ["ibuprofen", "aspirin", "naproxen", "diclofenac", "ketorolac"]):
+                risk_score += 45
+                is_blocked = True
+                contraindications_found.append("NSAIDs strictly contraindicated in active peptic ulcer disease or history of GI bleeding.")
+                warnings.append("🚫 GI Contraindication: NSAIDs strictly contraindicated in peptic ulcer disease due to mucosal ulceration and hemorrhage risk. Use Paracetamol or consult physician.")
+                adjusted_drug = "Paracetamol (NSAIDs contraindicated in Peptic Ulcer Disease)"
 
         # ── 7. Asthma / NSAID-Exacerbated Respiratory Disease ─────────────────
         if "asthma" in conditions or "bronchospasm" in conditions:

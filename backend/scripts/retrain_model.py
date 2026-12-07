@@ -16,20 +16,35 @@ BASE_DIR = os.path.dirname(os.path.dirname(__file__))
 CSV_PATH = os.path.join(BASE_DIR, "data", "patient_training_deep.csv")
 MODEL_PATH = os.path.join(BASE_DIR, "models", "disease_model.pkl")
 
-# Load data
+HOMECARE_CSV_PATH = os.path.join(BASE_DIR, "data", "homecare_training.csv")
+
+# Load data from both patient_training_deep.csv and homecare_training.csv
 symptoms_list, disease_list = [], []
 with open(CSV_PATH, newline='', encoding='utf-8') as f:
     reader = csv.DictReader(f)
     for row in reader:
-        symptoms_list.append(row['symptoms'].strip())
-        disease_list.append(row['disease'].strip())
+        s = row.get('symptoms', '').strip()
+        d = row.get('disease', '').strip()
+        if s and d:
+            symptoms_list.append(s)
+            disease_list.append(d)
+
+if os.path.exists(HOMECARE_CSV_PATH):
+    with open(HOMECARE_CSV_PATH, newline='', encoding='utf-8') as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            s = row.get('symptoms', '').strip()
+            d = row.get('disease', '').strip()
+            if s and d:
+                symptoms_list.append(s)
+                disease_list.append(d)
 
 print(f"Total training samples: {len(symptoms_list)}")
 print(f"Unique diseases: {len(set(disease_list))}")
 
 # Stratified Train/Test Split
 X_train, X_test, y_train, y_test = train_test_split(
-    symptoms_list, disease_list, test_size=0.2, random_state=42, stratify=disease_list
+    symptoms_list, disease_list, test_size=0.15, random_state=42, stratify=disease_list
 )
 
 # Pipeline: Sublinear TF-IDF + Calibrated Logistic Regression
@@ -64,6 +79,10 @@ pipeline.fit(symptoms_list, disease_list)
 joblib.dump(pipeline, MODEL_PATH)
 print(f"[OK] Full production model saved to: {MODEL_PATH}")
 
+homecare_model_path = os.path.join(BASE_DIR, "models", "homecare_model.pkl")
+joblib.dump(pipeline, homecare_model_path)
+print(f"[OK] Homecare production model saved to: {homecare_model_path}")
+
 # Test probe queries
 tests = [
     "knee pain and stiffness climbing stairs",
@@ -73,7 +92,8 @@ tests = [
     "red eye with yellowish gooey crusting morning",
     "spinning dizziness nausea when turning head",
     "burning sensation during urination pelvic ache",
-    "high fever retro-orbital pain rash joint ache"
+    "high fever retro-orbital pain rash joint ache",
+    "i was playing with fire and i accidentally burnt my fingers"
 ]
 for t in tests:
     proba = pipeline.predict_proba([t])[0]

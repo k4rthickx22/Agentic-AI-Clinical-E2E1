@@ -438,6 +438,23 @@ Return ONLY a valid JSON object with this exact structure:
 
     def _get_fallback_lifestyle(self, disease: str) -> list:
         dl = disease.lower()
+        if "gastrit" in dl or "reflux" in dl or "gerd" in dl or "ulcer" in dl or "acidity" in dl:
+            return [
+                "Eat smaller, more frequent, evenly spaced meals — avoid prolonged fasting, skipped meals, or heavy feasts",
+                "Eliminate gastric mucosal irritants: avoid deeply fried, oily, spicy, acidic foods, citrus fruits, and carbonated sodas",
+                "Remain upright for at least 2 to 3 hours after eating — never lie down immediately following a meal",
+                "Elevate the head of your bed by 15 to 20 cm (6 to 8 inches) using bed risers or a wedge cushion",
+                "Completely abstain from tobacco smoking and alcohol consumption, both of which erode the protective gastric lining",
+                "Practice daily relaxation techniques (slow diaphragmatic breathing, meditation) as stress markedly spikes gastric acid production"
+            ]
+        if "gastroenter" in dl or "diarrhea" in dl or "vomit" in dl:
+            return [
+                "Drink Oral Rehydration Solution (ORS) and clean fluids in small frequent sips to maintain optimal hydration and electrolyte balance",
+                "Adopt the gentle BRAT diet (Bananas, Rice, Applesauce, Toast) once oral intake is tolerated",
+                "Avoid dairy products, high-fat foods, spicy dishes, and caffeinated beverages until fully recovered",
+                "Wash hands rigorously with soap and running water for 20 seconds after every bathroom visit",
+                "Rest the digestive tract by eating small, bland portions at room temperature"
+            ]
         if "costochondritis" in dl or "chest pain" in dl:
             return [
                 "Apply warm compresses to the tender chest area for 15-20 minutes 2-3 times daily",
@@ -446,13 +463,21 @@ Return ONLY a valid JSON object with this exact structure:
                 "Practice relaxed, gentle deep breathing exercises",
                 "Avoid activities that provoke sharp chest wall pain"
             ]
+        if "headache" in dl or "migraine" in dl:
+            return [
+                "Retreat to a quiet, completely darkened, cool, and well-ventilated room",
+                "Apply an ice pack or cold gel compress wrapped in a cloth over the forehead or temples",
+                "Maintain strict regularity in daily sleep and wake schedules",
+                "Stay well hydrated with clean water and avoid skipping meals",
+                "Practice progressive muscle relaxation and gentle neck stretches"
+            ]
         if "fever" in dl or "cold" in dl or "flu" in dl or "dengue" in dl:
             return [
-                "Drink 8-10 glasses of fluids (water, warm soups, electrolyte solutions) daily",
-                "Get at least 8 hours of uninterrupted bed rest daily",
-                "Eat light, nutritious meals rich in vitamins and minerals",
-                "Monitor temperature every 4 hours and note changes",
-                "Avoid alcohol, smoking, and strenuous exercise during recovery"
+                "Drink 2.5 to 3 liters of fluids (warm water, tender coconut water, clear broths) daily to maintain hydration",
+                "Take complete physical bed rest for 2 to 3 days to conserve energy for immune defense",
+                "Eat light, easily digestible, warm meals rich in vitamins and minerals",
+                "Monitor temperature every 4 to 6 hours and log readings",
+                "Wear loose, lightweight cotton clothing and keep the room well-ventilated"
             ]
         return [
             "Maintain optimal daily hydration with water and healthy fluids",

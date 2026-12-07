@@ -183,18 +183,39 @@ export const getDiagnosisExplanation = async (
     const response = await axios.post(
       `${getApiUrl()}/diagnose/explain`,
       { disease, symptoms, age, gender, conditions, allergies, language },
-      { headers: authHeaders(), timeout: 15000, signal }
+      { headers: authHeaders(), timeout: 45000, signal }
     );
     return response.data;
   } catch (err) {
     console.warn("getDiagnosisExplanation error, returning fallback explanation:", err);
     return {
       summary: `Clinical assessment for ${disease}. Symptomatic monitoring, hydration, and physician evaluation advised if symptoms persist or escalate.`,
-      causes: ["Viral or Environmental Upper Respiratory Infiltration", "Inflammatory Response", "Acute Mucosal Irritation"],
-      medicines: ["Paracetamol 500mg as needed for fever/discomfort", "Steam Inhalation / Warm Saline Gargling"],
-      lifestyle: ["Maintain adequate hydration with warm fluids and ORS", "Take adequate rest to support recovery", "Monitor temperature at home"],
-      when_to_seek_care: "Seek immediate medical care if fever exceeds 103°F, breathing difficulty develops, or symptoms persist past 3–5 days.",
-      severity: "low"
+      causes: [
+        "Localized inflammatory or infectious response matching reported symptoms",
+        "Mucosal or tissue irritation secondary to viral or environmental exposure",
+        "Temporary physiological strain or reactive inflammation"
+      ],
+      medicines: [
+        {
+          name: "Targeted Symptomatic Analgesic / Antipyretic",
+          purpose: "Relieves localized pain, inflammation, and discomfort",
+          timing: "Take as directed by doctor or package instructions with water"
+        },
+        {
+          name: "Oral Hydration & Supportive Electrolytes",
+          purpose: "Maintains optimal systemic balance and accelerates recovery",
+          timing: "Sip continuously throughout the day"
+        }
+      ],
+      lifestyle: [
+        "Maintain adequate hydration with warm fluids and rest",
+        "Apply warm or cold compress as appropriate for symptomatic comfort",
+        "Avoid exposure to irritants, smoke, or sudden temperature extremes",
+        "Monitor vital signs and temperature at home daily"
+      ],
+      when_to_seek_care: "Seek immediate medical care if fever exceeds 103°F (39.4°C), severe pain develops, sudden sensory loss occurs, or symptoms persist past 3–5 days.",
+      severity: "moderate",
+      disclaimer: "This is AI medical guidance, not a substitute for professional clinical care."
     };
   }
 };
@@ -205,6 +226,31 @@ export const downloadPdfReport = async (reportData: Record<string, unknown>) => 
     responseType: "blob",
     headers: authHeaders(),
   });
+  return response.data;
+};
+
+export const triggerPdfDownload = async (
+  reportData: Record<string, unknown>,
+  filename = "Clinical_Report.pdf"
+) => {
+  const blob = await downloadPdfReport(reportData);
+  const url = window.URL.createObjectURL(new Blob([blob], { type: "application/pdf" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.setAttribute("download", filename);
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.URL.revokeObjectURL(url);
+};
+
+export const fetchSystemHealth = async () => {
+  const response = await axios.get(`${getApiBaseUrl()}/health/ready`);
+  return response.data;
+};
+
+export const fetchSystemMetrics = async () => {
+  const response = await axios.get(`${getApiUrl()}/metrics`);
   return response.data;
 };
 

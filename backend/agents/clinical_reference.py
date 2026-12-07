@@ -464,6 +464,28 @@ SUPPORTIVE_CARE_GUIDANCE = {
         "warning_signs": "Fever rising above 102°F or lasting more than 3 days.",
         "expected_course": "Mild transient fever expected to subside in 24–48 hours."
     },
+    "Gastritis": {
+        "home_care": [
+            "Eat smaller, more frequent, evenly spaced meals — avoid long fasting or heavy meals.",
+            "Eliminate mucosal irritants: avoid deeply fried, oily, spicy, acidic foods, citrus fruits, and carbonated sodas.",
+            "Remain upright for at least 2 to 3 hours after eating — avoid lying down immediately after meals.",
+            "Elevate head of bed by 6 to 8 inches (15 to 20 cm) using a wedge cushion.",
+            "Completely avoid smoking and alcohol, both of which erode the protective gastric lining.",
+            "Practice daily relaxation techniques (slow diaphragmatic breathing, meditation)."
+        ],
+        "warning_signs": "Black tarry stools, vomiting blood or coffee-ground material, severe unrelenting abdominal pain, or unintentional weight loss.",
+        "expected_course": "Symptom improvement usually observed within 48 to 72 hours of dietary changes."
+    },
+    "Gastroenteritis": {
+        "home_care": [
+            "Drink Oral Rehydration Solution (ORS) and clean fluids in small frequent sips to maintain optimal hydration.",
+            "Adopt the gentle BRAT diet (Bananas, Rice, Applesauce, Toast) once oral intake is tolerated.",
+            "Avoid dairy products, high-fat foods, spicy dishes, and caffeinated beverages until fully recovered.",
+            "Wash hands rigorously with soap and water after every bathroom visit."
+        ],
+        "warning_signs": "Inability to keep fluids down for over 12 hours, signs of severe dehydration, high fever >102°F, or blood in stool.",
+        "expected_course": "Typically resolves within 2 to 4 days with adequate fluid replacement."
+    },
     "Acid Reflux": {
         "home_care": [
             "Eat smaller, more frequent meals rather than large heavy dinners.",

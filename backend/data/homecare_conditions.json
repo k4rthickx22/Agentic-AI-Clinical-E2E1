@@ -1,0 +1,582 @@
+{
+  "version": "1.0.0",
+  "conditions": {
+    "tension_headache": {
+      "canonical_name": "Tension-Type Headache",
+      "display_name": "Tension-Type Headache",
+      "icd10_code": "G44.2",
+      "category": "HOME_CARE_SUPPORTED",
+      "required_symptoms": ["headache"],
+      "supporting_symptoms": ["tight band around head", "dull ache", "neck tension", "bilateral pressure", "scalp tenderness"],
+      "negative_discriminators": ["no fever", "no vomiting", "no vision changes", "no thunderclap onset", "no limb weakness", "no photophobia"],
+      "exclusion_criteria": [
+        "Sudden thunderclap onset reaching peak intensity in < 1 minute",
+        "Associated fever, neck rigidity, or altered consciousness",
+        "New focal neurological deficit (limb weakness, speech difficulty)",
+        "New onset headache in patient > 50 years of age"
+      ],
+      "red_flags": ["thunderclap headache", "focal neurological signs", "papilledema", "meningismus"],
+      "min_age": 12,
+      "max_age": 75,
+      "treatment_protocol_id": "TENSION_HEADACHE_PROTOCOL",
+      "guideline_citation": "NICE Guideline [CG150] / ICHD-3 Criteria",
+      "discriminating_questions": [
+        {
+          "id": "q_headache_onset",
+          "text": "Did the headache begin suddenly like a thunderclap (reaching peak severity in seconds/minutes)?",
+          "type": "YES_NO",
+          "options": ["No, it began gradually", "Yes, sudden explosive onset"],
+          "red_flag_value": "Yes, sudden explosive onset"
+        },
+        {
+          "id": "q_headache_fever",
+          "text": "Do you have a measured fever or a stiff neck where your chin cannot touch your chest?",
+          "type": "YES_NO",
+          "options": ["No", "Yes"],
+          "red_flag_value": "Yes"
+        },
+        {
+          "id": "q_headache_location",
+          "text": "Where is the pain located?",
+          "type": "SINGLE_CHOICE",
+          "options": ["Both sides / forehead / tight band", "One side throbbing", "Behind one eye sharp", "Entire head sudden worst pain"],
+          "supporting_option": "Both sides / forehead / tight band"
+        },
+        {
+          "id": "q_headache_neuro",
+          "text": "Do you have any vision loss, speech difficulty, or weakness/numbness in your face, arms, or legs?",
+          "type": "YES_NO",
+          "options": ["No", "Yes"],
+          "red_flag_value": "Yes"
+        },
+        {
+          "id": "q_headache_duration",
+          "text": "How long have you had this headache?",
+          "type": "DURATION_SELECTOR",
+          "options": ["Less than 6 hours", "6 to 24 hours", "1 to 3 days", "More than 7 days continuously"]
+        }
+      ]
+    },
+    "common_cold": {
+      "canonical_name": "Common Cold",
+      "display_name": "Common Cold (Viral Upper Respiratory Infection)",
+      "icd10_code": "J00",
+      "category": "HOME_CARE_SUPPORTED",
+      "required_symptoms": ["cough", "runny_nose", "nasal_congestion", "sneezing", "scratchy_throat"],
+      "supporting_symptoms": ["mild headache", "clear nasal mucus", "low-grade tiredness", "throat tickle"],
+      "negative_discriminators": ["no shortness of breath", "no wheezing", "no chest pain", "no high fever", "no hemoptysis", "no stridor"],
+      "exclusion_criteria": [
+        "Shortness of breath at rest or SpO2 < 94%",
+        "High persistent fever > 38.5C (> 101.3F) lasting > 3 days",
+        "Coughing up blood (hemoptysis)",
+        "Stridor, drooling, or inability to swallow"
+      ],
+      "red_flags": ["severe dyspnea", "cyanosis", "stridor", "altered consciousness", "CURB-65 pneumonia signs"],
+      "min_age": 2,
+      "max_age": 90,
+      "treatment_protocol_id": "COMMON_COLD_PROTOCOL",
+      "guideline_citation": "WHO Pocket Book of Primary Care / ICMR Respiratory Guidance",
+      "discriminating_questions": [
+        {
+          "id": "q_cold_breathlessness",
+          "text": "Are you experiencing any shortness of breath, chest tightness, or difficulty breathing while resting?",
+          "type": "YES_NO",
+          "options": ["No", "Yes"],
+          "red_flag_value": "Yes"
+        },
+        {
+          "id": "q_cold_fever",
+          "text": "Have you measured a high body temperature (above 38.5°C / 101.3°F)?",
+          "type": "YES_NO",
+          "options": ["No fever or mild warmth", "Yes, high fever"]
+        },
+        {
+          "id": "q_cold_mucus_blood",
+          "text": "Are you coughing up blood or dark rusty sputum?",
+          "type": "YES_NO",
+          "options": ["No", "Yes"],
+          "red_flag_value": "Yes"
+        },
+        {
+          "id": "q_cold_duration",
+          "text": "How long have you had these cold symptoms?",
+          "type": "DURATION_SELECTOR",
+          "options": ["1 to 3 days", "4 to 7 days", "8 to 14 days", "More than 3 weeks"]
+        }
+      ]
+    },
+    "muscle_strain": {
+      "canonical_name": "Muscle Strain",
+      "display_name": "Acute Musculoskeletal Strain",
+      "icd10_code": "M62.6",
+      "category": "HOME_CARE_SUPPORTED",
+      "required_symptoms": ["muscle soreness", "body ache", "localized muscle pain"],
+      "supporting_symptoms": ["soreness after workout", "heavy lifting trigger", "stiffness after resting", "tender to touch muscle belly"],
+      "negative_discriminators": ["no measured fever", "no retro-orbital eye pain", "no joint deformity", "no dark tea-colored urine", "no rash", "no bleeding"],
+      "exclusion_criteria": [
+        "Presence of high fever, chills, or rigors (suggesting systemic viral/bacterial illness like dengue or malaria)",
+        "Dark reddish-brown urine (suggesting rhabdomyolysis)",
+        "Sudden inability to move a limb or bear weight",
+        "Direct major traumatic impact or visible bony deformity"
+      ],
+      "red_flags": ["dark tea-colored urine", "severe progressive weakness", "compartment swelling", "systemic febrile toxicity"],
+      "min_age": 12,
+      "max_age": 85,
+      "treatment_protocol_id": "MUSCLE_STRAIN_PROTOCOL",
+      "guideline_citation": "AAFP Musculoskeletal Injury Guidelines / NICE CKS Sprains and Strains",
+      "discriminating_questions": [
+        {
+          "id": "q_strain_fever",
+          "text": "Do you currently have a measured fever, chills, or sweating?",
+          "type": "YES_NO",
+          "options": ["No fever", "Yes, I have a fever"],
+          "exclusion_option": "Yes, I have a fever"
+        },
+        {
+          "id": "q_strain_trigger",
+          "text": "Did the muscle soreness or body pain start after exercise, gym workout, unaccustomed physical labor, or heavy lifting?",
+          "type": "SINGLE_CHOICE",
+          "options": ["Yes, clearly followed exercise or physical exertion", "Started after awkward posture or sleeping position", "No exertion or trigger — began spontaneously without reason"],
+          "supporting_option": "Yes, clearly followed exercise or physical exertion"
+        },
+        {
+          "id": "q_strain_urine",
+          "text": "Have you noticed your urine turning unusually dark brown or tea-colored?",
+          "type": "YES_NO",
+          "options": ["No, normal clear/pale yellow", "Yes, dark brown or cola-colored"],
+          "red_flag_value": "Yes, dark brown or cola-colored"
+        },
+        {
+          "id": "q_strain_nature",
+          "text": "Is the feeling predominantly muscle soreness/stiffness, or severe generalized weakness where you cannot stand?",
+          "type": "SINGLE_CHOICE",
+          "options": ["Soreness and stiffness, but can walk/move normally", "Severe profound weakness, cannot walk or lift limbs"],
+          "supporting_option": "Soreness and stiffness, but can walk/move normally"
+        }
+      ]
+    },
+    "mild_acid_reflux": {
+      "canonical_name": "Acid Reflux",
+      "display_name": "Mild Gastroesophageal Reflux / Dyspepsia",
+      "icd10_code": "K21.9",
+      "category": "HOME_CARE_SUPPORTED",
+      "required_symptoms": ["heartburn", "acid regurgitation", "epigastric burning"],
+      "supporting_symptoms": ["sour taste in mouth", "burping", "burning worsens when lying down after spicy meals"],
+      "negative_discriminators": ["no crushing chest pain", "no radiation to left arm/jaw", "no difficulty swallowing", "no black stool", "no vomiting blood"],
+      "exclusion_criteria": [
+        "Crushing retrosternal chest pressure or pain radiating to left arm, neck, or jaw",
+        "Shortness of breath, diaphoresis, or dizziness",
+        "Difficulty or pain while swallowing solids/liquids (dysphagia / odynophagia)",
+        "Vomiting coffee-ground material or black tarry stools (melena)"
+      ],
+      "red_flags": ["acute coronary syndrome symptoms", "hematemesis", "melena", "progressive dysphagia"],
+      "min_age": 18,
+      "max_age": 80,
+      "treatment_protocol_id": "ACID_REFLUX_PROTOCOL",
+      "guideline_citation": "NICE Guideline [CG184] / ACG GERD Guidelines",
+      "discriminating_questions": [
+        {
+          "id": "q_reflux_chest_radiation",
+          "text": "Is there any crushing pressure across your chest that radiates to your left arm, neck, jaw, or back, accompanied by sweating?",
+          "type": "YES_NO",
+          "options": ["No", "Yes"],
+          "red_flag_value": "Yes"
+        },
+        {
+          "id": "q_reflux_swallowing",
+          "text": "Do you have any difficulty swallowing food or feeling like food gets stuck in your chest?",
+          "type": "YES_NO",
+          "options": ["No", "Yes"],
+          "red_flag_value": "Yes"
+        },
+        {
+          "id": "q_reflux_trigger",
+          "text": "Does the burning sensation typically occur after eating spicy/heavy meals or when lying down?",
+          "type": "YES_NO",
+          "options": ["Yes, related to food/posture", "No, unrelated to meals"],
+          "supporting_option": "Yes, related to food/posture"
+        }
+      ]
+    },
+    "sinus_headache": {
+      "canonical_name": "Sinus Headache",
+      "display_name": "Acute Rhinosinusitis & Sinus Pressure",
+      "icd10_code": "J32.9",
+      "category": "HOME_CARE_SUPPORTED",
+      "required_symptoms": ["facial pressure", "headache", "nasal congestion"],
+      "supporting_symptoms": ["pain worse bending forward", "cheek/forehead tenderness", "nasal blockage", "post-nasal drip"],
+      "negative_discriminators": ["no periorbital swelling", "no visual changes", "no high fever >39C", "no severe neck rigidity"],
+      "exclusion_criteria": [
+        "Swelling, redness, or protrusion around the eye or eyelid (orbital cellulitis risk)",
+        "Double vision or loss of visual acuity",
+        "Severe high-grade fever with rigors or altered mental state"
+      ],
+      "red_flags": ["orbital cellulitis", "meningismus", "cavernous sinus thrombosis signs"],
+      "min_age": 12,
+      "max_age": 80,
+      "treatment_protocol_id": "SINUS_HEADACHE_PROTOCOL",
+      "guideline_citation": "AAO-HNS Adult Sinusitis Guidelines / NICE NG79",
+      "discriminating_questions": [
+        {
+          "id": "q_sinus_bending",
+          "text": "Does the facial pain or pressure worsen when you bend your head forward?",
+          "type": "YES_NO",
+          "options": ["Yes", "No"],
+          "supporting_option": "Yes"
+        },
+        {
+          "id": "q_sinus_eye_swelling",
+          "text": "Is there any noticeable swelling, redness, or pain around your eyes or difficulty moving your eyes?",
+          "type": "YES_NO",
+          "options": ["No", "Yes"],
+          "red_flag_value": "Yes"
+        }
+      ]
+    },
+    "mild_constipation": {
+      "canonical_name": "Constipation",
+      "display_name": "Acute Uncomplicated Constipation",
+      "icd10_code": "K59.0",
+      "category": "HOME_CARE_SUPPORTED",
+      "required_symptoms": ["infrequent stools", "hard stools", "straining"],
+      "supporting_symptoms": ["mild abdominal bloating", "feeling of incomplete evacuation", "low fiber intake"],
+      "negative_discriminators": ["no severe abdominal distension", "no vomiting", "no rectal bleeding", "no involuntary weight loss"],
+      "exclusion_criteria": [
+        "Inability to pass flatus (gas) with severe progressive abdominal distension and vomiting (bowel obstruction)",
+        "Overt rectal bleeding or black tarry stools",
+        "Unexplained weight loss in individuals over 50 years"
+      ],
+      "red_flags": ["acute bowel obstruction", "rigid tender abdomen", "significant rectal bleeding"],
+      "min_age": 6,
+      "max_age": 85,
+      "treatment_protocol_id": "CONSTIPATION_PROTOCOL",
+      "guideline_citation": "NICE CKS Constipation in Adults / WHO Primary Care Guidelines",
+      "discriminating_questions": [
+        {
+          "id": "q_constipation_vomiting",
+          "text": "Are you experiencing repeated vomiting or severe, cramping abdominal pain where you cannot pass gas?",
+          "type": "YES_NO",
+          "options": ["No", "Yes"],
+          "red_flag_value": "Yes"
+        },
+        {
+          "id": "q_constipation_bleeding",
+          "text": "Have you noticed any blood mixed into your stool or dark black tarry stools?",
+          "type": "YES_NO",
+          "options": ["No", "Yes"],
+          "red_flag_value": "Yes"
+        }
+      ]
+    },
+    "ankle_sprain_minor": {
+      "canonical_name": "Ankle Sprain",
+      "display_name": "Minor Inversion Ankle Sprain",
+      "icd10_code": "S93.4",
+      "category": "HOME_CARE_SUPPORTED",
+      "required_symptoms": ["ankle pain", "mild swelling after twist"],
+      "supporting_symptoms": ["outer ankle tenderness", "bruising after twisting foot inwards"],
+      "negative_discriminators": ["able to bear weight for 4 steps", "no bony malleolar pain", "no deformity", "no numbness in toes"],
+      "exclusion_criteria": [
+        "Inability to bear weight immediately after injury AND take 4 steps in the assessment (Ottawa Ankle Rule positive)",
+        "Bone tenderness along posterior edge or tip of lateral/medial malleolus",
+        "Obvious bone deformity, open wound, or cold pale pulseless foot"
+      ],
+      "red_flags": ["ankle fracture", "syndesmotic rupture", "acute compartment syndrome"],
+      "min_age": 12,
+      "max_age": 75,
+      "treatment_protocol_id": "ANKLE_SPRAIN_PROTOCOL",
+      "guideline_citation": "Ottawa Ankle Decision Rules / NICE CKS Sprains and Strains",
+      "discriminating_questions": [
+        {
+          "id": "q_ankle_weight_bearing",
+          "text": "Are you able to take at least 4 steps and put weight on your injured foot?",
+          "type": "YES_NO",
+          "options": ["Yes, I can bear weight and walk 4 steps", "No, completely unable to bear weight"],
+          "supporting_option": "Yes, I can bear weight and walk 4 steps"
+        },
+        {
+          "id": "q_ankle_bone_pain",
+          "text": "Is the severe tenderness located directly on the hard ankle bones (malleoli) or on the soft ligaments on the outer side?",
+          "type": "SINGLE_CHOICE",
+          "options": ["Soft tissue / outer side of ankle", "Directly on the bone / point tenderness on bone"],
+          "supporting_option": "Soft tissue / outer side of ankle"
+        }
+      ]
+    },
+    "contact_dermatitis": {
+      "canonical_name": "Skin Allergy",
+      "display_name": "Localized Contact Dermatitis / Skin Allergy",
+      "icd10_code": "L23.9",
+      "category": "HOME_CARE_SUPPORTED",
+      "required_symptoms": ["itchy rash", "localized redness"],
+      "supporting_symptoms": ["mild swelling", "small bumps after contact with soap/metal/plant", "dry flaky patch"],
+      "negative_discriminators": ["no facial or lip swelling", "no wheezing or difficulty breathing", "no target lesions", "no skin sloughing"],
+      "exclusion_criteria": [
+        "Swelling of lips, tongue, uvula, or difficulty breathing (Anaphylaxis risk)",
+        "Rapidly spreading blistering or skin detachment (SJS / TEN risk)",
+        "Purpuric, dark purple non-blanching spots (Meningococcemia risk)"
+      ],
+      "red_flags": ["anaphylaxis", "angioedema", "toxic epidermal necrolysis", "petechial/purpuric rash"],
+      "min_age": 5,
+      "max_age": 85,
+      "treatment_protocol_id": "SKIN_ALLERGY_PROTOCOL",
+      "guideline_citation": "British Association of Dermatologists Guidelines / NICE CKS Contact Dermatitis",
+      "discriminating_questions": [
+        {
+          "id": "q_rash_breathing",
+          "text": "Do you have any swelling of your lips, face, or throat, or any difficulty breathing or wheezing?",
+          "type": "YES_NO",
+          "options": ["No", "Yes"],
+          "red_flag_value": "Yes"
+        },
+        {
+          "id": "q_rash_blistering",
+          "text": "Is the rash causing skin peeling, large widespread fluid blisters, or dark non-fading purple spots?",
+          "type": "YES_NO",
+          "options": ["No, mild itchy red patch", "Yes, severe blistering or purple spots"],
+          "red_flag_value": "Yes, severe blistering or purple spots"
+        }
+      ]
+    },
+    "costochondritis": {
+      "canonical_name": "Costochondritis",
+      "display_name": "Chest Wall Musculoskeletal Strain (Costochondritis)",
+      "icd10_code": "M94.0",
+      "category": "HOME_CARE_SUPPORTED",
+      "required_symptoms": ["localized chest wall tenderness to palpation"],
+      "supporting_symptoms": ["pain reproduced by pressing ribs/sternum", "sharp pain with deep breath", "soreness after upper body exercise"],
+      "negative_discriminators": ["no radiation to left arm or jaw", "no diaphoresis or cold sweats", "no breathlessness", "no syncope", "no fever"],
+      "exclusion_criteria": [
+        "Crushing central chest heaviness, pressure, or tightness",
+        "Radiation to left arm, neck, or jaw",
+        "Accompanied by sweating, breathlessness, nausea, or dizziness",
+        "Pain not reproduced by pressing on the chest wall"
+      ],
+      "red_flags": ["acute myocardial infarction", "pulmonary embolism", "aortic dissection", "pneumothorax"],
+      "min_age": 16,
+      "max_age": 65,
+      "treatment_protocol_id": "COSTOCHONDRITIS_PROTOCOL",
+      "guideline_citation": "AAFP Guidelines on Chest Wall Pain / ACC/AHA Chest Pain Guidelines",
+      "discriminating_questions": [
+        {
+          "id": "q_costo_palpation",
+          "text": "When you firmly press your finger against your ribs or breastbone, does that exact pressure reproduce your chest pain?",
+          "type": "YES_NO",
+          "options": ["Yes, pressing on the bone/rib hurts", "No, pressing does not change the internal pain"],
+          "supporting_option": "Yes, pressing on the bone/rib hurts"
+        },
+        {
+          "id": "q_costo_cardiac_screen",
+          "text": "Does the pain radiate to your left arm, neck, or jaw, or are you having cold sweat, nausea, or shortness of breath?",
+          "type": "YES_NO",
+          "options": ["No", "Yes"],
+          "red_flag_value": "Yes"
+        }
+      ]
+    },
+    "lower_back_strain": {
+      "canonical_name": "Lower Back Pain",
+      "display_name": "Acute Mechanical Low Back Strain",
+      "icd10_code": "M54.5",
+      "category": "HOME_CARE_SUPPORTED",
+      "required_symptoms": ["lumbar back ache", "back soreness"],
+      "supporting_symptoms": ["pain after heavy lifting", "stiffness after sitting", "muscle spasm in lumbar region"],
+      "negative_discriminators": ["no radiating leg pain below knee", "no numbness in groin or legs", "no loss of bowel or bladder control", "no fever"],
+      "exclusion_criteria": [
+        "Loss of bowel or bladder control, or numbness in the saddle area (Cauda Equina Syndrome)",
+        "Progressive weakness in legs, foot drop, or numbness shooting below the knee (Sciatica / Disc Herniation)",
+        "Fever with severe localized spinal tenderness (Spinal Epidural Abscess / Osteomyelitis)",
+        "Major high-velocity spinal trauma or fall from height"
+      ],
+      "red_flags": ["cauda equina syndrome", "saddle anesthesia", "progressive motor weakness", "spinal infection", "spinal fracture"],
+      "min_age": 18,
+      "max_age": 70,
+      "treatment_protocol_id": "BACK_STRAIN_PROTOCOL",
+      "guideline_citation": "NICE Guideline [NG59] Low Back Pain and Sciatica / ACP Clinical Guidelines",
+      "discriminating_questions": [
+        {
+          "id": "q_back_cauda_equina",
+          "text": "Have you noticed any loss of bowel/bladder control or numbness in your groin/saddle area?",
+          "type": "YES_NO",
+          "options": ["No", "Yes"],
+          "red_flag_value": "Yes"
+        },
+        {
+          "id": "q_back_radiation",
+          "text": "Is the back pain radiating down your leg below your knee with numbness or tingling?",
+          "type": "YES_NO",
+          "options": ["No, pain stays in lower back/buttock", "Yes, shooting down leg past knee"],
+          "supporting_option": "No, pain stays in lower back/buttock"
+        },
+        {
+          "id": "q_back_trigger",
+          "text": "Did the back pain start after lifting, bending, sports, or awkward physical movement?",
+          "type": "SINGLE_CHOICE",
+          "options": ["Yes, clearly followed lifting or physical effort", "Started gradually without known trigger", "Began after direct impact or fall"],
+          "supporting_option": "Yes, clearly followed lifting or physical effort"
+        }
+      ]
+    },
+    "viral_pharyngitis": {
+      "canonical_name": "Sore Throat",
+      "display_name": "Acute Viral Pharyngitis / Sore Throat",
+      "icd10_code": "J02.9",
+      "category": "HOME_CARE_SUPPORTED",
+      "required_symptoms": ["sore throat", "throat irritation"],
+      "supporting_symptoms": ["scratchy throat", "mild pain with swallowing", "associated runny nose or cough", "sneezing"],
+      "negative_discriminators": ["no difficulty swallowing saliva", "no breathing difficulty", "no severe one-sided neck swelling", "no high fever >39C without cough"],
+      "exclusion_criteria": [
+        "Inability to swallow saliva or drooling (Peritonsillar Abscess / Epiglottitis)",
+        "Stridor, breathing difficulty, or inability to open mouth (Trismus)",
+        "Severe unilateral throat swelling or deviated uvula"
+      ],
+      "red_flags": ["epiglottitis", "peritonsillar abscess (Quinsy)", "retropharyngeal abscess", "stridor"],
+      "min_age": 6,
+      "max_age": 85,
+      "treatment_protocol_id": "SORE_THROAT_PROTOCOL",
+      "guideline_citation": "NICE Guideline [NG84] Sore Throat / Centor / McIsaac Clinical Scoring Criteria",
+      "discriminating_questions": [
+        {
+          "id": "q_throat_swallow_airway",
+          "text": "Can you swallow your own saliva normally, and is your breathing completely normal without any whistling noise (stridor)?",
+          "type": "YES_NO",
+          "options": ["Yes, I can swallow and breathe normally", "No, struggling to swallow saliva or breathe"],
+          "red_flag_value": "No, struggling to swallow saliva or breathe"
+        },
+        {
+          "id": "q_throat_associated_viral",
+          "text": "Do you also have a cough, runny nose, or sneezing along with the sore throat?",
+          "type": "YES_NO",
+          "options": ["Yes, also have cough / cold signs", "No, only isolated severe throat pain with high fever"],
+          "supporting_option": "Yes, also have cough / cold signs"
+        },
+        {
+          "id": "q_throat_duration",
+          "text": "How long have you had this sore throat?",
+          "type": "DURATION_SELECTOR",
+          "options": ["1 to 3 days", "4 to 7 days", "More than 10 days"]
+        }
+      ]
+    },
+    "mild_diarrhea": {
+      "canonical_name": "Diarrhea",
+      "display_name": "Mild Acute Gastroenteritis / Non-Invasive Diarrhea",
+      "icd10_code": "A09",
+      "category": "HOME_CARE_SUPPORTED",
+      "required_symptoms": ["loose stools", "mild diarrhea"],
+      "supporting_symptoms": ["mild abdominal rumbling", "watery stools < 4 times/day", "tolerating oral fluids"],
+      "negative_discriminators": ["no blood in stool", "no black tarry stool", "no high fever >38.5C", "no severe dehydration", "no severe constant abdominal pain"],
+      "exclusion_criteria": [
+        "Visible bright red blood or dark black tarry material in stool (Invasive bacterial enteritis / Dysentery)",
+        "Signs of severe dehydration (severe dizziness on standing, dry mouth, no urine for >8 hours)",
+        "Severe continuous localized abdominal pain or rigid abdomen",
+        "Diarrhea lasting longer than 7 days"
+      ],
+      "red_flags": ["dysentery with overt hematochezia", "severe dehydration", "hypovolemic shock", "acute abdomen"],
+      "min_age": 12,
+      "max_age": 75,
+      "treatment_protocol_id": "DIARRHEA_PROTOCOL",
+      "guideline_citation": "WHO Guidelines on the Treatment of Diarrhoea / ACG Clinical Guideline: Acute Diarrheal Infections",
+      "discriminating_questions": [
+        {
+          "id": "q_diarrhea_blood",
+          "text": "Have you seen any red blood, pus, or black tarry material in your stool?",
+          "type": "YES_NO",
+          "options": ["No blood in stool", "Yes, visible blood or black stool"],
+          "red_flag_value": "Yes, visible blood or black stool"
+        },
+        {
+          "id": "q_diarrhea_hydration",
+          "text": "Are you able to drink fluids, and are you urinating at least every few hours without severe dizziness?",
+          "type": "YES_NO",
+          "options": ["Yes, drinking fluids normally and urinating", "No, cannot keep fluids down / not urinating"],
+          "supporting_option": "Yes, drinking fluids normally and urinating"
+        },
+        {
+          "id": "q_diarrhea_duration",
+          "text": "How long have you had loose stools?",
+          "type": "DURATION_SELECTOR",
+          "options": ["Less than 24 hours", "1 to 2 days", "3 to 6 days", "More than a week"]
+        }
+      ]
+    },
+    "allergic_rhinitis": {
+      "canonical_name": "Allergic Rhinitis",
+      "display_name": "Mild Allergic Rhinitis / Seasonal Allergies",
+      "icd10_code": "J30.9",
+      "category": "HOME_CARE_SUPPORTED",
+      "required_symptoms": ["sneezing", "clear runny nose", "itchy eyes"],
+      "supporting_symptoms": ["nasal itching", "watery eyes", "symptoms trigger around pollen/dust/pets"],
+      "negative_discriminators": ["no fever", "no purulent thick nasal discharge", "no facial swelling", "no shortness of breath"],
+      "exclusion_criteria": [
+        "Facial cellulitis or periorbital swelling",
+        "Associated wheezing or asthma exacerbation",
+        "Unilateral foul-smelling nasal discharge in children"
+      ],
+      "red_flags": ["anaphylaxis", "acute asthma exacerbation", "periorbital cellulitis"],
+      "min_age": 6,
+      "max_age": 80,
+      "treatment_protocol_id": "ALLERGIC_RHINITIS_PROTOCOL",
+      "guideline_citation": "ARIA Guidelines / AAO-HNS Allergic Rhinitis Clinical Guideline",
+      "discriminating_questions": [
+        {
+          "id": "q_allergy_triggers",
+          "text": "Are your sneezing and clear runny nose accompanied by itchy/watery eyes or triggered by dust/pollen/pets?",
+          "type": "YES_NO",
+          "options": ["Yes, itchy eyes and clear discharge", "No itchy eyes, thick colored mucus with fever"],
+          "supporting_option": "Yes, itchy eyes and clear discharge"
+        },
+        {
+          "id": "q_allergy_fever",
+          "text": "Do you have any measured fever or facial swelling?",
+          "type": "YES_NO",
+          "options": ["No fever or swelling", "Yes, high fever"]
+        }
+      ]
+    },
+    "superficial_thermal_burn": {
+      "canonical_name": "Superficial Thermal Burn",
+      "display_name": "Minor / Superficial Thermal Burn",
+      "icd10_code": "T30.1",
+      "category": "HOME_CARE_SUPPORTED",
+      "required_symptoms": ["burn_injury", "thermal_burn", "skin_pain"],
+      "supporting_symptoms": ["redness", "mild swelling", "small intact blisters", "hot skin sensation", "pain touching surface"],
+      "negative_discriminators": ["no charred or white skin", "no numbness in burn area", "no inhalation of smoke", "burn area under 10 percent"],
+      "exclusion_criteria": [
+        "Burn covering > 10% total body surface area (> 5% in young children or elderly)",
+        "Burns involving the face, airway, hands/flexor surfaces, feet, or genitals",
+        "Full-thickness burns with charred, leathery, or numb skin",
+        "Chemical, high-voltage electrical, or steam inhalation injury"
+      ],
+      "red_flags": ["circumferential burn", "inhalation injury", "facial burn", "full thickness burn", "spreading cellulitis"],
+      "min_age": 2,
+      "max_age": 85,
+      "treatment_protocol_id": "THERMAL_BURN_PROTOCOL",
+      "guideline_citation": "ABA Burn Management Practice Guidelines / WHO First Aid / British Burn Association",
+      "discriminating_questions": [
+        {
+          "id": "q_burn_source",
+          "text": "What caused the burn injury?",
+          "type": "SINGLE_CHOICE",
+          "options": ["Hot object, flame contact, or hot liquid splash (minor)", "Chemical spill or high-voltage electric shock", "Smoke/fire in an enclosed room with cough or soot in nose/mouth"],
+          "red_flag_value": "Chemical spill or high-voltage electric shock"
+        },
+        {
+          "id": "q_burn_appearance",
+          "text": "What does the burned area look like and feel like?",
+          "type": "SINGLE_CHOICE",
+          "options": ["Red, tender, and painful with or without small intact blisters", "Charred, white, waxy, leathery, and completely painless/numb"],
+          "supporting_option": "Red, tender, and painful with or without small intact blisters",
+          "red_flag_value": "Charred, white, waxy, leathery, and completely painless/numb"
+        },
+        {
+          "id": "q_burn_area",
+          "text": "Is the burn larger than the palm of your hand, or located on your face, neck, or groin?",
+          "type": "YES_NO",
+          "options": ["No, small isolated area", "Yes, large area or on face/neck/groin"],
+          "red_flag_value": "Yes, large area or on face/neck/groin"
+        }
+      ]
+    }
+  }
+}

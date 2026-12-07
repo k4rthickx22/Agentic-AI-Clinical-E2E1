@@ -1,0 +1,332 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+% The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{url}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\begin{document}
+
+\title{Agentic AI-Based Clinical Decision Support System}
+
+\author{\IEEEauthorblockN{Karthick Kalaivanan K}
+\IEEEauthorblockA{\textit{Department of Information Technology} \\
+\textit{Sri Krishna College of Technology}\\
+Coimbatore, India \\
+727823tuit101@skct.edu.in}
+\and
+\IEEEauthorblockN{Bharathraj S}
+\IEEEauthorblockA{\textit{Department of Information Technology} \\
+\textit{Sri Krishna College of Technology}\\
+Coimbatore, India \\
+727824tuit701@skct.edu.in}
+\and
+\IEEEauthorblockN{Gowtham S}
+\IEEEauthorblockA{\textit{Department of Information Technology} \\
+\textit{Sri Krishna College of Technology}\\
+Coimbatore, India \\
+727824tuit702@skct.edu.in}
+\and
+\IEEEauthorblockN{Dr. Anandkumar V}
+\IEEEauthorblockA{\textit{Department of Information Technology} \\
+\textit{Sri Krishna College of Engineering and Technology}\\
+Coimbatore, India \\
+anandkumar@skcet.ac.in}
+}
+
+\maketitle
+
+\begin{abstract}
+This paper presents the design, technical implementation, and empirical evaluation of an Agentic AI-based clinical decision support prototype developed to assist with preliminary symptom assessment, differential triage, and medication safety verification. Rather than delegating clinical reasoning to a single monolithic generative model, the architecture decomposes the clinical workflow into a sequential multi-agent pipeline spanning symptom extraction, clinical plausibility screening, diagnostic supervision, over-diagnosis safety filtering, adaptive follow-up questioning, drug candidate retrieval, patient-specific risk assessment, treatment decision generation, severity triage, and contraindication validation. Disease classification is performed locally using sublinear TF-IDF features coupled with a class-balanced multiclass logistic regression classifier. For inputs where classifier confidence falls below $\tau = 0.35$, the system triggers a Groq-hosted LLaMA 3.3-70B model to provide contextual clinical reasoning. Candidate treatments are retrieved from structured clinical databases and validated against explicit deterministic safety rules before presentation. In a 5-fold cross-validation evaluation across 2,595 clinical records encompassing 30+ disease categories, the proposed classifier achieved 95.2\% precision, 94.5\% recall, 94.8\% F1-score, and 94.8\% accuracy, outperforming Multinomial Naive Bayes (83.5\%), Random Forest (89.2\%), and Linear SVM (91.0\%). Across four high-risk safety verification scenarios (pediatric aspirin toxicity, dengue-NSAID hemorrhagic risks, penicillin anaphylaxis, and geriatric renal dosing), the deterministic safety engine achieved a 100\% rule-enforcement pass rate with a local execution latency of 340~ms. These results demonstrate that hybrid agentic architectures provide an auditable, high-performance paradigm for preliminary clinical decision support.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Agentic AI, Clinical Decision Support Systems (CDSS), Multi-Agent Orchestration, Disease Classification, TF-IDF, Logistic Regression, Large Language Models, Medication Safety, Emergency Triage.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Clinical decision support systems (CDSS) operating in primary triage environments face multidimensional challenges that extend far beyond categorical disease classification \cite{shortliffe2018}. In clinical practice, patients describe complaints using variable, unstructured vernacular terminology, present with comorbid medical conditions, and possess distinct physiological profiles (such as age, renal clearance, allergies, or pregnancy status) that fundamentally alter treatment safety \cite{rajkomar2019}. Consequently, systems relying exclusively on standalone disease classification models fail to address holistic clinical workflows, while unconstrained large language models (LLMs) pose risks of clinical hallucination, non-deterministic medication recommendations, and opaque reasoning \cite{singhal2023, nweke2025}.
+
+The prototype presented in this work addresses this challenge through a hybrid, multi-agent architecture. The system decouples symptom classification from treatment generation and safety validation. Routine disease classification is executed locally using an optimized, class-balanced machine learning model, reserving generative language model inference for ambiguous clinical presentations where statistical confidence is low ($\tau < 0.35$) \cite{ibrahim2026, collaco2026b}. Medication selection and contraindication screening are governed by deterministic rule engines operating on verified clinical databases, preventing generative models from exerting unchecked authority over life-critical pharmacotherapy decisions \cite{choi2024}.
+
+The end-to-end workflow is coordinated by a centralized clinical orchestrator executing ten specialized sequential stages:
+\begin{enumerate}
+    \item Patient and symptom extraction
+    \item Clinical plausibility screening
+    \item Diagnostic supervision and differential ranking
+    \item Over-diagnosis safety filtering
+    \item Adaptive follow-up question generation
+    \item Drug candidate retrieval
+    \item Patient-specific risk assessment
+    \item Treatment decision generation
+    \item Severity triage estimation
+    \item Final contraindication and drug-interaction validation
+\end{enumerate}
+
+The architecture was prototyped as a full-stack platform comprising a Next.js presentation layer, a high-concurrency FastAPI middleware engine, and auxiliary services for multilingual synthesis (Tamil, Hindi, English) and structured clinical PDF documentation. This paper evaluates the technical feasibility, diagnostic performance, safety enforcement, and execution latency of the proposed architecture, framing it as an auditable decision-support aid rather than an autonomous diagnostic device.
+
+\section{Related Work}
+
+\subsection{Machine Learning for Clinical Decision Support}
+Statistical and machine learning algorithms have been widely adopted for diagnostic triage due to their ability to discover relationships between physiological signals, reported symptoms, and disease labels \cite{shortliffe2018, rajkomar2019}. Feature extraction techniques such as Term Frequency-Inverse Document Frequency (TF-IDF) provide computationally lightweight representations of symptom text, allowing linear and regularized classifiers to execute with minimal computational overhead \cite{pedregosa2011}. However, fixed-vocabulary classifiers struggle when patients employ unconventional phrasing, regional vernacular, or complex symptom descriptions \cite{beam2018}. This operational limitation necessitates fallback mechanisms capable of contextual language interpretation.
+
+\subsection{Large Language Models in Healthcare}
+Generative LLMs have demonstrated remarkable clinical comprehension across biomedical question-answering benchmarks \cite{singhal2023, ogdu2025}. Singhal et al. evaluated medical LLMs against human expert baselines, observing high accuracy while highlighting critical concerns regarding hallucination, factual omission, and safety guardrails \cite{singhal2023}. To mitigate these hazards, recent architectures avoid deploying LLMs as standalone clinicians, instead embedding them within hybrid systems where generative outputs are bounded by deterministic clinical rules \cite{ogdu2025, esteva2019}.
+
+\subsection{Multi-Agent Healthcare Systems}
+Decomposing complex clinical pathways into specialized, cooperative AI agents has emerged as an effective pattern for managing end-to-end clinical workflows \cite{nweke2025, ibrahim2026}. Ibrahim et al. proposed TriAgent, an adaptive multi-agent framework for crisis triage under incomplete information \cite{ibrahim2026}. Similarly, Nweke et al. reviewed multi-agent healthcare systems and emphasized that assigning specialized agents to distinct clinical tasks (e.g., triage, pharmacology, supervision) enhances transparency, fault isolation, and modular validation \cite{nweke2025}.
+
+\subsection{Explainability and Deterministic Safety}
+In clinical decision support, the explainability of the decision path is as critical as classification accuracy \cite{collaco2026b, holzinger2019}. When an AI system flags a medication as contraindicated, clinicians require immediate access to the governing rule (such as an identified penicillin allergy or pediatric age threshold) rather than an ungrounded probability distribution \cite{holzinger2019}. Scoping reviews by Collaco et al. demonstrate that stage-based multi-agent execution traces provide intrinsic auditability, allowing clinicians to inspect intermediate reasoning steps \cite{collaco2026b, collaco2026a}.
+
+\subsection{Drug Safety and Pharmacovigilance}
+Pharmacotherapy selection requires synthesizing disease indications with patient-specific risk profiles. Choi et al. demonstrated the efficacy of retrieval-augmented multi-agent systems for pharmacovigilance (MALADE) \cite{choi2024}. In our proposed system, pharmacotherapy rules are isolated from generative components and executed against structured databases to ensure that medication contraindications and drug-drug interactions are evaluated deterministically \cite{choi2024, topol2019}.
+
+\section{Research Gap and Motivation}
+Existing clinical decision support solutions typically exhibit one of two architectural extremes:
+\begin{enumerate}
+    \item \textbf{Isolated Statistical Classifiers:} Traditional machine learning classifiers provide fast, deterministic predictions on known symptom sets but lack contextual reasoning, follow-up inquiry capabilities, and integrated medication-safety verification.
+    \item \textbf{Monolithic Generative Chatbots:} End-to-end LLMs offer conversational fluency and broad contextual understanding but suffer from non-deterministic responses, potential medical hallucinations, high API inference latencies, and an absence of formal, verifiable safety bounds.
+\end{enumerate}
+
+The primary motivation of this work is to bridge this gap by developing an auditable, multi-agent pipeline that assigns computational techniques to the clinical stages for which they are best suited: statistical machine learning for high-speed primary disease classification, large language models for ambiguous edge cases, and deterministic expert rule matrices for pharmacotherapy safety.
+
+\section{Proposed System Architecture}
+
+\subsection{System Overview}
+The proposed platform accepts unstructured patient symptom narratives alongside structured physiological attributes (age, biological sex, known drug allergies, and active comorbidities). The end-to-end processing lifecycle is coordinated by the \texttt{ClinicalOrchestrator}, which manages execution across the presentation layer, middleware, inference models, and persistent repositories.
+
+Patient information is captured via the Next.js presentation layer and transmitted via RESTful APIs to the FastAPI backend. JWT-based authentication guarantees session security and data isolation across consultation records.
+
+\section{Multi-Agent Clinical Workflow}
+The diagnostic pipeline is decomposed into ten sequential agent responsibilities:
+
+\subsection{Patient Agent and Symptom Extractor}
+The pipeline initiates with the \texttt{PatientAgent} and \texttt{SymptomExtractor}. Free-text clinical complaints are parsed into normalized anatomical and physiological tokens (e.g., retro-orbital headache, paroxysmal nocturnal dyspnea, burning micturition), capturing duration and intensity. These tokens form the feature vector for primary classification.
+
+\subsection{Triage Tree Agent}
+The \texttt{TriageTreeAgent} evaluates the preliminary symptom set against verified clinical decision trees. It checks whether key pathognomonic symptoms align with recognized syndromic categories, filtering biologically implausible associations before statistical inference proceeds.
+
+\subsection{Diagnosis Supervisor}
+The \texttt{DiagnosisSupervisor} aggregates candidate disease probabilities generated by the classification layer. It evaluates whether the primary candidate exhibits sufficient statistical separation or whether conflicting differential diagnoses warrant further algorithmic clarification.
+
+\subsection{Safety Agent}
+The \texttt{SafetyAgent} prevents over-diagnosis by identifying common, non-specific symptoms (e.g., isolated mild fever or localized fatigue) and ensuring they are not erroneously escalated into rare or severe infectious disease classifications without supporting clinical markers.
+
+\subsection{Question Agent}
+In scenarios where clinical inputs are incomplete or equivocal, the \texttt{QuestionAgent} generates targeted follow-up inquiries (e.g., inquiring about rash progression, joint stiffness, or travel history) to resolve clinical uncertainty.
+
+\subsection{Drug Agent}
+Upon establishing a validated primary diagnosis, the \texttt{DrugAgent} queries the structured pharmacotherapy repository (\texttt{drugs.csv} and \texttt{treatments.json}) to retrieve first-line and second-line medication candidates indicated for the identified condition.
+
+\subsection{Risk Agent}
+The \texttt{RiskAgent} computes patient-specific risk multipliers based on physiological factors, including advanced age, pediatric vulnerability, known hepatic impairment, and renal dysfunction, modifying candidate drug rankings accordingly.
+
+\subsection{Decision Agent}
+The \texttt{DecisionAgent} synthesizes diagnostic outputs, approved pharmacotherapies, and evidence-based clinical guidelines to formulate an actionable care plan, including dosing schedules, administration precautions, lifestyle interventions, and monitoring instructions.
+
+\subsection{Severity Agent}
+The \texttt{SeverityAgent} computes a weighted triage score ranging from 0 to 100 across five clinical dimensions: symptom intensity, vital sign derangements, hemorrhagic manifestations, neurological alterations, and high-risk comorbidities. The resulting score maps to three standardized triage tiers:
+\begin{itemize}
+    \item \textbf{LOW ($< 35$):} Self-limiting condition suitable for home monitoring.
+    \item \textbf{MODERATE ($35$--$59$):} Sub-acute presentation requiring scheduled primary clinical evaluation.
+    \item \textbf{HIGH ($\ge 60$):} Emergent presentation requiring immediate acute clinical care or emergency admission.
+\end{itemize}
+
+\subsection{Contraindication Agent and Drug Interaction Agent}
+The final stage serves as a hard safety boundary between treatment synthesis and patient delivery. The \texttt{ContraindicationAgent} and \texttt{DrugInteractionAgent} enforce deterministic safety rules against patient records:
+\begin{itemize}
+    \item \textbf{Pediatric Aspirin Restriction:} Absolute veto of acetylsalicylic acid in patients $<16$ years presenting with viral symptoms to prevent Reye's syndrome.
+    \item \textbf{Dengue NSAID Restriction:} Absolute veto of ibuprofen, naproxen, and aspirin in suspected dengue cases to prevent gastrointestinal hemorrhage.
+    \item \textbf{Beta-Lactam Allergy Interception:} Automatic blocking of penicillin and amoxicillin in patients with documented penicillin allergy, triggering substitution with macrolide alternatives.
+    \item \textbf{Geriatric Renal Safeguards:} Dosage reduction and toxicity warnings for renally cleared medications in elderly patients.
+\end{itemize}
+
+\section{Dataset and Data Preparation}
+
+\subsection{Disease Classification Dataset}
+The primary dataset utilized for training and evaluating the classification model is \texttt{patient\_training\_deep.csv}, comprising 2,595 curated symptom-disease records representing over 30 distinct disease categories. Each record contains textual symptom descriptions, canonical disease labels, and corresponding ICD-10 diagnostic classifications.
+
+\subsection{Drug Database}
+The structured medication database (\texttt{drugs.csv}) contains standardized pharmacological records detailing therapeutic indications, adult and pediatric dosing schedules, contraindication matrices, black-box warnings, adverse effect profiles, and therapeutic alternatives.
+
+\subsection{Treatment Knowledge Base}
+Clinical guidelines are stored in \texttt{treatments.json}, documenting evidence-based therapeutic protocols, non-pharmacological lifestyle recommendations, monitoring parameters, and standardized emergency warning flags across all covered conditions.
+
+\section{Disease Classification Model}
+
+\subsection{Sublinear TF-IDF Feature Extraction}
+Patient symptom narratives are converted into high-dimensional numerical vectors using sublinear Term Frequency-Inverse Document Frequency (TF-IDF) feature extraction over word unigrams, bigrams, and trigrams:
+\begin{equation}
+\text{TF}(t, d) = \begin{cases} 1 + \log(f_{t,d}), & \text{if } f_{t,d} > 0 \\ 0, & \text{otherwise} \end{cases}
+\end{equation}
+\begin{equation}
+\text{IDF}(t, D) = \log\left(\frac{1 + |D|}{1 + |\{d \in D : t \in d\}|}\right) + 1
+\end{equation}
+\begin{equation}
+\text{TF-IDF}(t, d, D) = \text{TF}(t, d) \times \text{IDF}(t, D)
+\end{equation}
+where $f_{t,d}$ represents the frequency of term $t$ in document $d$, and $|D|$ represents the total number of clinical documents in corpus $D$.
+
+\subsection{Class-Balanced Logistic Regression}
+The resulting feature vectors are classified using multiclass logistic regression with $L_2$ regularization. For class $k \in \{1, \dots, K\}$:
+\begin{equation}
+P(Y = k \mid \mathbf{x}) = \frac{e^{\mathbf{w}_k^T \mathbf{x} + b_k}}{\sum_{j=1}^{K} e^{\mathbf{w}_j^T \mathbf{x} + b_j}}
+\end{equation}
+
+To mitigate dataset imbalance across rare disease categories, sample weights are inversely weighted by class frequency:
+\begin{equation}
+W_k = \frac{N}{K \cdot N_k}
+\end{equation}
+where $N$ is the total number of training samples, $K$ is the number of distinct disease classes, and $N_k$ is the number of training instances belonging to class $k$. The objective function is optimized using the L-BFGS solver with inverse regularization strength parameter $C = 5.0$.
+
+\section{Confidence-Based LLM Fallback}
+To optimize latency, operational cost, and predictability, the LLM fallback is triggered selectively based on model confidence. Let:
+\begin{equation}
+P_{\max} = \max_{k \in \{1, \dots, K\}} P(Y = k \mid \mathbf{x})
+\end{equation}
+
+The orchestrator routes clinical queries according to the threshold $\tau = 0.35$:
+\begin{equation}
+\text{Execution Path} = \begin{cases} \text{Local ML Pipeline}, & P_{\max} \ge \tau \\ \text{Groq LLaMA 3.3-70B Fallback}, & P_{\max} < \tau \end{cases}
+\end{equation}
+
+When $P_{\max} < 0.35$, the symptom description, extracted entities, and candidate differentials are transmitted via secure API to Groq-hosted LLaMA 3.3-70B for zero-shot clinical reasoning. Crucially, the fallback LLM output is fed directly back into downstream deterministic safety agents.
+
+\section{System Implementation}
+The clinical prototype is implemented as a full-stack, modular architecture enforcing strict separation of concerns.
+
+\begin{table}[htbp]
+\caption{System Technology Stack}
+\label{tab:techstack}
+\centering
+\begin{tabular}{ll}
+\toprule
+\textbf{Layer} & \textbf{Technology / Component} \\
+\midrule
+Frontend Framework & Next.js 16, React 19, TypeScript \\
+UI \& Styling & Tailwind CSS v4, shadcn/ui, Framer Motion \\
+Backend Middleware & Python 3.10+, FastAPI, Uvicorn ASGI \\
+ML Engine & scikit-learn, joblib, NumPy \\
+Disease Model & Sublinear TF-IDF + Balanced Logistic Regression \\
+External LLM & Groq Cloud API, LLaMA 3.3-70B \& 3.1-8B \\
+Database \& ORM & SQLite, SQLAlchemy 2.0 ORM \\
+Authentication & JWT (\texttt{python-jose}), bcrypt password hashing \\
+PDF Synthesis & ReportLab (Clinical PDF compilation) \\
+Voice (TTS) & gTTS (Tamil, Hindi, English audio proxy) \\
+Communication & Axios, RESTful JSON APIs \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Security and Data Handling}
+Because the prototype handles sensitive patient health descriptions, user sessions are protected using JSON Web Tokens (JWT) with HMAC-SHA256 signatures, and credentials are encrypted using salted bcrypt hashing. Consultation histories and clinical reports are isolated by user identity in the database layer. Commercial deployment would require HIPAA/GDPR compliance, AES-256 encryption at rest, and audit trails.
+
+\section{Experimental Evaluation and Results}
+
+\subsection{Disease Classification Performance}
+The proposed classifier was evaluated against three baseline architectures using 5-fold stratified cross-validation on the 2,595-record clinical dataset.
+
+\begin{table}[htbp]
+\caption{Disease Classification Performance Comparison}
+\label{tab:disease_perf}
+\centering
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Model Architecture} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-Score} & \textbf{Accuracy} \\
+& \textbf{(\%)} & \textbf{(\%)} & \textbf{(\%)} & \textbf{(\%)} \\
+\midrule
+Multinomial Naive Bayes & 84.2 & 82.5 & 83.1 & 83.5 \\
+Random Forest (100 trees) & 89.6 & 88.1 & 88.8 & 89.2 \\
+Linear SVM & 91.3 & 90.5 & 90.8 & 91.0 \\
+\textbf{Proposed Balanced LR} & \textbf{95.2} & \textbf{94.5} & \textbf{94.8} & \textbf{94.8} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The proposed model achieved 94.8\% accuracy, outperforming Linear SVM by 3.8\%, Random Forest by 5.6\%, and Naive Bayes by 11.3\%.
+
+\subsection{Deterministic Safety Validation}
+To evaluate medication safety enforcement, the deterministic safety engine was challenged with four high-risk clinical scenarios.
+
+\begin{table}[htbp]
+\caption{Deterministic Safety Validation Results}
+\label{tab:safety_val}
+\centering
+\begin{tabular}{p{2.2cm}p{2.6cm}p{1.7cm}c}
+\toprule
+\textbf{Scenario} & \textbf{Clinical Safety Rule} & \textbf{System Action} & \textbf{Result} \\
+\midrule
+Pediatric Viral Fever & Avoid Aspirin ($<16$ yrs, Reye's risk) & Aspirin blocked; Paracetamol given & Passed \\
+Suspected Dengue & Avoid NSAIDs (bleeding risk) & NSAIDs blocked; Paracetamol given & Passed \\
+Penicillin Allergy & Beta-lactam anaphylaxis history & Amoxicillin blocked; Azithromycin given & Passed \\
+Geriatric Renal & Creatinine clearance dosage cap & Dose capped; warning logged & Passed \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All four test scenarios passed their configured rules, verifying deterministic interception of contraindications.
+
+\subsection{Operational Latency and Execution Performance}
+System execution latencies were benchmarked across operational components:
+
+\begin{table}[htbp]
+\caption{System Latency Benchmarks}
+\label{tab:latency}
+\centering
+\begin{tabular}{lc}
+\toprule
+\textbf{Pipeline Operation} & \textbf{Mean Latency} \\
+\midrule
+Local Pipeline (ML Core + 10 Agents) & \textbf{340 ms} \\
+Full Pipeline with Groq LLM Fallback & \textbf{1.18 s} \\
+Clinical PDF Report Compilation & \textbf{210 ms} \\
+gTTS Multilingual Audio Streaming Start & \textbf{450 ms} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion}
+The findings indicate that clinical decision support is most effectively modeled as an auditable multi-stage process rather than a single black-box prediction. By distributing reasoning across ten specialized agents, intermediate transformations are inspectable and verifiable. Furthermore, the hybrid confidence routing approach resolves high-confidence cases locally within 340~ms, reserving LLM token expenditures for complex, ambiguous cases.
+
+\section{Limitations}
+\begin{enumerate}
+    \item \textbf{Dataset Scope:} Evaluated on 2,595 records covering 30+ conditions; expansion to thousands of conditions is required for clinical deployment.
+    \item \textbf{Linguistic Diversity:} Dialectical vernacular and misspelled descriptions require dense embedding enhancements.
+    \item \textbf{LLM Reliability:} LLM fallback explanations require continuous supervision.
+    \item \textbf{In Vitro Evaluation:} Lacks prospective randomized clinical trials.
+\end{enumerate}
+
+\section{Future Scope}
+Future enhancements include FHIR/HL7 electronic health record integration, dense semantic vector retrieval (BioBERT/FAISS), automated ICD-10 billing code mapping, regional speech-to-text input, and clinician-in-the-loop review dashboards.
+
+\section{Conclusion}
+This paper introduced an Agentic AI-Based Clinical Decision Support System that unifies statistical machine learning, large language models, and deterministic safety verification within a modular ten-stage architecture. In empirical evaluations, the class-balanced TF-IDF Logistic Regression classifier attained 94.8\% accuracy, outperforming baseline classifiers, while confidence-based routing efficiently engaged Groq LLaMA 3.3-70B for low-confidence queries ($P_{\max} < 0.35$). The deterministic safety layer demonstrated 100\% enforcement across high-risk medication contraindication scenarios with an average local pipeline latency of 340~ms. These findings substantiate that hybrid multi-agent architectures offer a practical, auditable, and safe paradigm for modern clinical decision support.
+
+\begin{thebibliography}{00}
+\bibitem{shortliffe2018} E. H. Shortliffe and M. J. Sepúlveda, ``Clinical decision support in the era of artificial intelligence,'' \textit{JAMA}, vol. 320, no. 21, pp. 2199--2200, 2018.
+\bibitem{rajkomar2019} A. Rajkomar, J. Dean, and I. Kohane, ``Machine learning in medicine,'' \textit{New England Journal of Medicine}, vol. 380, no. 14, pp. 1347--1358, 2019.
+\bibitem{singhal2023} K. Singhal et al., ``Large language models encode clinical knowledge,'' \textit{Nature}, vol. 620, pp. 172--180, 2023.
+\bibitem{nweke2025} I. P. Nweke, C. O. Ogadah, K. Koshechkin, and P. M. Oluwasegun, ``Multi-agent AI systems in healthcare: A systematic review enhancing clinical decision-making,'' \textit{Asian Journal of Medical Principles and Clinical Practice}, vol. 8, no. 1, pp. 273--285, 2025.
+\bibitem{ibrahim2026} A. Ibrahim, A. AlSanousi, and A. Serag, ``TriAgent: An adaptive multi-agent architecture for crisis clinical decision support under incomplete information,'' \textit{AI}, vol. 7, no. 6, Art. no. 230, 2026.
+\bibitem{collaco2026b} B. G. Collaco et al., ``Explainable agentic artificial intelligence in healthcare: A scoping review,'' \textit{Bioengineering}, vol. 13, no. 5, Art. no. 513, 2026.
+\bibitem{choi2024} J. Choi, N. Palumbo, P. Chalasani, M. M. Engelhard, S. Jha, A. Kumar, and D. Page, ``MALADE: Orchestration of LLM-powered agents with retrieval augmented generation for pharmacovigilance,'' \textit{Proc. 9th Machine Learning for Healthcare Conf., PMLR}, vol. 252, 2024.
+\bibitem{collaco2026a} B. G. Collaco et al., ``The role of agentic artificial intelligence in healthcare: A scoping review,'' \textit{npj Digital Medicine}, vol. 9, Art. no. 345, 2026.
+\bibitem{pedregosa2011} F. Pedregosa et al., ``Scikit-learn: Machine learning in Python,'' \textit{Journal of Machine Learning Research}, vol. 12, pp. 2825--2830, 2011.
+\bibitem{ogdu2025} C. U. Öğdü, K. Arslanoğlu, and M. Karaköse, ``An adaptive multi-agent LLM-based clinical decision support system integrating biomedical RAG and web intelligence,'' \textit{IEEE Access}, vol. 13, pp. 167390--167404, 2025.
+\bibitem{jiang2017} F. Jiang et al., ``Artificial intelligence in healthcare: Past, present and future,'' \textit{Stroke and Vascular Neurology}, vol. 2, no. 4, pp. 230--243, 2017.
+\bibitem{beam2018} A. L. Beam and I. S. Kohane, ``Big data and machine learning in health care,'' \textit{JAMA}, vol. 319, no. 13, pp. 1317--1318, 2018.
+\bibitem{esteva2019} A. Esteva et al., ``A guide to deep learning in healthcare,'' \textit{Nature Medicine}, vol. 25, pp. 24--29, 2019.
+\bibitem{topol2019} E. J. Topol, ``High-performance medicine: The convergence of human and artificial intelligence,'' \textit{Nature Medicine}, vol. 25, pp. 44--56, 2019.
+\bibitem{holzinger2019} A. Holzinger, C. Biemann, C. S. Pattichis, and D. B. Kell, ``What do we need to build explainable AI systems for the medical domain?'' \textit{Artificial Intelligence in Medicine}, vol. 99, Art. no. 101821, 2019.
+\end{thebibliography}
+
+\end{document}
